@@ -8,13 +8,6 @@
   .chain-tag-selector {
     margin-bottom: -10px;
   }
-  .page-header {
-    margin-bottom: 0;
-    padding-top: 20px;
-    align-items: center;
-    font-weight: 900;
-    color: var(--rb-neutral-title-1, #192945);
-  }
   .section {
     margin-bottom: 20px;
     .section-title {
@@ -68,7 +61,6 @@
         line-height: 20px;
       }
       .left > .text-r-neutral-foot {
-        margin-left: 2px !important;
         width: 20px;
         height: 20px;
         display: flex;
@@ -102,7 +94,7 @@
       width: 20px;
       height: 20px;
       path {
-        fill: var(--r-blue-default, #0372FF);
+        fill: var(--r-blue-default, #0372ff);
       }
     }
     .account-detail {
@@ -111,11 +103,10 @@
       padding: 10px 12px;
       background-color: var(--r-blue-light-1, #EAF2FF);
       .send-text {
-        color: var(--r-blue-default, #0372FF) !important;
+        color: var(--r-blue-default, #0372ff);
       }
-      .address-viewer-text,
       .amount {
-        color: var(--r-blue-default, #0372FF) !important;
+        color: var(--r-blue-default, #0372ff) !important;
         font-size: 13px;
         line-height: 15px;
         font-weight: 500;
@@ -164,7 +155,7 @@
     padding: 3px 6px;
     border: 0.5px solid rgba(3, 114, 255, 0.5);
     border-radius: 2px;
-    color: var(--r-blue-default, #0372FF);
+    color: var(--r-blue-default, #0372ff);
     font-size: 12px;
     line-height: 14px;
     cursor: pointer;
@@ -194,7 +185,7 @@
   }
   .token-input {
     padding: 14px 12px;
-    background: @color-bg;
+    background: var(--r-neutral-bg-2);
     border-radius: 4px;
     font-weight: 500;
     font-size: 15px;
@@ -223,7 +214,7 @@
       }
       &::after {
         content: '';
-        background-color: @color-border;
+        background-color: var(--r-neutral-line);
         width: 0.5px;
         height: 32px;
         position: absolute;
@@ -261,13 +252,6 @@
       line-height: 14px;
       color: var(--r-neutral-foot, #6a7587);
       margin-bottom: 8px;
-      .address-viewer-text.normal {
-        font-size: 12px;
-        line-height: 14px;
-        color: var(--r-neutral-foot, #6a7587);
-        font-weight: normal;
-        margin-right: 0;
-      }
       .icon-copy {
         width: 14px;
         height: 14px;
@@ -476,11 +460,11 @@
           margin-right: 0;
         }
         &:hover {
-          border: 1px solid var(--r-blue-default, #0372FF);
+          border: 1px solid var(--r-blue-default, #0372ff);
         }
         &.active {
           background: var(--r-blue-light-1, #EAF2FF);
-          border: 1px solid var(--r-blue-default, #0372FF);
+          border: 1px solid var(--r-blue-default, #0372ff);
         }
         .gas-level {
           text-align: center;
@@ -509,7 +493,7 @@
           padding-top: 0;
           font-weight: 500;
           &.active {
-            color: var(--r-blue-default, #0372FF) !important;
+            color: var(--r-blue-default, #0372ff) !important;
           }
         }
         .ant-input:focus,

@@ -98,6 +98,19 @@
         "send": "Sending signing request"
       }
     },
+    "staking": {
+      "actions": {},
+      "filter": {},
+      "empty": {},
+      "error": {},
+      "metrics": {},
+      "tabs": {},
+      "detail": {},
+      "about": {},
+      "security": {},
+      "portfolio": {},
+      "actionModal": {}
+    },
     "signTx": {
       "nftIn": "NFT in",
       "gasLimitNotEnough": "Gas limit is less than 21000. Transaction can't be submitted",
@@ -832,6 +845,89 @@
         "checkboxText": "I understand the risks and want to continue"
       }
     },
+    "perps": {
+      "closeAllPopup": {},
+      "cancelAllOrdersPopup": {},
+      "limitOrderDetail": {},
+      "toast": {},
+      "closePositionPopup": {},
+      "candleMenuKey": {},
+      "PerpsCard": {
+        "period": {}
+      },
+      "newUserProcess": {},
+      "historyDetail": {
+        "title": {}
+      },
+      "logoutConfirmModal": {},
+      "PerpsDepositCard": {},
+      "EnableUnifiedAccount": {},
+      "PerpsSpotSwap": {},
+      "PerpsTransferToPerps": {},
+      "PerpsMultiBalance": {},
+      "PerpsAbout": {},
+      "depositAmountPopup": {
+        "estReceiveTooltipV2": "Cross-chain deposit is processed via {{name}}, may incur some slippage. Estimated arrival in {{number}}s.",
+        "estReceiveTooltipNoTimeV2": "Cross-chain deposit is processed via {{name}}, may incur some slippage."
+      },
+      "home": {},
+      "singleCoin": {},
+      "accountSelector": {},
+      "riskLevel": {
+        "danger": {},
+        "warning": {},
+        "safe": {}
+      },
+      "searchPerpsPopup": {},
+      "categories": {},
+      "newUserGuide": {},
+      "perpsWidgetGuide": {},
+      "invitePopup": {}
+    },
+    "perpsPro": {
+      "chatArea": {},
+      "topBar": {},
+      "userInfo": {
+        "tab": {},
+        "floatingWidget": {},
+        "emptyMessage": {},
+        "assets": {},
+        "positionInfo": {},
+        "openOrders": {},
+        "status": {},
+        "distanceRiskTag": {},
+        "twap": {}
+      },
+      "statusBar": {},
+      "orderConfirm": {
+        "orderTypeName": {}
+      },
+      "settings": {
+        "orderConfirmationRow": {},
+        "accountTypeOption": {}
+      },
+      "tradingPanel": {
+        "slippagePage": {},
+        "limitOrderTypeOptions": {}
+      },
+      "marginMode": {},
+      "leverage": {},
+      "editMargin": {},
+      "editTpSl": {},
+      "positionTpSl": {},
+      "accountInfo": {},
+      "accountActions": {},
+      "orderBook": {}
+    },
+    "perpsDetail": {
+      "PerpsAddPositionPopup": {},
+      "PerpsOpenPositionPopup": {},
+      "PerpEditLimitPriceTag": {},
+      "PerpsEditMarginPopup": {},
+      "PerpsClosePositionPopup": {},
+      "PerpsAutoCloseModal": {},
+      "simpleAccount": {}
+    },
     "sendPoly": {
       "title": "Send to",
       "enterAddress": "Enter address",
@@ -1063,6 +1159,7 @@
         "oneKeySigned": "Signed. Creating transaction ({{current}}/{{total}})"
       }
     },
+    "gasTopUp": {},
     "swap": {
       "title": "Swap",
       "approve": "Approve",
@@ -1184,6 +1281,14 @@
       "understandRisks": "I understand the risks and want to continue",
       "search-by-token-name-address": "Search Token Name / Address"
     },
+    "bridge": {
+      "showMore": {},
+      "settingModal": {
+        "confirmModal": {}
+      },
+      "pendingItem": {},
+      "tokenPairDrawer": {}
+    },
     "manageAddress": {
       "no-address": "No address",
       "no-match": "No match",
@@ -1283,6 +1388,7 @@
           "count": "{{count}} in"
         },
         "whatsNew": "What's new",
+        "firstNotice": {},
         "importType": "Imported by {{type}}",
         "missingDataTooltip": "Balance may not be updated due to current network issues with {{text}}.",
         "chain": " chain, ",
@@ -1414,6 +1520,7 @@
         "disableWhitelistTip": "You can send assets to any address once disabled",
         "warning": "Warning",
         "clearWatchAddressContent": "Do you make sure to delete all Watch Mode address?",
+        "updateCard": {},
         "updateVersion": {
           "content": "A new update for Hippo Wallet is available. Click to check how to update manually.",
           "okText": "See Tutorial",
@@ -1432,7 +1539,9 @@
           "ecosystem": "Ecosystem"
         },
         "settings": {
-          "__skip_translation": ["ledgerClearSigning"],
+          "__skip_translation": [
+            "ledgerClearSigning"
+          ],
           "label": "Settings",
           "enableWhitelistForSendingAssets": "Enable Whitelist For Sending Assets",
           "customRpc": "Modify RPC URL",
@@ -2112,7 +2221,11 @@
       "title": "Hippo Wallet",
       "description": "Your go-to wallet for Ethereum and EVM",
       "btnForgotPassword": "Forgot Password?",
-      "biometricFailed": "Biometric unlock failed"
+      "biometricFailed": "Biometric unlock failed",
+      "biometricSunsetTip": "Biometric unlock will no longer be available starting Jan 1, 2027. Please switch to password unlock now. This will turn off biometric unlock.",
+      "biometricSunsetTitle": "Switch to password unlock",
+      "biometricSunsetUsePassword": "Use password",
+      "biometricSunsetUseBiometric": "Use biometrics"
     },
     "addToken": {
       "noTokenFound": "No token found",
@@ -2471,6 +2584,13 @@
       "searchPlaceholder": "Search Dapp name",
       "searchButton": "Search"
     },
+    "rabbyPoints": {
+      "claimItem": {},
+      "claimModal": {},
+      "referralCode": {
+        "verifyAddressModal": {}
+      }
+    },
     "customTestnet": {
       "title": "Custom Network",
       "desc": "Hippo cannot verify the security of custom networks. Please add trusted networks only.",
@@ -2512,6 +2632,25 @@
     "sign": {
       "transactionSpeed": "Transaction Speed"
     },
+    "ecology": {
+      "sonic": {
+        "home": {},
+        "points": {}
+      },
+      "dbk": {
+        "home": {},
+        "bridge": {
+          "tabs": {},
+          "info": {},
+          "error": {},
+          "ActivityPopup": {
+            "status": {}
+          },
+          "WithdrawConfirmPopup": {}
+        },
+        "minNFT": {}
+      }
+    },
     "miniSignFooterBar": {
       "signWithLedger": "Sign with Ledger",
       "signWithOneKey": "Sign with OneKey",
@@ -2525,6 +2664,21 @@
       "cancelTitle": "On-chain Cancel",
       "cancleDesc": "Gas price increased {{percent}} for a faster cancel",
       "speedUpDesc": "Gas price increased {{percent}} for a faster speed up"
+    },
+    "gasAccount": {
+      "benefitCard": {},
+      "history": {},
+      "loginInTip": {},
+      "about": {},
+      "loginConfirmModal": {},
+      "gasAccountList": {},
+      "logoutConfirmModal": {},
+      "depositPopup": {},
+      "depositPayPopup": {},
+      "withdrawPopup": {},
+      "withdrawConfirmModal": {},
+      "GasAccountDepositTipPopup": {},
+      "switchLoginAddressBeforeDeposit": {}
     },
     "safeMessageQueue": {
       "loading": "Loading messages",
@@ -2734,6 +2888,9 @@
         "enabled": "Disguise enabled. Refresh the Dapp to reconnect.",
         "disabled": "Disguise disabled. Refresh the Dapp."
       }
+    },
+    "syncToMobile": {
+      "selectAddress": {}
     },
     "search": {
       "sectionHeader": {
@@ -3143,6 +3300,7 @@
     "Uploader": {
       "placeholder": "Select a JSON file"
     },
+    "WalletConnectBridgeModal": {},
     "PillsSwitch": {
       "NetSwitchTabs": {
         "mainnet": "Integrated Network",
@@ -3208,6 +3366,8 @@
     "testnetCheckModal": {
       "title": "Please turn on \"Enable Testnets\" under \"More\" before sign on testnets"
     },
+    "EcologyNavBar": {},
+    "EcologyNoticeModal": {},
     "ReserveGasPopup": {
       "title": "Reserve Gas",
       "instant": "Fast",
@@ -3368,7 +3528,12 @@
         "notAllowInBootloaderMode": "Please use in normal mode",
         "deviceCheckPassphraseStateError": "Account does not match the current device unlock address. Please confirm the device and account address are consistent and try again",
         "actionCancel": "Operation cancelled",
-        "deviceNeedsWebHIDPermission": "Device not found or needs WebHID permission"
+        "deviceNeedsWebHIDPermission": "Device not found or needs WebUSB permission",
+        "deviceNotOpenedPassphrase": "Passphrase protection is off. Turn it on to open the hidden wallet.",
+        "pinInvalid": "Incorrect PIN. Try again on your OneKey.",
+        "deviceBusy": "OneKey is busy. Finish the current operation and try again.",
+        "deviceInterrupted": "The OneKey connection was interrupted. Reconnect the device and try again.",
+        "webUSBUnavailable": "This browser does not support WebUSB."
       }
     }
   },

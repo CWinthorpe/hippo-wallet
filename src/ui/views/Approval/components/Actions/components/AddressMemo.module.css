@@ -1,0 +1,7 @@
+.form {
+  margin-top: 16px;
+}
+
+.form :global(.popup-input):hover {
+  border-color: var(--r-blue-default, #0372ff) !important;
+}

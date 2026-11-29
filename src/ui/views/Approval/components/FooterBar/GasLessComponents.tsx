@@ -1,5 +1,4 @@
 import React from 'react';
-import styled from 'styled-components';
 
 /**
  * Compatibility types for pre-Hippo approval state. Sponsored gas execution is
@@ -19,7 +18,12 @@ export function GasLessActivityToSign(_props: Record<string, unknown>) {
   return null;
 }
 
-export const GasLessAnimatedWrapper = styled.div``;
+export const GasLessAnimatedWrapper = React.forwardRef<
+  HTMLDivElement,
+  React.HTMLAttributes<HTMLDivElement>
+>(({ className, ...rest }, ref) => (
+  <div ref={ref} className={className} {...rest} />
+));
 
 export function GasAccountTips(_props: Record<string, unknown>) {
   return null;

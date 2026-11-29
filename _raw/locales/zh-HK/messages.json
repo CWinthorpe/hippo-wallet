@@ -157,6 +157,7 @@
           "count": "{{count}} 筆"
         },
         "whatsNew": "更新內容",
+        "firstNotice": {},
         "importType": "由 {{type}} 匯入",
         "missingDataTooltip": "由於 {{text}} 目前存在網絡問題，地址結餘可能無法更新。",
         "chain": " 鏈、",
@@ -296,6 +297,7 @@
         },
         "testnetBackendServiceUrl": "測試網後端服務 URL",
         "updateAvailable": "有可用更新",
+        "updateCard": {},
         "updateVersion": {
           "content": "檢測到 Hippo Wallet 更新版本\n點擊查看如何手動更新",
           "okText": "查看教學",
@@ -1240,6 +1242,7 @@
       "connectAddress": "連接地址",
       "connected": "已連接"
     },
+    "gasTopUp": {},
     "manageAddress": {
       "add-address": "新增地址",
       "address-management": "地址管理",
@@ -2132,7 +2135,11 @@
       "btnForgotPassword": "忘記密碼？",
       "title": "Hippo Wallet",
       "description": "你首選的以太坊和 EVM 錢包",
-      "biometricFailed": "生物識別解鎖失敗"
+      "biometricFailed": "生物識別解鎖失敗",
+      "biometricSunsetTip": "自 2027 年 1 月 1 日起，生物辨識解鎖將不再可用。請立即切換到密碼解鎖，切換後生物辨識解鎖會自動關閉。",
+      "biometricSunsetTitle": "切換到密碼解鎖",
+      "biometricSunsetUsePassword": "使用密碼",
+      "biometricSunsetUseBiometric": "繼續使用生物辨識"
     },
     "addressDetail": {
       "add-to-whitelist": "新增到白名單",
@@ -2398,6 +2405,13 @@
       "foundDapps": "找到 <2>{{count}}</2> 個 Dapp",
       "totalDapps": "共 <2>{{count}}</2> 個 Dapp"
     },
+    "rabbyPoints": {
+      "claimItem": {},
+      "claimModal": {},
+      "referralCode": {
+        "verifyAddressModal": {}
+      }
+    },
     "customTestnet": {
       "title": "自訂網絡",
       "desc": "Hippo 無法驗證自訂網絡的安全性。請僅新增可信任的網絡。",
@@ -2439,6 +2453,33 @@
     "sign": {
       "transactionSpeed": "交易速度"
     },
+    "bridge": {
+      "showMore": {},
+      "settingModal": {
+        "confirmModal": {}
+      },
+      "tokenPairDrawer": {},
+      "pendingItem": {}
+    },
+    "ecology": {
+      "sonic": {
+        "home": {},
+        "points": {}
+      },
+      "dbk": {
+        "home": {},
+        "bridge": {
+          "tabs": {},
+          "info": {},
+          "error": {},
+          "ActivityPopup": {
+            "status": {}
+          },
+          "WithdrawConfirmPopup": {}
+        },
+        "minNFT": {}
+      }
+    },
     "miniSignFooterBar": {
       "status": {
         "txSigned": "已簽名，正在建立交易",
@@ -2452,6 +2493,21 @@
       "cancleDesc": "已將 Gas 價格提高 {{percent}}，以更快取消交易",
       "speedUpDesc": "已將 Gas 價格提高 {{percent}}，以加速交易",
       "cancelTitle": "鏈上取消"
+    },
+    "gasAccount": {
+      "history": {},
+      "loginInTip": {},
+      "loginConfirmModal": {},
+      "logoutConfirmModal": {},
+      "depositPopup": {},
+      "withdrawPopup": {},
+      "withdrawConfirmModal": {},
+      "GasAccountDepositTipPopup": {},
+      "switchLoginAddressBeforeDeposit": {},
+      "gasAccountList": {},
+      "about": {},
+      "benefitCard": {},
+      "depositPayPopup": {}
     },
     "safeMessageQueue": {
       "noData": "沒有訊息",
@@ -2663,6 +2719,9 @@
       "step2": "步驟 2",
       "manage": "管理允許的 Dapp",
       "alert": "無法連接到 Dapp，因為它沒有顯示 Hippo Wallet 作為選項？"
+    },
+    "syncToMobile": {
+      "selectAddress": {}
     },
     "search": {
       "sectionHeader": {
@@ -2976,6 +3035,89 @@
       "opening": "正在打開 {{name}}...",
       "serviceNotSupported": "你目前所在的地區不支援此服務。"
     },
+    "perps": {
+      "closeAllPopup": {},
+      "cancelAllOrdersPopup": {},
+      "limitOrderDetail": {},
+      "toast": {},
+      "closePositionPopup": {},
+      "candleMenuKey": {},
+      "PerpsCard": {
+        "period": {}
+      },
+      "newUserProcess": {},
+      "historyDetail": {
+        "title": {}
+      },
+      "logoutConfirmModal": {},
+      "depositAmountPopup": {
+        "estReceiveTooltipV2": "跨鏈存款經由 {{name}} 處理，可能會產生滑點。預計於 {{number}} 秒內抵達。",
+        "estReceiveTooltipNoTimeV2": "跨鏈存款透過 {{name}} 處理，可能會產生滑點。"
+      },
+      "home": {},
+      "singleCoin": {},
+      "accountSelector": {},
+      "riskLevel": {
+        "danger": {},
+        "warning": {},
+        "safe": {}
+      },
+      "searchPerpsPopup": {},
+      "categories": {},
+      "invitePopup": {},
+      "newUserGuide": {},
+      "PerpsDepositCard": {},
+      "EnableUnifiedAccount": {},
+      "PerpsSpotSwap": {},
+      "PerpsTransferToPerps": {},
+      "PerpsMultiBalance": {},
+      "PerpsAbout": {},
+      "perpsWidgetGuide": {}
+    },
+    "perpsPro": {
+      "chatArea": {},
+      "userInfo": {
+        "tab": {},
+        "emptyMessage": {},
+        "positionInfo": {},
+        "openOrders": {},
+        "distanceRiskTag": {},
+        "twap": {},
+        "status": {},
+        "assets": {},
+        "floatingWidget": {}
+      },
+      "statusBar": {},
+      "orderConfirm": {
+        "orderTypeName": {}
+      },
+      "settings": {
+        "orderConfirmationRow": {},
+        "accountTypeOption": {}
+      },
+      "tradingPanel": {
+        "slippagePage": {},
+        "limitOrderTypeOptions": {}
+      },
+      "marginMode": {},
+      "leverage": {},
+      "editTpSl": {},
+      "positionTpSl": {},
+      "accountInfo": {},
+      "accountActions": {},
+      "orderBook": {},
+      "editMargin": {},
+      "topBar": {}
+    },
+    "perpsDetail": {
+      "PerpsAddPositionPopup": {},
+      "PerpsOpenPositionPopup": {},
+      "PerpEditLimitPriceTag": {},
+      "PerpsEditMarginPopup": {},
+      "PerpsClosePositionPopup": {},
+      "PerpsAutoCloseModal": {},
+      "simpleAccount": {}
+    },
     "desktopSmallSwap": {
       "failReason": {
         "missingRequiredParams": "缺少必要參數",
@@ -3029,6 +3171,19 @@
         "continue": "繼續",
         "send": "發送簽名請求"
       }
+    },
+    "staking": {
+      "actions": {},
+      "filter": {},
+      "empty": {},
+      "error": {},
+      "metrics": {},
+      "tabs": {},
+      "detail": {},
+      "about": {},
+      "security": {},
+      "portfolio": {},
+      "actionModal": {}
     },
     "manageBatchApprovals": {
       "cols": {
@@ -3166,6 +3321,7 @@
     "Uploader": {
       "placeholder": "選擇 JSON 檔案"
     },
+    "WalletConnectBridgeModal": {},
     "PillsSwitch": {
       "NetSwitchTabs": {
         "mainnet": "整合網絡",
@@ -3231,6 +3387,8 @@
     "testnetCheckModal": {
       "title": "請在「更多」中開啟「啟用測試網」後，再發起測試網簽名"
     },
+    "EcologyNavBar": {},
+    "EcologyNoticeModal": {},
     "ReserveGasPopup": {
       "fast": "正常",
       "instant": "快速",
@@ -3362,7 +3520,12 @@
         "notAllowInBootloaderMode": "請在正常模式下使用",
         "deviceCheckPassphraseStateError": "帳戶與目前裝置的解鎖地址不符，請確認裝置與帳戶地址一致後重試",
         "actionCancel": "操作已取消",
-        "deviceNeedsWebHIDPermission": "未找到裝置或需要 WebHID 權限"
+        "deviceNeedsWebHIDPermission": "未找到裝置或需要 WebUSB 權限",
+        "deviceNotOpenedPassphrase": "裝置上的 Passphrase 已關閉。請先開啟，再開啟隱藏錢包。",
+        "pinInvalid": "PIN 碼不正確，請在 OneKey 上重試。",
+        "deviceBusy": "OneKey 正忙，請在目前操作結束後重試。",
+        "deviceInterrupted": "OneKey 連線中斷，請重新連接裝置後重試。",
+        "webUSBUnavailable": "目前的瀏覽器不支援 WebUSB。"
       }
     }
   },

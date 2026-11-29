@@ -947,6 +947,7 @@
         "oneKeySigned": "Підписано. Створюємо транзакцію ({{current}}/{{total}})"
       }
     },
+    "gasTopUp": {},
     "swap": {
       "title": "Свап",
       "pendingTip": "Tx надіслано. Якщо транзакція очікує на розгляд протягом тривалого часу, ви можете спробувати очистити очікування в налаштуваннях.",
@@ -1167,6 +1168,7 @@
           "count": "{{count}} у"
         },
         "whatsNew": "Що нового",
+        "firstNotice": {},
         "importType": "Імпортовано за допомогою {{type}}",
         "chainEnd": " мережа",
         "missingDataTooltip": "Через поточні проблеми з мережею {{text}} баланс може не оновлюватись.",
@@ -1298,6 +1300,7 @@
         "disableWhitelistTip": "Після вимкнення ви можете надсилати ресурси на будь-які адреси",
         "warning": "Попередження",
         "clearWatchAddressContent": "Ви хочете видалити всі адреси Режиму спостереження?",
+        "updateCard": {},
         "updateVersion": {
           "content": "Доступне нове оновлення для Hippo Wallet. Натисніть, щоб перевірити, як оновити вручну.",
           "okText": "Дивіться інструкцію",
@@ -2005,7 +2008,11 @@
       "btnForgotPassword": "Забули пароль?",
       "title": "Hippo Wallet",
       "description": "Ваш основний гаманець для Ethereum та EVM",
-      "biometricFailed": "Не вдалося розблокувати за допомогою біометрії"
+      "biometricFailed": "Не вдалося розблокувати за допомогою біометрії",
+      "biometricSunsetTip": "З 1 січня 2027 року біометричне розблокування буде недоступне. Будь ласка, перейдіть на розблокування паролем уже зараз. Це вимкне біометричне розблокування.",
+      "biometricSunsetTitle": "Перейдіть на розблокування паролем",
+      "biometricSunsetUsePassword": "Пароль",
+      "biometricSunsetUseBiometric": "Біометрія"
     },
     "addToken": {
       "noTokenFound": "Токен не знайдено",
@@ -2271,6 +2278,14 @@
       "desc": "Відскануйте QR-код на апаратному гаманці {{brandName}}",
       "btnText": "Спробуйте ще раз"
     },
+    "bridge": {
+      "showMore": {},
+      "settingModal": {
+        "confirmModal": {}
+      },
+      "tokenPairDrawer": {},
+      "pendingItem": {}
+    },
     "pendingDetail": {
       "Header": {
         "predictTime": "Очікуване підтвердження через"
@@ -2364,6 +2379,13 @@
       "searchPlaceholder": "Шукати назву Dapp",
       "searchButton": "Пошук"
     },
+    "rabbyPoints": {
+      "claimItem": {},
+      "claimModal": {},
+      "referralCode": {
+        "verifyAddressModal": {}
+      }
+    },
     "customTestnet": {
       "CustomTestnetForm": {
         "idRequired": "Введіть ідентифікатор мережі",
@@ -2405,6 +2427,25 @@
     "sign": {
       "transactionSpeed": "Швидкість транзакції"
     },
+    "ecology": {
+      "sonic": {
+        "home": {},
+        "points": {}
+      },
+      "dbk": {
+        "home": {},
+        "bridge": {
+          "tabs": {},
+          "info": {},
+          "error": {},
+          "ActivityPopup": {
+            "status": {}
+          },
+          "WithdrawConfirmPopup": {}
+        },
+        "minNFT": {}
+      }
+    },
     "miniSignFooterBar": {
       "status": {
         "txSigned": "Підписано. Створення транзакції",
@@ -2418,6 +2459,21 @@
       "cancelTitle": "Скасувати в мережі",
       "speedUpDesc": "Ціну газу збільшено на {{percent}} для швидшого підтвердження",
       "cancleDesc": "Ціну газу збільшено на {{percent}} для швидшого скасування"
+    },
+    "gasAccount": {
+      "history": {},
+      "loginInTip": {},
+      "loginConfirmModal": {},
+      "logoutConfirmModal": {},
+      "depositPopup": {},
+      "withdrawPopup": {},
+      "withdrawConfirmModal": {},
+      "GasAccountDepositTipPopup": {},
+      "switchLoginAddressBeforeDeposit": {},
+      "gasAccountList": {},
+      "about": {},
+      "benefitCard": {},
+      "depositPayPopup": {}
     },
     "safeMessageQueue": {
       "noData": "Немає повідомлень",
@@ -2627,6 +2683,9 @@
       "alert": "Не вдається підключитися до Dapp, оскільки Hippo Wallet не відображається серед варіантів?",
       "noDappFound": "Жодного Dapp не знайдено",
       "step1Desc": "Дозволити Hippo маскуватися під MetaMask на поточному Dapp"
+    },
+    "syncToMobile": {
+      "selectAddress": {}
     },
     "search": {
       "sectionHeader": {
@@ -2940,6 +2999,89 @@
       "serviceNotSupported": "Сервіс не підтримується у вашому регіоні.",
       "opening": "Відкриття {{name}}..."
     },
+    "perps": {
+      "closeAllPopup": {},
+      "cancelAllOrdersPopup": {},
+      "limitOrderDetail": {},
+      "toast": {},
+      "closePositionPopup": {},
+      "candleMenuKey": {},
+      "PerpsCard": {
+        "period": {}
+      },
+      "newUserProcess": {},
+      "historyDetail": {
+        "title": {}
+      },
+      "logoutConfirmModal": {},
+      "depositAmountPopup": {
+        "estReceiveTooltipV2": "Міжланцюговий депозит обробляється через {{name}}, може виникнути деяке проскальзування. Очікуване прибуття через {{number}} с.",
+        "estReceiveTooltipNoTimeV2": "міжланцюговий депозит обробляється через {{name}}, може виникнути незначне проскальзування."
+      },
+      "home": {},
+      "singleCoin": {},
+      "accountSelector": {},
+      "riskLevel": {
+        "danger": {},
+        "warning": {},
+        "safe": {}
+      },
+      "searchPerpsPopup": {},
+      "categories": {},
+      "invitePopup": {},
+      "newUserGuide": {},
+      "PerpsDepositCard": {},
+      "EnableUnifiedAccount": {},
+      "PerpsSpotSwap": {},
+      "PerpsTransferToPerps": {},
+      "PerpsMultiBalance": {},
+      "PerpsAbout": {},
+      "perpsWidgetGuide": {}
+    },
+    "perpsPro": {
+      "chatArea": {},
+      "userInfo": {
+        "tab": {},
+        "emptyMessage": {},
+        "positionInfo": {},
+        "openOrders": {},
+        "distanceRiskTag": {},
+        "twap": {},
+        "status": {},
+        "assets": {},
+        "floatingWidget": {}
+      },
+      "statusBar": {},
+      "orderConfirm": {
+        "orderTypeName": {}
+      },
+      "settings": {
+        "orderConfirmationRow": {},
+        "accountTypeOption": {}
+      },
+      "tradingPanel": {
+        "slippagePage": {},
+        "limitOrderTypeOptions": {}
+      },
+      "marginMode": {},
+      "leverage": {},
+      "editTpSl": {},
+      "positionTpSl": {},
+      "accountInfo": {},
+      "accountActions": {},
+      "orderBook": {},
+      "editMargin": {},
+      "topBar": {}
+    },
+    "perpsDetail": {
+      "PerpsAddPositionPopup": {},
+      "PerpsOpenPositionPopup": {},
+      "PerpEditLimitPriceTag": {},
+      "PerpsEditMarginPopup": {},
+      "PerpsClosePositionPopup": {},
+      "PerpsAutoCloseModal": {},
+      "simpleAccount": {}
+    },
     "desktopSmallSwap": {
       "failReason": {
         "missingRequiredParams": "Відсутні обов'язкові параметри",
@@ -2993,6 +3135,19 @@
         "continue": "Продовжити",
         "send": "Надсилання запиту на підписання"
       }
+    },
+    "staking": {
+      "actions": {},
+      "filter": {},
+      "empty": {},
+      "error": {},
+      "metrics": {},
+      "tabs": {},
+      "detail": {},
+      "about": {},
+      "security": {},
+      "portfolio": {},
+      "actionModal": {}
     },
     "manageBatchApprovals": {
       "cols": {
@@ -3130,6 +3285,7 @@
     "Uploader": {
       "placeholder": "Виберіть файл JSON"
     },
+    "WalletConnectBridgeModal": {},
     "PillsSwitch": {
       "NetSwitchTabs": {
         "mainnet": "Інтегровані мережі",
@@ -3195,6 +3351,8 @@
     "testnetCheckModal": {
       "title": "Будь ласка, увімкніть \"Увімкнути тестові мережі\" у розділі \"Більше\" перед тим, як реєструватися у тестових мережах"
     },
+    "EcologyNavBar": {},
+    "EcologyNoticeModal": {},
     "ReserveGasPopup": {
       "normal": "Повільно",
       "fast": "Нормальний",
@@ -3370,7 +3528,12 @@
         "notAllowInBootloaderMode": "Використовуйте в звичайному режимі",
         "deviceCheckPassphraseStateError": "Обліковий запис не відповідає поточній адресі розблокування пристрою. Підтвердіть, що пристрій і адреса облікового запису узгоджуються, і спробуйте знову",
         "actionCancel": "Операція скасована",
-        "deviceNeedsWebHIDPermission": "Пристрій не знайдено або потрібен дозвіл WebHID"
+        "deviceNeedsWebHIDPermission": "Пристрій не знайдено або потрібен дозвіл WebUSB",
+        "deviceNotOpenedPassphrase": "Захист парольною фразою вимкнено. Увімкніть його, щоб відкрити прихований гаманець.",
+        "pinInvalid": "Неправильний PIN-код. Спробуйте ще раз на OneKey.",
+        "deviceBusy": "OneKey зайнятий. Завершіть поточну операцію та спробуйте ще раз.",
+        "deviceInterrupted": "З’єднання з OneKey перервано. Підключіть пристрій знову.",
+        "webUSBUnavailable": "Цей браузер не підтримує WebUSB."
       }
     },
     "feedback": {

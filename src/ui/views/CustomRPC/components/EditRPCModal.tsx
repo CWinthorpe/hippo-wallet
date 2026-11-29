@@ -1,7 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import clsx from 'clsx';
 import { Input, Button, InputRef } from 'antd';
-import styled from 'styled-components';
 import { useDebounce } from 'react-use';
 import { useWallet } from 'ui/utils';
 import { CHAINS_ENUM } from 'consts';
@@ -10,61 +9,9 @@ import { isValidateUrl } from 'ui/utils/url';
 import { RPCItem } from '@/background/service/rpc';
 import { findChainByEnum } from '@/utils/chain';
 import { useTranslation } from 'react-i18next';
+import styles from './EditRPCModal.module.css';
 
 const { TextArea } = Input;
-
-const ErrorMsg = styled.div`
-  color: #ec5151;
-  font-weight: 400;
-  font-size: 12px;
-  line-height: 16px;
-  margin-top: 8px;
-`;
-
-const Footer = styled.div`
-  height: 84px;
-  border-top: 0.5px solid var(--r-neutral-line, rgba(255, 255, 255, 0.1));
-  background: var(--r-neutral-card-1, rgba(255, 255, 255, 0.06));
-  padding: 16px 20px;
-  display: flex;
-  justify-content: space-between;
-  width: 100vw;
-  position: absolute;
-  left: -20px;
-  bottom: 0;
-`;
-
-const EditRPCWrapped = styled.div`
-  position: relative;
-  height: 100%;
-  overflow: auto;
-  padding-bottom: 84px;
-
-  .rpc-input.rpc-input {
-    width: 100%;
-    margin-left: auto;
-    margin-right: auto;
-    background: transparent !important;
-    border: 1px solid var(--r-neutral-line, #d3d8e0) !important;
-    border-radius: 6px;
-    color: var(--r-neutral-title1, #192945) !important;
-    font-size: 15px;
-
-    &:focus {
-      border-color: var(--r-blue-default, #0372ff) !important;
-    }
-    &.has-error {
-      border-color: #ec5151 !important;
-    }
-    &::placeholder {
-      color: var(--r-neutral-foot, #6a7587) !important;
-    }
-  }
-
-  input.rpc-input {
-    height: 48px;
-  }
-`;
 
 const parseFallbackUrls = (value: string) =>
   value
@@ -199,20 +146,24 @@ const EditRPCModal = ({
       height={600}
       visible={visible}
       onCancel={onCancel}
-      bodyStyle={{ paddingBottom: 0 }}
-      style={{ zIndex: 1001 }}
+      bodyStyle={{
+        paddingBottom: 0,
+      }}
+      style={{
+        zIndex: 1001,
+      }}
       isSupportDarkMode
     >
-      <EditRPCWrapped>
+      <div className={styles.editRpcWrapped}>
         <PageHeader forceShowBack onBack={onCancel} className="pt-0">
           {t('page.customRpc.EditRPCModal.title')}
         </PageHeader>
         <div className="text-center">
           <img
-            className="w-[48px] h-[48px] mx-auto mb-8"
+            className="w-[56px] h-[56px] mx-auto mb-12"
             src={chainItem?.logo || ''}
           />
-          <div className="mb-16 text-20 text-r-neutral-title-1 leading-none">
+          <div className="mb-8 text-20 text-r-neutral-title-1 leading-none">
             {chainItem?.name}
           </div>
         </div>
@@ -254,9 +205,12 @@ const EditRPCModal = ({
           transactions go to exactly one broadcast endpoint and are never
           retried elsewhere. Use credential-free URLs in this private build.
         </div>
-        {rpcErrorMsg && <ErrorMsg>{rpcErrorMsg}</ErrorMsg>}
-
-        <Footer>
+        {rpcErrorMsg && (
+          <div className="text-r-red-default font-normal text-[12px] leading-[16px] mt-8">
+            {rpcErrorMsg}
+          </div>
+        )}
+        <div className="h-[84px] border-t-[0.5px] border-t-r-neutral-line bg-r-neutral-card-1 py-16 px-20 flex justify-between w-[100vw] absolute left-[-20px] bottom-0">
           <Button
             type="primary"
             size="large"
@@ -282,8 +236,8 @@ const EditRPCModal = ({
           >
             {isValidating ? t('global.Loading') : t('global.Save')}
           </Button>
-        </Footer>
-      </EditRPCWrapped>
+        </div>
+      </div>
     </Popup>
   );
 };

@@ -945,6 +945,7 @@
         "oneKeySigned": "署名完了。トランザクションを作成中 ({{current}}/{{total}})"
       }
     },
+    "gasTopUp": {},
     "swap": {
       "title": "スワップ",
       "pendingTip": "トランザクションが送信されました。トランザクションが長時間保留されている場合、設定で保留をクリアしようと試すことができます。",
@@ -1165,6 +1166,7 @@
           "count": "{{count}} 件 in"
         },
         "whatsNew": "新着情報",
+        "firstNotice": {},
         "importType": "{{type}} によってインポート",
         "chainEnd": " チェーン",
         "chain": " チェーン， ",
@@ -1296,6 +1298,7 @@
         "disableWhitelistTip": "無効にすると、どのアドレスにでも資産を送信できます",
         "warning": "警告",
         "clearWatchAddressContent": "閲覧専用アドレスをすべて削除しますか？",
+        "updateCard": {},
         "updateVersion": {
           "content": "新しいHippo Walletのアップデートが利用可能です。手動でアップデート方法を確認するにはクリックしてください。",
           "okText": "チュートリアルを見る",
@@ -1994,7 +1997,11 @@
       "title": "Hippo Wallet",
       "btnForgotPassword": "パスワードをお忘れですか?",
       "description": "EthereumとEVMのための定番ウォレット",
-      "biometricFailed": "生体認証の解除に失敗しました"
+      "biometricFailed": "生体認証の解除に失敗しました",
+      "biometricSunsetTip": "2027年1月1日以降、生体認証によるロック解除は利用できなくなります。今すぐパスワードでのロック解除に切り替えてください。切り替えると生体認証によるロック解除はオフになります。",
+      "biometricSunsetTitle": "パスワードでのロック解除に切り替え",
+      "biometricSunsetUsePassword": "パスワードを使用",
+      "biometricSunsetUseBiometric": "生体認証を使用"
     },
     "addToken": {
       "noTokenFound": "トークンが見つかりません",
@@ -2260,6 +2267,14 @@
       "desc": "{{brandName}}ハードウェアウォレットのQRコードをスキャンします",
       "btnText": "再試行"
     },
+    "bridge": {
+      "showMore": {},
+      "settingModal": {
+        "confirmModal": {}
+      },
+      "tokenPairDrawer": {},
+      "pendingItem": {}
+    },
     "pendingDetail": {
       "Header": {
         "predictTime": "ブロックに取り込まれる見込み"
@@ -2353,6 +2368,13 @@
       "searchButton": "検索",
       "searchPlaceholder": "Dapp名を検索"
     },
+    "rabbyPoints": {
+      "claimItem": {},
+      "claimModal": {},
+      "referralCode": {
+        "verifyAddressModal": {}
+      }
+    },
     "customTestnet": {
       "CustomTestnetForm": {
         "rpcUrlRequired": "RPC URLを入力してください。",
@@ -2394,6 +2416,25 @@
     "sign": {
       "transactionSpeed": "トランザクションスピード"
     },
+    "ecology": {
+      "sonic": {
+        "home": {},
+        "points": {}
+      },
+      "dbk": {
+        "home": {},
+        "bridge": {
+          "tabs": {},
+          "info": {},
+          "error": {},
+          "ActivityPopup": {
+            "status": {}
+          },
+          "WithdrawConfirmPopup": {}
+        },
+        "minNFT": {}
+      }
+    },
     "miniSignFooterBar": {
       "status": {
         "txSending": "署名リクエストの送信中",
@@ -2407,6 +2448,21 @@
       "cancleDesc": "キャンセルを早めるため、Gas Price が {{percent}} 引き上げられました",
       "signWithOneKey": "OneKeyで署名",
       "speedUpDesc": "トランザクションを早めるため、Gas Price が {{percent}} 引き上げられました"
+    },
+    "gasAccount": {
+      "history": {},
+      "loginInTip": {},
+      "loginConfirmModal": {},
+      "logoutConfirmModal": {},
+      "depositPopup": {},
+      "withdrawPopup": {},
+      "withdrawConfirmModal": {},
+      "GasAccountDepositTipPopup": {},
+      "switchLoginAddressBeforeDeposit": {},
+      "gasAccountList": {},
+      "about": {},
+      "benefitCard": {},
+      "depositPayPopup": {}
     },
     "safeMessageQueue": {
       "loading": "メッセージを読み込み中",
@@ -2616,6 +2672,9 @@
       "manage": "許可されたDappsを管理",
       "title": "MetaMaskとして偽装してHippoを接続する",
       "alert": "Dappに接続できません。Hippo Walletがオプションとして表示されていないためですか？"
+    },
+    "syncToMobile": {
+      "selectAddress": {}
     },
     "search": {
       "sectionHeader": {
@@ -2929,6 +2988,89 @@
       "opening": "{{name}}を開いています...",
       "serviceNotSupported": "このサービスは現在の地域ではサポートされていません。"
     },
+    "perps": {
+      "closeAllPopup": {},
+      "cancelAllOrdersPopup": {},
+      "limitOrderDetail": {},
+      "toast": {},
+      "closePositionPopup": {},
+      "candleMenuKey": {},
+      "PerpsCard": {
+        "period": {}
+      },
+      "newUserProcess": {},
+      "historyDetail": {
+        "title": {}
+      },
+      "logoutConfirmModal": {},
+      "depositAmountPopup": {
+        "estReceiveTooltipV2": "クロスチェーンデポジットは {{name}} を介して処理され、若干のスリッページが発生する場合があります。到着まであと {{number}} 秒です。",
+        "estReceiveTooltipNoTimeV2": "クロスチェーン入金は {{name}} を介して処理され、スリッページが生じる可能性があります。"
+      },
+      "home": {},
+      "singleCoin": {},
+      "accountSelector": {},
+      "riskLevel": {
+        "danger": {},
+        "warning": {},
+        "safe": {}
+      },
+      "searchPerpsPopup": {},
+      "categories": {},
+      "invitePopup": {},
+      "newUserGuide": {},
+      "PerpsDepositCard": {},
+      "EnableUnifiedAccount": {},
+      "PerpsSpotSwap": {},
+      "PerpsTransferToPerps": {},
+      "PerpsMultiBalance": {},
+      "PerpsAbout": {},
+      "perpsWidgetGuide": {}
+    },
+    "perpsPro": {
+      "chatArea": {},
+      "userInfo": {
+        "tab": {},
+        "emptyMessage": {},
+        "positionInfo": {},
+        "openOrders": {},
+        "distanceRiskTag": {},
+        "twap": {},
+        "status": {},
+        "assets": {},
+        "floatingWidget": {}
+      },
+      "statusBar": {},
+      "orderConfirm": {
+        "orderTypeName": {}
+      },
+      "settings": {
+        "orderConfirmationRow": {},
+        "accountTypeOption": {}
+      },
+      "tradingPanel": {
+        "slippagePage": {},
+        "limitOrderTypeOptions": {}
+      },
+      "marginMode": {},
+      "leverage": {},
+      "editTpSl": {},
+      "positionTpSl": {},
+      "accountInfo": {},
+      "accountActions": {},
+      "orderBook": {},
+      "editMargin": {},
+      "topBar": {}
+    },
+    "perpsDetail": {
+      "PerpsAddPositionPopup": {},
+      "PerpsOpenPositionPopup": {},
+      "PerpEditLimitPriceTag": {},
+      "PerpsEditMarginPopup": {},
+      "PerpsClosePositionPopup": {},
+      "PerpsAutoCloseModal": {},
+      "simpleAccount": {}
+    },
     "desktopSmallSwap": {
       "failReason": {
         "missingRequiredParams": "必須パラメータがありません",
@@ -2982,6 +3124,19 @@
         "continue": "続ける",
         "send": "署名リクエストを送信中"
       }
+    },
+    "staking": {
+      "actions": {},
+      "filter": {},
+      "empty": {},
+      "error": {},
+      "metrics": {},
+      "tabs": {},
+      "detail": {},
+      "about": {},
+      "security": {},
+      "portfolio": {},
+      "actionModal": {}
     },
     "manageBatchApprovals": {
       "cols": {
@@ -3119,6 +3274,7 @@
     "Uploader": {
       "placeholder": "JSONファイルを選択"
     },
+    "WalletConnectBridgeModal": {},
     "PillsSwitch": {
       "NetSwitchTabs": {
         "mainnet": "統合ネットワーク",
@@ -3184,6 +3340,8 @@
     "testnetCheckModal": {
       "title": "\"詳細\"の下で\"テストネットを有効にする\"をオンにしてください"
     },
+    "EcologyNavBar": {},
+    "EcologyNoticeModal": {},
     "ReserveGasPopup": {
       "title": "ガスを予約する",
       "instant": "速い",
@@ -3351,7 +3509,12 @@
         "notAllowInBootloaderMode": "通常モードで使用してください",
         "deviceCheckPassphraseStateError": "アカウントと現在のデバイスのロック解除アドレスが一致しません。デバイスとアカウントアドレスが一致していることを確認してから再試行してください",
         "actionCancel": "操作がキャンセルされました",
-        "deviceNeedsWebHIDPermission": "デバイスが見つからないか、WebHIDの権限が必要です"
+        "deviceNeedsWebHIDPermission": "デバイスが見つからないか、WebUSBの権限が必要です",
+        "deviceNotOpenedPassphrase": "パスフレーズ保護がオフです。隠しウォレットを開くにはオンにしてください。",
+        "pinInvalid": "PIN が正しくありません。OneKey でもう一度お試しください。",
+        "deviceBusy": "OneKey は使用中です。現在の操作が完了してからもう一度お試しください。",
+        "deviceInterrupted": "OneKey との接続が中断されました。デバイスを再接続してください。",
+        "webUSBUnavailable": "このブラウザーは WebUSB に対応していません。"
       }
     },
     "feedback": {

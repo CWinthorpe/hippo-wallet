@@ -945,6 +945,7 @@
         "oneKeySigned": "Ditandatangani. Membuat transaksi ({{current}}/{{total}})"
       }
     },
+    "gasTopUp": {},
     "swap": {
       "rabbyFee": {
         "button": "Mengerti",
@@ -1066,6 +1067,14 @@
       "search-by-token-name-address": "Cari Nama Token / Alamat",
       "best-subtitle": "Penawaran terbaik ditentukan oleh total perkiraan biaya terendah, termasuk nilai tukar dan biaya gas."
     },
+    "bridge": {
+      "showMore": {},
+      "settingModal": {
+        "confirmModal": {}
+      },
+      "tokenPairDrawer": {},
+      "pendingItem": {}
+    },
     "manageAddress": {
       "address-management": "Manajemen Alamat",
       "no-match": "Tidak ada yang cocok",
@@ -1158,6 +1167,7 @@
         "rabbyIsInUseAndMetamaskIsBanned": "Hippo sedang digunakan dan Metamask dilarang",
         "offline": "Jaringan terputus dan tidak ada data yang diperoleh",
         "whatsNew": "Apa yang baru",
+        "firstNotice": {},
         "chainEnd": " rantai",
         "chain": " rantai, ",
         "viewFirstOne": "Lihat yang pertama",
@@ -1272,6 +1282,7 @@
         "lock": {
           "never": "Tidak Pernah"
         },
+        "updateCard": {},
         "updateVersion": {
           "okText": "Lihat Tutorial",
           "successTip": "Anda menggunakan versi terbaru",
@@ -1991,7 +2002,11 @@
       "btnForgotPassword": "Lupa Kata Sandi?",
       "title": "Hippo Wallet",
       "description": "Dompet andalan Anda untuk Ethereum dan EVM",
-      "biometricFailed": "Pembukaan biometrik gagal"
+      "biometricFailed": "Pembukaan biometrik gagal",
+      "biometricSunsetTip": "Buka kunci biometrik tidak akan tersedia lagi mulai 1 Januari 2027. Silakan beralih ke buka kunci dengan kata sandi sekarang. Ini akan menonaktifkan buka kunci biometrik.",
+      "biometricSunsetTitle": "Beralih ke buka kunci dengan kata sandi",
+      "biometricSunsetUsePassword": "Gunakan kata sandi",
+      "biometricSunsetUseBiometric": "Gunakan biometrik"
     },
     "addToken": {
       "balance": "Saldo",
@@ -2350,6 +2365,13 @@
       "searchButton": "Cari",
       "searchPlaceholder": "Cari nama Dapp"
     },
+    "rabbyPoints": {
+      "claimItem": {},
+      "claimModal": {},
+      "referralCode": {
+        "verifyAddressModal": {}
+      }
+    },
     "customTestnet": {
       "CustomTestnetForm": {
         "rpcUrl": "RPC URL",
@@ -2391,6 +2413,25 @@
     "sign": {
       "transactionSpeed": "Kecepatan Transaksi"
     },
+    "ecology": {
+      "sonic": {
+        "home": {},
+        "points": {}
+      },
+      "dbk": {
+        "home": {},
+        "bridge": {
+          "tabs": {},
+          "info": {},
+          "error": {},
+          "ActivityPopup": {
+            "status": {}
+          },
+          "WithdrawConfirmPopup": {}
+        },
+        "minNFT": {}
+      }
+    },
     "miniSignFooterBar": {
       "status": {
         "txCreated": "Transaksi dibuat",
@@ -2404,6 +2445,21 @@
       "signWithOneKey": "Tandatangani dengan OneKey",
       "cancleDesc": "Gas Price dinaikkan {{percent}} agar pembatalan lebih cepat",
       "speedUpDesc": "Gas Price dinaikkan {{percent}} agar transaksi lebih cepat"
+    },
+    "gasAccount": {
+      "history": {},
+      "loginInTip": {},
+      "loginConfirmModal": {},
+      "gasAccountList": {},
+      "logoutConfirmModal": {},
+      "depositPopup": {},
+      "withdrawPopup": {},
+      "withdrawConfirmModal": {},
+      "GasAccountDepositTipPopup": {},
+      "switchLoginAddressBeforeDeposit": {},
+      "about": {},
+      "benefitCard": {},
+      "depositPayPopup": {}
     },
     "safeMessageQueue": {
       "loading": "Memuat pesan",
@@ -2613,6 +2669,9 @@
       "alert": "Tidak dapat terhubung ke Dapp karena tidak menampilkan Hippo Wallet sebagai pilihan?",
       "step1Desc": "Izinkan Hippo menyamar sebagai MetaMask di Dapp saat ini",
       "step1": "Langkah 1"
+    },
+    "syncToMobile": {
+      "selectAddress": {}
     },
     "search": {
       "sectionHeader": {
@@ -2926,6 +2985,89 @@
       "opening": "Membuka {{name}}...",
       "serviceNotSupported": "Layanan tidak didukung di wilayah Anda saat ini."
     },
+    "perps": {
+      "closeAllPopup": {},
+      "cancelAllOrdersPopup": {},
+      "limitOrderDetail": {},
+      "toast": {},
+      "closePositionPopup": {},
+      "candleMenuKey": {},
+      "PerpsCard": {
+        "period": {}
+      },
+      "newUserProcess": {},
+      "historyDetail": {
+        "title": {}
+      },
+      "logoutConfirmModal": {},
+      "depositAmountPopup": {
+        "estReceiveTooltipV2": "Setoran lintas rantai diproses melalui {{name}}, mungkin terjadi selisih harga. Perkiraan kedatangan dalam {{number}} detik.",
+        "estReceiveTooltipNoTimeV2": "Setoran lintas rantai diproses melalui {{name}}, mungkin terjadi slippage."
+      },
+      "home": {},
+      "singleCoin": {},
+      "accountSelector": {},
+      "riskLevel": {
+        "danger": {},
+        "warning": {},
+        "safe": {}
+      },
+      "searchPerpsPopup": {},
+      "categories": {},
+      "invitePopup": {},
+      "newUserGuide": {},
+      "PerpsDepositCard": {},
+      "EnableUnifiedAccount": {},
+      "PerpsSpotSwap": {},
+      "PerpsTransferToPerps": {},
+      "PerpsMultiBalance": {},
+      "PerpsAbout": {},
+      "perpsWidgetGuide": {}
+    },
+    "perpsPro": {
+      "chatArea": {},
+      "userInfo": {
+        "tab": {},
+        "emptyMessage": {},
+        "positionInfo": {},
+        "openOrders": {},
+        "distanceRiskTag": {},
+        "twap": {},
+        "status": {},
+        "assets": {},
+        "floatingWidget": {}
+      },
+      "statusBar": {},
+      "orderConfirm": {
+        "orderTypeName": {}
+      },
+      "settings": {
+        "orderConfirmationRow": {},
+        "accountTypeOption": {}
+      },
+      "tradingPanel": {
+        "slippagePage": {},
+        "limitOrderTypeOptions": {}
+      },
+      "marginMode": {},
+      "leverage": {},
+      "editTpSl": {},
+      "positionTpSl": {},
+      "accountInfo": {},
+      "accountActions": {},
+      "orderBook": {},
+      "editMargin": {},
+      "topBar": {}
+    },
+    "perpsDetail": {
+      "PerpsAddPositionPopup": {},
+      "PerpsOpenPositionPopup": {},
+      "PerpEditLimitPriceTag": {},
+      "PerpsEditMarginPopup": {},
+      "PerpsClosePositionPopup": {},
+      "PerpsAutoCloseModal": {},
+      "simpleAccount": {}
+    },
     "desktopSmallSwap": {
       "failReason": {
         "missingRequiredParams": "Parameter yang diperlukan tidak ada",
@@ -2979,6 +3121,19 @@
         "continue": "Lanjutkan",
         "send": "Mengirim permintaan penandatanganan"
       }
+    },
+    "staking": {
+      "actions": {},
+      "filter": {},
+      "empty": {},
+      "error": {},
+      "metrics": {},
+      "tabs": {},
+      "detail": {},
+      "about": {},
+      "security": {},
+      "portfolio": {},
+      "actionModal": {}
     },
     "manageBatchApprovals": {
       "cols": {
@@ -3116,6 +3271,7 @@
     "Uploader": {
       "placeholder": "Pilih file JSON"
     },
+    "WalletConnectBridgeModal": {},
     "PillsSwitch": {
       "NetSwitchTabs": {
         "testnet": "Jaringan Kustom",
@@ -3181,6 +3337,8 @@
     "testnetCheckModal": {
       "title": "Aktifkan \"Testnet\" melalui \"Lainnya\" sebelum masuk ke testnet."
     },
+    "EcologyNavBar": {},
+    "EcologyNoticeModal": {},
     "ReserveGasPopup": {
       "fast": "Normal",
       "title": "Cadangan Gas",
@@ -3348,7 +3506,12 @@
         "notAllowInBootloaderMode": "Silakan gunakan dalam mode normal",
         "deviceCheckPassphraseStateError": "Akun tidak cocok dengan alamat buka kunci perangkat saat ini. Silakan konfirmasi bahwa perangkat dan alamat akun konsisten dan coba lagi",
         "actionCancel": "Operasi dibatalkan",
-        "deviceNeedsWebHIDPermission": "Perangkat tidak ditemukan atau memerlukan izin WebHID"
+        "deviceNeedsWebHIDPermission": "Perangkat tidak ditemukan atau memerlukan izin WebUSB",
+        "deviceNotOpenedPassphrase": "Perlindungan frasa sandi nonaktif. Aktifkan untuk membuka dompet tersembunyi.",
+        "pinInvalid": "PIN salah. Coba lagi di OneKey Anda.",
+        "deviceBusy": "OneKey sedang sibuk. Selesaikan operasi saat ini, lalu coba lagi.",
+        "deviceInterrupted": "Koneksi ke OneKey terputus. Hubungkan kembali perangkat.",
+        "webUSBUnavailable": "Browser ini tidak mendukung WebUSB."
       }
     },
     "feedback": {

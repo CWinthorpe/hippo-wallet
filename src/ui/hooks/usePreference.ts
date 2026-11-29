@@ -52,7 +52,6 @@ function isFinalDarkMode(themeMode: DARK_MODE_TYPE, isDarkOnSystem: boolean) {
       userSelectedDark &&
       (hashValue?.startsWith('#/new-user/') ||
         [
-          '#/mnemonics/create',
           '#/import/mnemonics',
 
           '#/import/select-address',

@@ -31,9 +31,13 @@ export const schemaV5 = {
   balance: balanceSchema,
 };
 
-export const schema = {
+export const schemaV7 = {
   ...schemaV5,
   nft: nftSchema,
+};
+
+export const schema = {
+  ...schemaV7,
 };
 
 export type DexieEntityTable = HistoryTable &

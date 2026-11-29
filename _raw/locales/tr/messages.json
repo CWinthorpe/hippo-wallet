@@ -945,6 +945,7 @@
         "oneKeySigned": "İmzalandı. İşlem oluşturuluyor ({{current}}/{{total}})"
       }
     },
+    "gasTopUp": {},
     "swap": {
       "title": "Takas",
       "pendingTip": "Tx gönderildi. Eğer tx uzun saatler boyunca beklemede kalırsa, ayarlar sekmesinden beklemedeki işlemleri temizlemeyi deneyebilirsiniz.",
@@ -1165,6 +1166,7 @@
           "count": "{{count}} içinde"
         },
         "whatsNew": "Yenilikler",
+        "firstNotice": {},
         "importType": "{{type}} tarafından içe aktarıldı",
         "missingDataTooltip": "Bakiyen, {{text}} ile ilgili mevcut ağ sorunları nedeniyle güncellenmeyebilir.",
         "chainEnd": "zincir",
@@ -1296,6 +1298,7 @@
         "disableWhitelistTip": "Devre dışı bırakıldığında herhangi bir adrese varlık gönderebilirsiniz",
         "warning": "Uyarı",
         "clearWatchAddressContent": "Tüm İzleme Modu adreslerini silmek istediğinizden emin misiniz?",
+        "updateCard": {},
         "updateVersion": {
           "content": "Hippo Cüzdanı için yeni bir güncelleme mevcut. Manuel olarak nasıl güncelleneceğini kontrol etmek için tıklayın.",
           "okText": "Eğiticiye Bak",
@@ -1997,7 +2000,11 @@
       "btnForgotPassword": "Şifrenizi mi unuttunuz?",
       "title": "Hippo Wallet",
       "description": "Ethereum ve EVM için tercih ettiğiniz cüzdan",
-      "biometricFailed": "Biyometrik kilit açma başarısız oldu"
+      "biometricFailed": "Biyometrik kilit açma başarısız oldu",
+      "biometricSunsetTip": "Biyometrik kilit açma, 1 Ocak 2027'den itibaren artık kullanılamayacak. Lütfen şimdi şifreyle kilit açmaya geçin. Bu işlem biyometrik kilit açmayı kapatır.",
+      "biometricSunsetTitle": "Şifreyle kilit açmaya geçin",
+      "biometricSunsetUsePassword": "Şifre kullan",
+      "biometricSunsetUseBiometric": "Biyometrik kullan"
     },
     "addToken": {
       "noTokenFound": "Token bulunamadı",
@@ -2263,6 +2270,14 @@
       "desc": "{{brandName}} donanım cüzdanındaki QR kodunu tarayın",
       "btnText": "Tekrar Dene"
     },
+    "bridge": {
+      "showMore": {},
+      "settingModal": {
+        "confirmModal": {}
+      },
+      "tokenPairDrawer": {},
+      "pendingItem": {}
+    },
     "pendingDetail": {
       "Header": {
         "predictTime": "Tahmini onay süresi"
@@ -2356,6 +2371,13 @@
       "searchButton": "Ara",
       "searchPlaceholder": "Dapp adını ara"
     },
+    "rabbyPoints": {
+      "claimItem": {},
+      "claimModal": {},
+      "referralCode": {
+        "verifyAddressModal": {}
+      }
+    },
     "customTestnet": {
       "CustomTestnetForm": {
         "nativeTokenSymbolRequired": "Lütfen para birimi simgesini girin",
@@ -2397,6 +2419,25 @@
     "sign": {
       "transactionSpeed": "İşlem Hızı"
     },
+    "ecology": {
+      "sonic": {
+        "home": {},
+        "points": {}
+      },
+      "dbk": {
+        "home": {},
+        "bridge": {
+          "tabs": {},
+          "info": {},
+          "error": {},
+          "ActivityPopup": {
+            "status": {}
+          },
+          "WithdrawConfirmPopup": {}
+        },
+        "minNFT": {}
+      }
+    },
     "miniSignFooterBar": {
       "status": {
         "txCreated": "İşlem oluşturuldu",
@@ -2410,6 +2451,21 @@
       "speedUpDesc": "Daha hızlı onay için gas fiyatı {{percent}} artırıldı",
       "cancleDesc": "Daha hızlı iptal için gas fiyatı {{percent}} artırıldı",
       "speedUpTitle": "Hızlandırmak"
+    },
+    "gasAccount": {
+      "history": {},
+      "loginInTip": {},
+      "loginConfirmModal": {},
+      "logoutConfirmModal": {},
+      "depositPopup": {},
+      "withdrawPopup": {},
+      "withdrawConfirmModal": {},
+      "GasAccountDepositTipPopup": {},
+      "switchLoginAddressBeforeDeposit": {},
+      "gasAccountList": {},
+      "about": {},
+      "benefitCard": {},
+      "depositPayPopup": {}
     },
     "safeMessageQueue": {
       "noData": "Mesaj yok",
@@ -2619,6 +2675,9 @@
       "alert": "Bir Dapp'e bağlanamıyor musunuz çünkü Hippo Wallet bir seçenek olarak gözükmüyor mu?",
       "noDappFound": "Dapp bulunamadı",
       "manage": "İzin Verilen Dapp'leri Yönet"
+    },
+    "syncToMobile": {
+      "selectAddress": {}
     },
     "search": {
       "sectionHeader": {
@@ -2932,6 +2991,89 @@
       "serviceNotSupported": "Hizmet, mevcut bölgenizde desteklenmiyor.",
       "opening": "Açılıyor {{name}}..."
     },
+    "perps": {
+      "closeAllPopup": {},
+      "cancelAllOrdersPopup": {},
+      "limitOrderDetail": {},
+      "toast": {},
+      "closePositionPopup": {},
+      "candleMenuKey": {},
+      "PerpsCard": {
+        "period": {}
+      },
+      "newUserProcess": {},
+      "historyDetail": {
+        "title": {}
+      },
+      "logoutConfirmModal": {},
+      "depositAmountPopup": {
+        "estReceiveTooltipV2": "Zincirler arası yatırma {{name}} üzerinden işlenir ve bir miktar fiyat kayması oluşabilir. Tahmini varış süresi {{number}} saniyedir.",
+        "estReceiveTooltipNoTimeV2": "Zincirler arası yatırma {{name}} üzerinden işlenir ve bir miktar fiyat kayması oluşabilir."
+      },
+      "home": {},
+      "singleCoin": {},
+      "accountSelector": {},
+      "riskLevel": {
+        "danger": {},
+        "warning": {},
+        "safe": {}
+      },
+      "searchPerpsPopup": {},
+      "categories": {},
+      "invitePopup": {},
+      "newUserGuide": {},
+      "PerpsDepositCard": {},
+      "EnableUnifiedAccount": {},
+      "PerpsSpotSwap": {},
+      "PerpsTransferToPerps": {},
+      "PerpsMultiBalance": {},
+      "PerpsAbout": {},
+      "perpsWidgetGuide": {}
+    },
+    "perpsPro": {
+      "chatArea": {},
+      "userInfo": {
+        "tab": {},
+        "emptyMessage": {},
+        "positionInfo": {},
+        "openOrders": {},
+        "distanceRiskTag": {},
+        "twap": {},
+        "status": {},
+        "assets": {},
+        "floatingWidget": {}
+      },
+      "statusBar": {},
+      "orderConfirm": {
+        "orderTypeName": {}
+      },
+      "settings": {
+        "orderConfirmationRow": {},
+        "accountTypeOption": {}
+      },
+      "tradingPanel": {
+        "slippagePage": {},
+        "limitOrderTypeOptions": {}
+      },
+      "marginMode": {},
+      "leverage": {},
+      "editTpSl": {},
+      "positionTpSl": {},
+      "accountInfo": {},
+      "accountActions": {},
+      "orderBook": {},
+      "editMargin": {},
+      "topBar": {}
+    },
+    "perpsDetail": {
+      "PerpsAddPositionPopup": {},
+      "PerpsOpenPositionPopup": {},
+      "PerpEditLimitPriceTag": {},
+      "PerpsEditMarginPopup": {},
+      "PerpsClosePositionPopup": {},
+      "PerpsAutoCloseModal": {},
+      "simpleAccount": {}
+    },
     "desktopSmallSwap": {
       "failReason": {
         "missingRequiredParams": "Eksik zorunlu parametreler",
@@ -2985,6 +3127,19 @@
         "continue": "Devam",
         "send": "İmza isteği gönderiliyor"
       }
+    },
+    "staking": {
+      "actions": {},
+      "filter": {},
+      "empty": {},
+      "error": {},
+      "metrics": {},
+      "tabs": {},
+      "detail": {},
+      "about": {},
+      "security": {},
+      "portfolio": {},
+      "actionModal": {}
     },
     "manageBatchApprovals": {
       "cols": {
@@ -3122,6 +3277,7 @@
     "Uploader": {
       "placeholder": "Bir JSON dosyası seçin"
     },
+    "WalletConnectBridgeModal": {},
     "PillsSwitch": {
       "NetSwitchTabs": {
         "mainnet": "Entegre Ağlar",
@@ -3187,6 +3343,8 @@
     "testnetCheckModal": {
       "title": "Test ağlarında imza atmadan önce \"Daha Fazla\" altında \"Test Ağlarını Etkinleştir\"i açın"
     },
+    "EcologyNavBar": {},
+    "EcologyNoticeModal": {},
     "ReserveGasPopup": {
       "doNotReserve": "Gas ayırma",
       "title": "Rezerv Gaz",
@@ -3354,7 +3512,12 @@
         "notAllowInBootloaderMode": "Normal modda kullanın",
         "deviceCheckPassphraseStateError": "Hesap, mevcut cihaz kilit açma adresi ile eşleşmiyor. Cihaz ve hesap adresinin tutarlı olduğunu doğrulayın ve tekrar deneyin",
         "actionCancel": "İşlem iptal edildi",
-        "deviceNeedsWebHIDPermission": "Cihaz bulunamadı veya WebHID izni gerekiyor"
+        "deviceNeedsWebHIDPermission": "Cihaz bulunamadı veya WebUSB izni gerekiyor",
+        "deviceNotOpenedPassphrase": "Parola koruması kapalı. Gizli cüzdanı açmak için korumayı etkinleştirin.",
+        "pinInvalid": "PIN yanlış. OneKey üzerinde tekrar deneyin.",
+        "deviceBusy": "OneKey meşgul. Geçerli işlemi bitirip tekrar deneyin.",
+        "deviceInterrupted": "OneKey bağlantısı kesildi. Cihazı yeniden bağlayın.",
+        "webUSBUnavailable": "Bu tarayıcı WebUSB'yi desteklemiyor."
       }
     },
     "feedback": {

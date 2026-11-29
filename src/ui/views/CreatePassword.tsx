@@ -6,9 +6,10 @@ import { useWallet, useWalletRequest } from 'ui/utils';
 import UnlockLogo from 'ui/assets/unlock-logo.svg';
 import IconCheck from 'ui/assets/check.svg';
 import clsx from 'clsx';
-import { useCss, useToggle } from 'react-use';
+import { useToggle } from 'react-use';
 import ReactMarkdown from 'react-markdown';
 import TermOfUse from '@/constant/term-of-use.md';
+import styles from './CreatePassword.module.css';
 
 const MINIMUM_PASSWORD_LENGTH = 8;
 
@@ -80,52 +81,12 @@ const CreatePassword = () => {
     toggleVisible();
   };
 
-  const drawClassName = useCss({
-    '& .ant-drawer-content': {
-      boxShadow: '0px -12px 20px rgba(82, 86, 115, 0.1)',
-      borderRadius: '16px 16px 0px 0',
-    },
-    '& .ant-drawer-body': {
-      'h1,h2': {
-        fontSize: '15px',
-        fontWeight: '700',
-        color: 'var(--r-neutral-title1)',
-        margin: '20px 0',
-      },
-      p: {
-        margin: '0 0 10px 0',
-      },
-      li: {
-        marginTop: '4px',
-      },
-      'p,li': {
-        fontSize: '14px',
-        color: 'var(--r-neutral-body)',
-      },
-      'ol, ul': {
-        listStyle: 'disc outside none',
-        paddingLeft: '14px ',
-      },
-    },
-  });
-  const spinClass = useCss({
-    '&.ant-spin-nested-loading ,& .ant-spin-container': {
-      height: '100%',
-    },
-    '& .ant-form-item-control > div:last-child.ant-form-item-control-input': {
-      margin: '0 0 26px 0',
-    },
-    '& .ant-form-item-control > div:last-child.ant-form-item-explain.ant-form-item-explain-error': {
-      margin: '8px 0 4px 0',
-    },
-  });
-
   useEffect(() => {
     init();
   }, []);
 
   return (
-    <Spin spinning={loading} wrapperClassName={spinClass} size="large">
+    <Spin spinning={loading} wrapperClassName={styles.spin} size="large">
       <div className="rabby-container h-full bg-r-neutral-card2">
         <Form
           className="h-full"
@@ -260,7 +221,7 @@ const CreatePassword = () => {
         width={'100%'}
         visible={visible}
         onClose={toggleVisible}
-        className={clsx(drawClassName, 'is-support-darkmode')}
+        className={clsx(styles.touDrawer, 'is-support-darkmode')}
         contentWrapperStyle={{
           boxShadow: '0px -12px 20px rgba(82, 86, 115, 0.1)',
           borderRadius: '16px 16px 0px 0',

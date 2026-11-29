@@ -14,7 +14,12 @@
         "notAllowInBootloaderMode": "Veuillez utiliser en mode normal",
         "deviceCheckPassphraseStateError": "Le compte ne correspond pas à l'adresse de déverrouillage de l'appareil actuel. Vérifiez que l'appareil et l'adresse du compte correspondent, puis réessayez",
         "actionCancel": "Opération annulée",
-        "deviceNeedsWebHIDPermission": "Appareil introuvable ou autorisation WebHID requise"
+        "deviceNeedsWebHIDPermission": "Appareil introuvable ou autorisation WebUSB requise",
+        "deviceNotOpenedPassphrase": "La protection par phrase secrète est désactivée. Activez-la pour ouvrir le portefeuille caché.",
+        "pinInvalid": "Code PIN incorrect. Réessayez sur votre OneKey.",
+        "deviceBusy": "OneKey est occupé. Terminez l’opération en cours, puis réessayez.",
+        "deviceInterrupted": "La connexion à OneKey a été interrompue. Reconnectez l’appareil.",
+        "webUSBUnavailable": "Ce navigateur ne prend pas en charge WebUSB."
       }
     },
     "error": {
@@ -184,6 +189,7 @@
     "Uploader": {
       "placeholder": "Sélectionner un fichier JSON"
     },
+    "WalletConnectBridgeModal": {},
     "signPermissionCheckModal": {
       "reconnect": "Reconnecter DApp",
       "title": "Vous autorisez cette DApp à signer uniquement sur les réseaux de test"
@@ -191,6 +197,8 @@
     "testnetCheckModal": {
       "title": "Activez « Activer les testnets » dans « Plus » avant de signer sur les réseaux de test"
     },
+    "EcologyNavBar": {},
+    "EcologyNoticeModal": {},
     "ReserveGasPopup": {
       "title": "Réserver du gas",
       "normal": "Lent",
@@ -907,6 +915,7 @@
         "view": "Voir",
         "viewFirstOne": "Voir le premier",
         "whatsNew": "Quoi de neuf",
+        "firstNotice": {},
         "chain": " réseau, ",
         "chainEnd": " réseau",
         "missingDataTooltip": "Le solde peut ne pas être mis à jour en raison de problèmes de réseau actuels avec {{text}}.",
@@ -1061,6 +1070,7 @@
         "supportedChains": "Réseaux intégrés",
         "testnetBackendServiceUrl": "URL du service backend testnet",
         "updateAvailable": "Mise à jour disponible",
+        "updateCard": {},
         "updateVersion": {
           "content": "Une nouvelle mise à jour de Hippo Wallet est disponible. Cliquez pour découvrir comment effectuer la mise à jour manuellement.",
           "okText": "Voir le tutoriel",
@@ -1202,6 +1212,7 @@
     "ethSign": {
       "alert": "Signer avec \"eth_sign\" peut entraîner une perte d'actifs. Pour votre sécurité, Hippo ne prend pas en charge cette méthode."
     },
+    "gasTopUp": {},
     "importQrBase": {
       "btnText": "Essayer à nouveau",
       "desc": "Scanner le code QR du wallet matériel {{brandName}}"
@@ -2576,7 +2587,11 @@
       "title": "Hippo Wallet",
       "btnForgotPassword": "Mot de passe oublié ?",
       "description": "Votre portefeuille incontournable pour Ethereum et EVM",
-      "biometricFailed": "Le déverrouillage biométrique a échoué"
+      "biometricFailed": "Le déverrouillage biométrique a échoué",
+      "biometricSunsetTip": "Le déverrouillage biométrique ne sera plus disponible à partir du 1er janvier 2027. Veuillez passer dès maintenant au déverrouillage par mot de passe. Cela désactivera le déverrouillage biométrique.",
+      "biometricSunsetTitle": "Passer au déverrouillage par mot de passe",
+      "biometricSunsetUsePassword": "Mot de passe",
+      "biometricSunsetUseBiometric": "Biométrie"
     },
     "welcome": {
       "step1": {
@@ -2668,6 +2683,14 @@
         "pending": "Vérification de l'état..."
       }
     },
+    "bridge": {
+      "showMore": {},
+      "settingModal": {
+        "confirmModal": {}
+      },
+      "tokenPairDrawer": {},
+      "pendingItem": {}
+    },
     "dappSearch": {
       "searchResult": {
         "foundDapps": "<2>{{count}}</2> DApps trouvées",
@@ -2681,6 +2704,13 @@
       "listBy": "DApp répertoriée par",
       "searchButton": "Rechercher",
       "searchPlaceholder": "Rechercher le nom d'une DApp"
+    },
+    "rabbyPoints": {
+      "claimItem": {},
+      "claimModal": {},
+      "referralCode": {
+        "verifyAddressModal": {}
+      }
     },
     "customTestnet": {
       "CustomTestnetForm": {
@@ -2723,6 +2753,25 @@
     "sign": {
       "transactionSpeed": "Vitesse de transaction"
     },
+    "ecology": {
+      "sonic": {
+        "home": {},
+        "points": {}
+      },
+      "dbk": {
+        "home": {},
+        "bridge": {
+          "tabs": {},
+          "info": {},
+          "error": {},
+          "ActivityPopup": {
+            "status": {}
+          },
+          "WithdrawConfirmPopup": {}
+        },
+        "minNFT": {}
+      }
+    },
     "miniSignFooterBar": {
       "status": {
         "txSendings": "Envoi de la demande de signature ({{current}}/{{total}})",
@@ -2736,6 +2785,21 @@
       "cancelTitle": "Annulation on-chain",
       "speedUpDesc": "Le prix du gas a augmenté de {{percent}} pour accélérer la transaction",
       "cancleDesc": "Le prix du gas a augmenté de {{percent}} pour annuler la transaction plus rapidement"
+    },
+    "gasAccount": {
+      "history": {},
+      "loginInTip": {},
+      "loginConfirmModal": {},
+      "logoutConfirmModal": {},
+      "depositPopup": {},
+      "withdrawPopup": {},
+      "withdrawConfirmModal": {},
+      "GasAccountDepositTipPopup": {},
+      "switchLoginAddressBeforeDeposit": {},
+      "gasAccountList": {},
+      "about": {},
+      "benefitCard": {},
+      "depositPayPopup": {}
     },
     "safeMessageQueue": {
       "noData": "Aucun message",
@@ -2945,6 +3009,9 @@
       "title": "Connecter Hippo en se faisant passer pour MetaMask",
       "manage": "Gérer les DApps autorisées",
       "step2": "Étape 2"
+    },
+    "syncToMobile": {
+      "selectAddress": {}
     },
     "search": {
       "sectionHeader": {
@@ -3258,6 +3325,89 @@
       "opening": "Ouverture de {{name}}...",
       "serviceNotSupported": "Le service n'est pas pris en charge dans votre région actuelle."
     },
+    "perps": {
+      "closeAllPopup": {},
+      "cancelAllOrdersPopup": {},
+      "limitOrderDetail": {},
+      "toast": {},
+      "closePositionPopup": {},
+      "candleMenuKey": {},
+      "PerpsCard": {
+        "period": {}
+      },
+      "newUserProcess": {},
+      "historyDetail": {
+        "title": {}
+      },
+      "logoutConfirmModal": {},
+      "depositAmountPopup": {
+        "estReceiveTooltipV2": "Le dépôt cross-chain est traité via {{name}}, ce qui peut entraîner un léger slippage. Arrivée estimée dans {{number}}s.",
+        "estReceiveTooltipNoTimeV2": "Le dépôt cross-chain est traité via {{name}} et peut subir un léger slippage."
+      },
+      "home": {},
+      "singleCoin": {},
+      "accountSelector": {},
+      "riskLevel": {
+        "danger": {},
+        "warning": {},
+        "safe": {}
+      },
+      "searchPerpsPopup": {},
+      "categories": {},
+      "invitePopup": {},
+      "newUserGuide": {},
+      "PerpsDepositCard": {},
+      "EnableUnifiedAccount": {},
+      "PerpsSpotSwap": {},
+      "PerpsTransferToPerps": {},
+      "PerpsMultiBalance": {},
+      "PerpsAbout": {},
+      "perpsWidgetGuide": {}
+    },
+    "perpsPro": {
+      "chatArea": {},
+      "userInfo": {
+        "tab": {},
+        "emptyMessage": {},
+        "positionInfo": {},
+        "openOrders": {},
+        "distanceRiskTag": {},
+        "twap": {},
+        "status": {},
+        "assets": {},
+        "floatingWidget": {}
+      },
+      "statusBar": {},
+      "orderConfirm": {
+        "orderTypeName": {}
+      },
+      "settings": {
+        "orderConfirmationRow": {},
+        "accountTypeOption": {}
+      },
+      "tradingPanel": {
+        "slippagePage": {},
+        "limitOrderTypeOptions": {}
+      },
+      "marginMode": {},
+      "leverage": {},
+      "editTpSl": {},
+      "positionTpSl": {},
+      "accountInfo": {},
+      "accountActions": {},
+      "orderBook": {},
+      "editMargin": {},
+      "topBar": {}
+    },
+    "perpsDetail": {
+      "PerpsAddPositionPopup": {},
+      "PerpsOpenPositionPopup": {},
+      "PerpEditLimitPriceTag": {},
+      "PerpsEditMarginPopup": {},
+      "PerpsClosePositionPopup": {},
+      "PerpsAutoCloseModal": {},
+      "simpleAccount": {}
+    },
     "desktopSmallSwap": {
       "failReason": {
         "missingRequiredParams": "Paramètres requis manquants",
@@ -3311,6 +3461,19 @@
         "continue": "Continuer",
         "send": "Envoi de la demande de signature"
       }
+    },
+    "staking": {
+      "actions": {},
+      "filter": {},
+      "empty": {},
+      "error": {},
+      "metrics": {},
+      "tabs": {},
+      "detail": {},
+      "about": {},
+      "security": {},
+      "portfolio": {},
+      "actionModal": {}
     },
     "manageBatchApprovals": {
       "cols": {

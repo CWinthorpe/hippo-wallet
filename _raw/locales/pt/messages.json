@@ -945,6 +945,7 @@
         "oneKeySigned": "Assinado. A criar a transação ({{current}}/{{total}})"
       }
     },
+    "gasTopUp": {},
     "swap": {
       "rabbyFee": {
         "title": "Taxa Hippo",
@@ -1066,6 +1067,14 @@
       "search-by-token-name-address": "Pesquisar Nome / Endereço do Token",
       "best-subtitle": "A melhor cotação é determinada pelo menor custo total estimado, incluindo a taxa de câmbio e as taxas de gas."
     },
+    "bridge": {
+      "showMore": {},
+      "settingModal": {
+        "confirmModal": {}
+      },
+      "tokenPairDrawer": {},
+      "pendingItem": {}
+    },
     "manageAddress": {
       "whitelisted-address": "Endereço na lista branca",
       "manage-address": "Gerir Endereço",
@@ -1158,6 +1167,7 @@
         "soon": "Em breve",
         "comingSoon": "Em breve",
         "whatsNew": "O que há de novo",
+        "firstNotice": {},
         "refreshTheWebPageToTakeEffect": "Atualize a página da web para que tenha efeito.",
         "flip": "Virar",
         "pendingCountPlural": "{{countStr}} Pendentes",
@@ -1272,6 +1282,7 @@
         "lock": {
           "never": "Nunca"
         },
+        "updateCard": {},
         "updateVersion": {
           "okText": "Veja o Tutorial",
           "title": "Atualização Disponível",
@@ -1991,7 +2002,11 @@
       "title": "Hippo Wallet",
       "btnForgotPassword": "Esqueceu a palavra-passe?",
       "description": "A sua carteira de referência para Ethereum e EVM",
-      "biometricFailed": "Desbloqueio biométrico falhou"
+      "biometricFailed": "Desbloqueio biométrico falhou",
+      "biometricSunsetTip": "O desbloqueio biométrico deixará de estar disponível a partir de 1 de janeiro de 2027. Por favor, mude agora para o desbloqueio por palavra-passe. Isto irá desativar o desbloqueio biométrico.",
+      "biometricSunsetTitle": "Mudar para desbloqueio por palavra-passe",
+      "biometricSunsetUsePassword": "Usar palavra-passe",
+      "biometricSunsetUseBiometric": "Usar biometria"
     },
     "addToken": {
       "title": "Adicione um token personalizado ao Hippo",
@@ -2350,6 +2365,13 @@
       "searchButton": "Pesquisar",
       "searchPlaceholder": "Pesquisar nome do Dapp"
     },
+    "rabbyPoints": {
+      "claimItem": {},
+      "claimModal": {},
+      "referralCode": {
+        "verifyAddressModal": {}
+      }
+    },
     "customTestnet": {
       "CustomTestnetForm": {
         "name": "Nome da rede",
@@ -2391,6 +2413,25 @@
     "sign": {
       "transactionSpeed": "Velocidade da Transação"
     },
+    "ecology": {
+      "sonic": {
+        "home": {},
+        "points": {}
+      },
+      "dbk": {
+        "home": {},
+        "bridge": {
+          "tabs": {},
+          "info": {},
+          "error": {},
+          "ActivityPopup": {
+            "status": {}
+          },
+          "WithdrawConfirmPopup": {}
+        },
+        "minNFT": {}
+      }
+    },
     "miniSignFooterBar": {
       "status": {
         "txCreated": "Transação criada",
@@ -2404,6 +2445,21 @@
       "signWithOneKey": "Assine com OneKey",
       "cancelTitle": "Cancelamento on-chain",
       "cancleDesc": "O preço do gas aumentou {{percent}} para cancelar a transação mais depressa"
+    },
+    "gasAccount": {
+      "history": {},
+      "loginInTip": {},
+      "loginConfirmModal": {},
+      "gasAccountList": {},
+      "logoutConfirmModal": {},
+      "depositPopup": {},
+      "withdrawPopup": {},
+      "withdrawConfirmModal": {},
+      "GasAccountDepositTipPopup": {},
+      "switchLoginAddressBeforeDeposit": {},
+      "about": {},
+      "benefitCard": {},
+      "depositPayPopup": {}
     },
     "safeMessageQueue": {
       "loading": "A carregar mensagens",
@@ -2613,6 +2669,9 @@
       "step1Desc": "Permitir que o Hippo se disfarce de MetaMask no Dapp atual",
       "step2Desc": "Atualizar e ligar via MetaMask",
       "step1": "Passo 1"
+    },
+    "syncToMobile": {
+      "selectAddress": {}
     },
     "search": {
       "sectionHeader": {
@@ -2926,6 +2985,89 @@
       "serviceNotSupported": "O serviço não é suportado na sua região atual.",
       "opening": "A abrir {{name}}..."
     },
+    "perps": {
+      "closeAllPopup": {},
+      "cancelAllOrdersPopup": {},
+      "limitOrderDetail": {},
+      "toast": {},
+      "closePositionPopup": {},
+      "candleMenuKey": {},
+      "PerpsCard": {
+        "period": {}
+      },
+      "newUserProcess": {},
+      "historyDetail": {
+        "title": {}
+      },
+      "logoutConfirmModal": {},
+      "depositAmountPopup": {
+        "estReceiveTooltipV2": "O depósito entre blockchains é processado via {{name}}, pode ocorrer algum deslizamento. Chegada estimada em {{number}}s.",
+        "estReceiveTooltipNoTimeV2": "Depósito entre redes é processado via {{name}} e pode ocorrer deslizamento de preço."
+      },
+      "home": {},
+      "singleCoin": {},
+      "accountSelector": {},
+      "riskLevel": {
+        "danger": {},
+        "warning": {},
+        "safe": {}
+      },
+      "searchPerpsPopup": {},
+      "categories": {},
+      "invitePopup": {},
+      "newUserGuide": {},
+      "PerpsDepositCard": {},
+      "EnableUnifiedAccount": {},
+      "PerpsSpotSwap": {},
+      "PerpsTransferToPerps": {},
+      "PerpsMultiBalance": {},
+      "PerpsAbout": {},
+      "perpsWidgetGuide": {}
+    },
+    "perpsPro": {
+      "chatArea": {},
+      "userInfo": {
+        "tab": {},
+        "emptyMessage": {},
+        "positionInfo": {},
+        "openOrders": {},
+        "distanceRiskTag": {},
+        "twap": {},
+        "status": {},
+        "assets": {},
+        "floatingWidget": {}
+      },
+      "statusBar": {},
+      "orderConfirm": {
+        "orderTypeName": {}
+      },
+      "settings": {
+        "orderConfirmationRow": {},
+        "accountTypeOption": {}
+      },
+      "tradingPanel": {
+        "slippagePage": {},
+        "limitOrderTypeOptions": {}
+      },
+      "marginMode": {},
+      "leverage": {},
+      "editTpSl": {},
+      "positionTpSl": {},
+      "accountInfo": {},
+      "accountActions": {},
+      "orderBook": {},
+      "editMargin": {},
+      "topBar": {}
+    },
+    "perpsDetail": {
+      "PerpsAddPositionPopup": {},
+      "PerpsOpenPositionPopup": {},
+      "PerpEditLimitPriceTag": {},
+      "PerpsEditMarginPopup": {},
+      "PerpsClosePositionPopup": {},
+      "PerpsAutoCloseModal": {},
+      "simpleAccount": {}
+    },
     "desktopSmallSwap": {
       "failReason": {
         "missingRequiredParams": "Parâmetros obrigatórios ausentes",
@@ -2979,6 +3121,19 @@
         "continue": "Continuar",
         "send": "A enviar pedido de assinatura"
       }
+    },
+    "staking": {
+      "actions": {},
+      "filter": {},
+      "empty": {},
+      "error": {},
+      "metrics": {},
+      "tabs": {},
+      "detail": {},
+      "about": {},
+      "security": {},
+      "portfolio": {},
+      "actionModal": {}
     },
     "manageBatchApprovals": {
       "cols": {
@@ -3116,6 +3271,7 @@
     "Uploader": {
       "placeholder": "Selecione um ficheiro JSON"
     },
+    "WalletConnectBridgeModal": {},
     "PillsSwitch": {
       "NetSwitchTabs": {
         "testnet": "Rede Personalizada",
@@ -3181,6 +3337,8 @@
     "testnetCheckModal": {
       "title": "Por favor, ative \"Ativar Testnets\" em \"Mais\" antes de assinar em testnets."
     },
+    "EcologyNavBar": {},
+    "EcologyNoticeModal": {},
     "ReserveGasPopup": {
       "normal": "Lento",
       "instant": "Rápido",
@@ -3348,7 +3506,12 @@
         "notAllowInBootloaderMode": "Use no modo normal",
         "deviceCheckPassphraseStateError": "A conta não corresponde ao endereço de desbloqueio do dispositivo atual. Confirme se o dispositivo e o endereço da conta são consistentes e tente novamente",
         "actionCancel": "Operação cancelada",
-        "deviceNeedsWebHIDPermission": "Dispositivo não encontrado ou precisa de permissão WebHID"
+        "deviceNeedsWebHIDPermission": "Dispositivo não encontrado ou precisa de permissão WebUSB",
+        "deviceNotOpenedPassphrase": "A proteção por frase-passe está desativada. Ative-a para abrir a carteira oculta.",
+        "pinInvalid": "PIN incorreto. Tente novamente no seu OneKey.",
+        "deviceBusy": "O OneKey está ocupado. Termine a operação atual e tente novamente.",
+        "deviceInterrupted": "A ligação ao OneKey foi interrompida. Volte a ligar o dispositivo.",
+        "webUSBUnavailable": "Este navegador não suporta WebUSB."
       }
     },
     "feedback": {

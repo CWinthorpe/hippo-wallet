@@ -945,6 +945,7 @@
         "oneKeySigned": "Signiert. Transaktion wird erstellt ({{current}}/{{total}})"
       }
     },
+    "gasTopUp": {},
     "swap": {
       "title": "Tauschen",
       "pendingTip": "Transaktion eingereicht. Wenn die Transaktion lange ausstehend bleibt, können Sie versuchen, ausstehende Transaktionen in den Einstellungen zu löschen.",
@@ -1165,6 +1166,7 @@
           "count": "{{count}} in der"
         },
         "whatsNew": "Was gibt's Neues",
+        "firstNotice": {},
         "importType": "Importiert über {{type}}",
         "chainEnd": " Netzwerk",
         "chain": " Netzwerk, ",
@@ -1296,6 +1298,7 @@
         "disableWhitelistTip": "Sobald die Whitelist deaktiviert ist, können Sie Vermögenswerte an jede Adresse senden",
         "warning": "Warnung",
         "clearWatchAddressContent": "Möchten Sie wirklich alle Nur-Lese-Adressen löschen?",
+        "updateCard": {},
         "updateVersion": {
           "content": "Ein neues Update für Hippo Wallet ist verfügbar. Klicken Sie hier, um zu erfahren, wie Sie manuell aktualisieren können.",
           "okText": "Tutorial ansehen",
@@ -1994,7 +1997,11 @@
       "title": "Hippo Wallet",
       "btnForgotPassword": "Passwort vergessen?",
       "description": "Ihr bevorzugtes Wallet für Ethereum und EVM",
-      "biometricFailed": "Biometrische Entsperrung fehlgeschlagen"
+      "biometricFailed": "Biometrische Entsperrung fehlgeschlagen",
+      "biometricSunsetTip": "Ab dem 1. Januar 2027 ist die biometrische Entsperrung nicht mehr verfügbar. Bitte wechseln Sie jetzt zur Passwort-Entsperrung. Dadurch wird die biometrische Entsperrung deaktiviert.",
+      "biometricSunsetTitle": "Zur Passwort-Entsperrung wechseln",
+      "biometricSunsetUsePassword": "Passwort verwenden",
+      "biometricSunsetUseBiometric": "Biometrie verwenden"
     },
     "addToken": {
       "noTokenFound": "Kein Token gefunden",
@@ -2260,6 +2267,14 @@
       "desc": "Scannen Sie den QR-Code auf der {{brandName}}-Hardware-Wallet",
       "btnText": "Erneut versuchen"
     },
+    "bridge": {
+      "showMore": {},
+      "settingModal": {
+        "confirmModal": {}
+      },
+      "tokenPairDrawer": {},
+      "pendingItem": {}
+    },
     "pendingDetail": {
       "Header": {
         "predictTime": "Voraussichtliche Aufnahme in einen Block in"
@@ -2353,6 +2368,13 @@
       "searchButton": "Suchen",
       "searchPlaceholder": "DApp-Namen suchen"
     },
+    "rabbyPoints": {
+      "claimItem": {},
+      "claimModal": {},
+      "referralCode": {
+        "verifyAddressModal": {}
+      }
+    },
     "customTestnet": {
       "CustomTestnetForm": {
         "nativeTokenSymbol": "Währungssymbol",
@@ -2394,6 +2416,25 @@
     "sign": {
       "transactionSpeed": "Transaktionsgeschwindigkeit"
     },
+    "ecology": {
+      "sonic": {
+        "home": {},
+        "points": {}
+      },
+      "dbk": {
+        "home": {},
+        "bridge": {
+          "tabs": {},
+          "info": {},
+          "error": {},
+          "ActivityPopup": {
+            "status": {}
+          },
+          "WithdrawConfirmPopup": {}
+        },
+        "minNFT": {}
+      }
+    },
     "miniSignFooterBar": {
       "status": {
         "txSending": "Signieranfrage wird gesendet",
@@ -2407,6 +2448,21 @@
       "speedUpDesc": "Der Gaspreis wurde um {{percent}} erhöht, damit die Transaktion schneller bestätigt wird",
       "cancleDesc": "Der Gaspreis wurde um {{percent}} erhöht, damit die Transaktion schneller abgebrochen wird",
       "signWithOneKey": "Mit OneKey signieren"
+    },
+    "gasAccount": {
+      "history": {},
+      "loginInTip": {},
+      "loginConfirmModal": {},
+      "logoutConfirmModal": {},
+      "depositPopup": {},
+      "withdrawPopup": {},
+      "withdrawConfirmModal": {},
+      "GasAccountDepositTipPopup": {},
+      "switchLoginAddressBeforeDeposit": {},
+      "gasAccountList": {},
+      "about": {},
+      "benefitCard": {},
+      "depositPayPopup": {}
     },
     "safeMessageQueue": {
       "noData": "Keine Nachrichten",
@@ -2616,6 +2672,9 @@
       "step2": "Schritt 2",
       "alert": "Sie können keine Verbindung zu einer DApp herstellen, weil Hippo Wallet nicht als Option angezeigt wird?",
       "title": "Hippo als MetaMask getarnt verbinden"
+    },
+    "syncToMobile": {
+      "selectAddress": {}
     },
     "search": {
       "sectionHeader": {
@@ -2929,6 +2988,89 @@
       "opening": "{{name}} wird geöffnet...",
       "serviceNotSupported": "Der Dienst wird in Ihrer aktuellen Region nicht unterstützt."
     },
+    "perps": {
+      "closeAllPopup": {},
+      "cancelAllOrdersPopup": {},
+      "limitOrderDetail": {},
+      "toast": {},
+      "closePositionPopup": {},
+      "candleMenuKey": {},
+      "PerpsCard": {
+        "period": {}
+      },
+      "newUserProcess": {},
+      "historyDetail": {
+        "title": {}
+      },
+      "logoutConfirmModal": {},
+      "depositAmountPopup": {
+        "estReceiveTooltipV2": "Cross-Chain-Einzahlung wird über {{name}} verarbeitet; es kann zu einer Slippage kommen. Voraussichtliche Ankunft in {{number}}s.",
+        "estReceiveTooltipNoTimeV2": "Cross-Chain-Einzahlung wird über {{name}} abgewickelt; es kann zu Preisabweichungen kommen."
+      },
+      "home": {},
+      "singleCoin": {},
+      "accountSelector": {},
+      "riskLevel": {
+        "danger": {},
+        "warning": {},
+        "safe": {}
+      },
+      "searchPerpsPopup": {},
+      "categories": {},
+      "invitePopup": {},
+      "newUserGuide": {},
+      "PerpsDepositCard": {},
+      "EnableUnifiedAccount": {},
+      "PerpsSpotSwap": {},
+      "PerpsTransferToPerps": {},
+      "PerpsMultiBalance": {},
+      "PerpsAbout": {},
+      "perpsWidgetGuide": {}
+    },
+    "perpsPro": {
+      "chatArea": {},
+      "userInfo": {
+        "tab": {},
+        "emptyMessage": {},
+        "positionInfo": {},
+        "openOrders": {},
+        "distanceRiskTag": {},
+        "twap": {},
+        "status": {},
+        "assets": {},
+        "floatingWidget": {}
+      },
+      "statusBar": {},
+      "orderConfirm": {
+        "orderTypeName": {}
+      },
+      "settings": {
+        "orderConfirmationRow": {},
+        "accountTypeOption": {}
+      },
+      "tradingPanel": {
+        "slippagePage": {},
+        "limitOrderTypeOptions": {}
+      },
+      "marginMode": {},
+      "leverage": {},
+      "editTpSl": {},
+      "positionTpSl": {},
+      "accountInfo": {},
+      "accountActions": {},
+      "orderBook": {},
+      "editMargin": {},
+      "topBar": {}
+    },
+    "perpsDetail": {
+      "PerpsAddPositionPopup": {},
+      "PerpsOpenPositionPopup": {},
+      "PerpEditLimitPriceTag": {},
+      "PerpsEditMarginPopup": {},
+      "PerpsClosePositionPopup": {},
+      "PerpsAutoCloseModal": {},
+      "simpleAccount": {}
+    },
     "desktopSmallSwap": {
       "failReason": {
         "missingRequiredParams": "Erforderliche Parameter fehlen",
@@ -2982,6 +3124,19 @@
         "continue": "Fortfahren",
         "send": "Signieranfrage wird gesendet"
       }
+    },
+    "staking": {
+      "actions": {},
+      "filter": {},
+      "empty": {},
+      "error": {},
+      "metrics": {},
+      "tabs": {},
+      "detail": {},
+      "about": {},
+      "security": {},
+      "portfolio": {},
+      "actionModal": {}
     },
     "manageBatchApprovals": {
       "cols": {
@@ -3119,6 +3274,7 @@
     "Uploader": {
       "placeholder": "Wählen Sie eine JSON-Datei aus"
     },
+    "WalletConnectBridgeModal": {},
     "PillsSwitch": {
       "NetSwitchTabs": {
         "mainnet": "Integriertes Netzwerk",
@@ -3184,6 +3340,8 @@
     "testnetCheckModal": {
       "title": "Aktivieren Sie unter „Mehr“ die Option „Testnets aktivieren“, bevor Sie in Testnet-Netzwerken signieren"
     },
+    "EcologyNavBar": {},
+    "EcologyNoticeModal": {},
     "ReserveGasPopup": {
       "instant": "Schnell",
       "title": "Gas reservieren",
@@ -3351,7 +3509,12 @@
         "notAllowInBootloaderMode": "Bitte im normalen Modus verwenden",
         "deviceCheckPassphraseStateError": "Das Konto stimmt nicht mit der aktuellen Entsperradresse des Geräts überein. Vergewissern Sie sich, dass Gerät und Kontoadresse übereinstimmen, und versuchen Sie es erneut",
         "actionCancel": "Vorgang abgebrochen",
-        "deviceNeedsWebHIDPermission": "Gerät nicht gefunden oder Zugriff erforderlich"
+        "deviceNeedsWebHIDPermission": "Gerät nicht gefunden oder WebUSB-Zugriff erforderlich",
+        "deviceNotOpenedPassphrase": "Der Passphrasenschutz ist deaktiviert. Aktiviere ihn, um die versteckte Wallet zu öffnen.",
+        "pinInvalid": "Falsche PIN. Versuche es auf deinem OneKey erneut.",
+        "deviceBusy": "OneKey ist beschäftigt. Beende den aktuellen Vorgang und versuche es erneut.",
+        "deviceInterrupted": "Die Verbindung zum OneKey wurde unterbrochen. Verbinde das Gerät erneut.",
+        "webUSBUnavailable": "Dieser Browser unterstützt WebUSB nicht."
       }
     },
     "feedback": {
