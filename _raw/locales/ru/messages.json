@@ -945,7 +945,6 @@
         "oneKeySigned": "Подписано. Создание транзакции ({{current}}/{{total}})"
       }
     },
-    "gasTopUp": {},
     "swap": {
       "title": "Обмен",
       "pendingTip": "Транзакция отправлена. Если транзакция долго находится в ожидании, вы можете попробовать очистить ожидающие в настройках.",
@@ -1166,7 +1165,6 @@
           "count": "{{count}} в"
         },
         "whatsNew": "Что нового",
-        "firstNotice": {},
         "importType": "Импортировано по {{type}}",
         "missingDataTooltip": "Баланс может быть не актуальным из за задержек в сети {{text}}.",
         "chain": " сети, ",
@@ -1299,7 +1297,6 @@
         "disableWhitelistTip": "Вы можете отправлять активы на любой адрес после отключения",
         "warning": "Предупреждение",
         "clearWatchAddressContent": "Вы уверены, что хотите удалить все адреса режима просмотра?",
-        "updateCard": {},
         "updateVersion": {
           "content": "Доступно обновление для кошелька Hippo. Нажмите, чтобы узнать, как обновить вручную.",
           "okText": "Смотреть руководство",
@@ -2362,13 +2359,6 @@
       "searchButton": "Поиск",
       "searchPlaceholder": "Поиск Dapp имени"
     },
-    "rabbyPoints": {
-      "claimItem": {},
-      "claimModal": {},
-      "referralCode": {
-        "verifyAddressModal": {}
-      }
-    },
     "customTestnet": {
       "title": "Пользовательская сеть",
       "desc": "Hippo не может проверить безопасность пользовательских сетей. Пожалуйста, добавляйте только доверенные сети.",
@@ -2410,33 +2400,6 @@
     "sign": {
       "transactionSpeed": "Скорость транзакции"
     },
-    "bridge": {
-      "showMore": {},
-      "settingModal": {
-        "confirmModal": {}
-      },
-      "tokenPairDrawer": {},
-      "pendingItem": {}
-    },
-    "ecology": {
-      "sonic": {
-        "home": {},
-        "points": {}
-      },
-      "dbk": {
-        "home": {},
-        "bridge": {
-          "tabs": {},
-          "info": {},
-          "error": {},
-          "ActivityPopup": {
-            "status": {}
-          },
-          "WithdrawConfirmPopup": {}
-        },
-        "minNFT": {}
-      }
-    },
     "miniSignFooterBar": {
       "status": {
         "txSigned": "Подписано. Создание транзакции",
@@ -2450,21 +2413,6 @@
       "speedUpTitle": "Ускорить",
       "speedUpDesc": "Цена газа увеличена на {{percent}} для более быстрого подтверждения",
       "signWithOneKey": "Подписать с OneKey"
-    },
-    "gasAccount": {
-      "history": {},
-      "loginInTip": {},
-      "loginConfirmModal": {},
-      "logoutConfirmModal": {},
-      "depositPopup": {},
-      "withdrawPopup": {},
-      "withdrawConfirmModal": {},
-      "GasAccountDepositTipPopup": {},
-      "switchLoginAddressBeforeDeposit": {},
-      "gasAccountList": {},
-      "about": {},
-      "benefitCard": {},
-      "depositPayPopup": {}
     },
     "safeMessageQueue": {
       "loading": "Загрузка сообщений",
@@ -2674,9 +2622,6 @@
       "step1": "Шаг 1",
       "step2": "Шаг 2",
       "alert": "Не удается подключиться к Dapp, потому что Hippo Wallet не отображается в качестве опции?"
-    },
-    "syncToMobile": {
-      "selectAddress": {}
     },
     "search": {
       "sectionHeader": {
@@ -2991,87 +2936,10 @@
       "opening": "Открытие {{name}}..."
     },
     "perps": {
-      "closeAllPopup": {},
-      "cancelAllOrdersPopup": {},
-      "limitOrderDetail": {},
-      "toast": {},
-      "closePositionPopup": {},
-      "candleMenuKey": {},
-      "PerpsCard": {
-        "period": {}
-      },
-      "newUserProcess": {},
-      "historyDetail": {
-        "title": {}
-      },
-      "logoutConfirmModal": {},
       "depositAmountPopup": {
         "estReceiveTooltipV2": "Межцепочечный депозит обрабатывается через {{name}} и может возникнуть проскальзывание. Ожидаемое поступление через {{number}} с.",
         "estReceiveTooltipNoTimeV2": "Межцепочечный депозит обрабатывается через {{name}}; может возникнуть проскальзывание цены."
-      },
-      "home": {},
-      "singleCoin": {},
-      "accountSelector": {},
-      "riskLevel": {
-        "danger": {},
-        "warning": {},
-        "safe": {}
-      },
-      "searchPerpsPopup": {},
-      "categories": {},
-      "invitePopup": {},
-      "newUserGuide": {},
-      "PerpsDepositCard": {},
-      "EnableUnifiedAccount": {},
-      "PerpsSpotSwap": {},
-      "PerpsTransferToPerps": {},
-      "PerpsMultiBalance": {},
-      "PerpsAbout": {},
-      "perpsWidgetGuide": {}
-    },
-    "perpsPro": {
-      "chatArea": {},
-      "userInfo": {
-        "tab": {},
-        "emptyMessage": {},
-        "positionInfo": {},
-        "openOrders": {},
-        "distanceRiskTag": {},
-        "twap": {},
-        "status": {},
-        "assets": {},
-        "floatingWidget": {}
-      },
-      "statusBar": {},
-      "orderConfirm": {
-        "orderTypeName": {}
-      },
-      "settings": {
-        "orderConfirmationRow": {},
-        "accountTypeOption": {}
-      },
-      "tradingPanel": {
-        "slippagePage": {},
-        "limitOrderTypeOptions": {}
-      },
-      "marginMode": {},
-      "leverage": {},
-      "editTpSl": {},
-      "positionTpSl": {},
-      "accountInfo": {},
-      "accountActions": {},
-      "orderBook": {},
-      "editMargin": {},
-      "topBar": {}
-    },
-    "perpsDetail": {
-      "PerpsAddPositionPopup": {},
-      "PerpsOpenPositionPopup": {},
-      "PerpEditLimitPriceTag": {},
-      "PerpsEditMarginPopup": {},
-      "PerpsClosePositionPopup": {},
-      "PerpsAutoCloseModal": {},
-      "simpleAccount": {}
+      }
     },
     "desktopSmallSwap": {
       "failReason": {
@@ -3126,19 +2994,6 @@
         "continue": "Продолжить",
         "send": "Отправка запроса на подпись"
       }
-    },
-    "staking": {
-      "actions": {},
-      "filter": {},
-      "empty": {},
-      "error": {},
-      "metrics": {},
-      "tabs": {},
-      "detail": {},
-      "about": {},
-      "security": {},
-      "portfolio": {},
-      "actionModal": {}
     },
     "manageBatchApprovals": {
       "cols": {
@@ -3276,7 +3131,6 @@
     "Uploader": {
       "placeholder": "Выберите файл JSON"
     },
-    "WalletConnectBridgeModal": {},
     "PillsSwitch": {
       "NetSwitchTabs": {
         "mainnet": "Интегрированные сети",
@@ -3342,8 +3196,6 @@
     "testnetCheckModal": {
       "title": "Пожалуйста, включите \"Включить тестовые сети\" в разделе \"Еще\" перед подписью на тестовых сетях"
     },
-    "EcologyNavBar": {},
-    "EcologyNoticeModal": {},
     "ReserveGasPopup": {
       "doNotReserve": "Не резервировать газ",
       "instant": "Быстро",

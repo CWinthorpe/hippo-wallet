@@ -945,7 +945,6 @@
         "oneKeySigned": "Assinado. Criando transação ({{current}}/{{total}})"
       }
     },
-    "gasTopUp": {},
     "swap": {
       "title": "Trocar",
       "pendingTip": "Tx enviada. Se a tx estiver pendente por muitas horas, você pode tentar limpar as pendências nas configurações.",
@@ -1166,7 +1165,6 @@
           "count": "{{count}} na"
         },
         "whatsNew": "O que há de novo",
-        "firstNotice": {},
         "importType": "Importado por {{type}}",
         "chainEnd": "rede",
         "chain": "cadeia,",
@@ -1298,7 +1296,6 @@
         "disableWhitelistTip": "Você pode enviar ativos para qualquer endereço uma vez desativada",
         "warning": "Aviso",
         "clearWatchAddressContent": "Você tem certeza de que deseja excluir todos os endereços do modo de observação?",
-        "updateCard": {},
         "updateVersion": {
           "content": "Uma nova atualização para a Hippo Wallet está disponível. Clique para verificar como atualizar manualmente.",
           "okText": "Ver Tutorial",
@@ -2267,14 +2264,6 @@
       "desc": "Digitalize o código QR na carteira de hardware {{brandName}}",
       "btnText": "Tentar Novamente"
     },
-    "bridge": {
-      "showMore": {},
-      "settingModal": {
-        "confirmModal": {}
-      },
-      "tokenPairDrawer": {},
-      "pendingItem": {}
-    },
     "pendingDetail": {
       "Header": {
         "predictTime": "Confirmação prevista em"
@@ -2368,13 +2357,6 @@
       "searchPlaceholder": "Pesquisar nome do Dapp",
       "searchButton": "Buscar"
     },
-    "rabbyPoints": {
-      "claimItem": {},
-      "claimModal": {},
-      "referralCode": {
-        "verifyAddressModal": {}
-      }
-    },
     "customTestnet": {
       "CustomTestnetForm": {
         "nativeTokenSymbol": "Símbolo da moeda",
@@ -2416,25 +2398,6 @@
     "sign": {
       "transactionSpeed": "Velocidade de Transação"
     },
-    "ecology": {
-      "sonic": {
-        "home": {},
-        "points": {}
-      },
-      "dbk": {
-        "home": {},
-        "bridge": {
-          "tabs": {},
-          "info": {},
-          "error": {},
-          "ActivityPopup": {
-            "status": {}
-          },
-          "WithdrawConfirmPopup": {}
-        },
-        "minNFT": {}
-      }
-    },
     "miniSignFooterBar": {
       "status": {
         "txSigned": "Assinado. Criando transação",
@@ -2448,21 +2411,6 @@
       "speedUpDesc": "O preço do gas aumentou {{percent}} para acelerar a transação",
       "signWithOneKey": "Assinar com OneKey",
       "cancleDesc": "O preço do gas aumentou {{percent}} para cancelar a transação mais rápido"
-    },
-    "gasAccount": {
-      "history": {},
-      "loginInTip": {},
-      "loginConfirmModal": {},
-      "logoutConfirmModal": {},
-      "depositPopup": {},
-      "withdrawPopup": {},
-      "withdrawConfirmModal": {},
-      "GasAccountDepositTipPopup": {},
-      "switchLoginAddressBeforeDeposit": {},
-      "gasAccountList": {},
-      "about": {},
-      "benefitCard": {},
-      "depositPayPopup": {}
     },
     "safeMessageQueue": {
       "noData": "Sem mensagens",
@@ -2672,9 +2620,6 @@
       "title": "Conectar Hippo disfarçando como MetaMask",
       "noDappFound": "Nenhum Dapp encontrado",
       "step1Desc": "Permita que Hippo se disfarce como MetaMask no Dapp atual"
-    },
-    "syncToMobile": {
-      "selectAddress": {}
     },
     "search": {
       "sectionHeader": {
@@ -2991,87 +2936,10 @@
       "opening": "Abrindo {{name}}..."
     },
     "perps": {
-      "closeAllPopup": {},
-      "cancelAllOrdersPopup": {},
-      "limitOrderDetail": {},
-      "toast": {},
-      "closePositionPopup": {},
-      "candleMenuKey": {},
-      "PerpsCard": {
-        "period": {}
-      },
-      "newUserProcess": {},
-      "historyDetail": {
-        "title": {}
-      },
-      "logoutConfirmModal": {},
       "depositAmountPopup": {
         "estReceiveTooltipV2": "O depósito entre cadeias é processado via {{name}}; pode haver algum deslizamento de preço. Chegada estimada em {{number}}s.",
         "estReceiveTooltipNoTimeV2": "O depósito entre cadeias é processado via {{name}}; pode ocorrer slippage."
-      },
-      "home": {},
-      "singleCoin": {},
-      "accountSelector": {},
-      "riskLevel": {
-        "danger": {},
-        "warning": {},
-        "safe": {}
-      },
-      "searchPerpsPopup": {},
-      "categories": {},
-      "invitePopup": {},
-      "newUserGuide": {},
-      "PerpsDepositCard": {},
-      "EnableUnifiedAccount": {},
-      "PerpsSpotSwap": {},
-      "PerpsTransferToPerps": {},
-      "PerpsMultiBalance": {},
-      "PerpsAbout": {},
-      "perpsWidgetGuide": {}
-    },
-    "perpsPro": {
-      "chatArea": {},
-      "userInfo": {
-        "tab": {},
-        "emptyMessage": {},
-        "positionInfo": {},
-        "openOrders": {},
-        "distanceRiskTag": {},
-        "twap": {},
-        "status": {},
-        "assets": {},
-        "floatingWidget": {}
-      },
-      "statusBar": {},
-      "orderConfirm": {
-        "orderTypeName": {}
-      },
-      "settings": {
-        "orderConfirmationRow": {},
-        "accountTypeOption": {}
-      },
-      "tradingPanel": {
-        "slippagePage": {},
-        "limitOrderTypeOptions": {}
-      },
-      "marginMode": {},
-      "leverage": {},
-      "editTpSl": {},
-      "positionTpSl": {},
-      "accountInfo": {},
-      "accountActions": {},
-      "orderBook": {},
-      "editMargin": {},
-      "topBar": {}
-    },
-    "perpsDetail": {
-      "PerpsAddPositionPopup": {},
-      "PerpsOpenPositionPopup": {},
-      "PerpEditLimitPriceTag": {},
-      "PerpsEditMarginPopup": {},
-      "PerpsClosePositionPopup": {},
-      "PerpsAutoCloseModal": {},
-      "simpleAccount": {}
+      }
     },
     "desktopSmallSwap": {
       "failReason": {
@@ -3126,19 +2994,6 @@
         "continue": "Continuar",
         "send": "Enviando solicitação de assinatura"
       }
-    },
-    "staking": {
-      "actions": {},
-      "filter": {},
-      "empty": {},
-      "error": {},
-      "metrics": {},
-      "tabs": {},
-      "detail": {},
-      "about": {},
-      "security": {},
-      "portfolio": {},
-      "actionModal": {}
     },
     "manageBatchApprovals": {
       "cols": {
@@ -3276,7 +3131,6 @@
     "Uploader": {
       "placeholder": "Selecione um arquivo JSON"
     },
-    "WalletConnectBridgeModal": {},
     "PillsSwitch": {
       "NetSwitchTabs": {
         "mainnet": "Redes integradas",
@@ -3343,8 +3197,6 @@
     "testnetCheckModal": {
       "title": "Por favor, ative \"Habilitar Testnets\" em \"Mais\" antes de assinar em testnets"
     },
-    "EcologyNavBar": {},
-    "EcologyNoticeModal": {},
     "ReserveGasPopup": {
       "title": "Reservar Gas",
       "instant": "Rápido",

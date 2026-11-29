@@ -26,7 +26,7 @@
     color: var(--r-blue-default);
   }
   & :global(.ant-modal-confirm-btns .ant-btn-ghost:hover) {
-    background: var(--r-blue-light1, #eef1ff) !important;
+    background: var(--r-blue-light1, #EAF2FF) !important;
   }
 }
 
@@ -87,25 +87,25 @@
 }
 
 .chainWrapper:hover {
-  background: var(--r-blue-light2, #eef1ff);
+  background: var(--r-blue-light2, #EAF2FF);
 }
 
 .chainWrapper:global(.swap):hover {
-  background: var(--r-blue-light1, #edf0ff);
-  border: 1px solid var(--r-blue-default, #4c65ff);
+  background: var(--r-blue-light1, #EAF2FF);
+  border: 1px solid var(--r-blue-default, #0372ff);
   border-radius: 8px;
 }
 
 .chainWrapper:global(.swap):hover > :global(.name) {
-  color: var(--r-blue-default, #4c65ff);
+  color: var(--r-blue-default, #0372ff);
 }
 
 .chainWrapper:global(.swap):hover > :global(.down) {
-  color: var(--r-blue-default, #4c65ff);
+  color: var(--r-blue-default, #0372ff);
 }
 
 .chainWrapper:global(.swap):hover > :global(.down) path {
-  stroke: var(--r-blue-default, #4c65ff) !important;
+  stroke: var(--r-blue-default, #0372ff) !important;
 }
 
 .chainWrapper > :global(.down) {

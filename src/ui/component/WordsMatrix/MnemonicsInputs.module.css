@@ -39,7 +39,7 @@
 
 .matrix:global(.new-user-import)
   :global(.matrix-word-item .mnemonics-input:hover) {
-  border-color: var(--r-blue-default, #7084ff);
+  border-color: var(--r-blue-default, #0372ff);
 }
 
 .matrix:global(.new-user-import)
@@ -51,7 +51,7 @@
 
 .matrix:global(.new-user-import)
   :global(.matrix-word-item:not(.invalid) .mnemonics-input:hover) {
-  border-color: var(--r-blue-default, #7084ff);
+  border-color: var(--r-blue-default, #0372ff);
 }
 
 .matrix:global(.new-user-import) :global(.matrix-word-item) .numberFlag {
@@ -105,7 +105,7 @@
   :global(.matrix-word-item .mnemonics-input:focus),
 .matrix:global(.compact-import)
   :global(.matrix-word-item .mnemonics-input.ant-input-focused) {
-  border-color: var(--r-blue-default, #4c65ff);
+  border-color: var(--r-blue-default, #0372ff);
   background: var(--r-neutral-card-1, #fff);
   box-shadow: none;
 }
@@ -123,7 +123,7 @@
 .matrix:global(.compact-import)
   :global(.matrix-word-item.compact-focused)
   .numberFlag {
-  color: var(--r-blue-default, #4c65ff);
+  color: var(--r-blue-default, #0372ff);
 }
 
 .matrix:global(.compact-import)
@@ -191,7 +191,7 @@
 
 .matrix :global(.mnemonics-input:focus),
 .matrix :global(.mnemonics-input.ant-input-focused) {
-  border-color: var(--r-blue-default, #7084ff);
+  border-color: var(--r-blue-default, #0372ff);
   background-color: var(--r-neutral-bg-1, #fff);
   box-shadow: 0px 4px 8px 0px rgba(0, 0, 0, 0.24);
 }
@@ -242,7 +242,7 @@
 }
 .inputMenu:global(.ant-dropdown-menu)
   :global(.ant-dropdown-menu-item .text-wrapper:hover) {
-  background-color: var(--r-blue-light-1, #eef1ff);
+  background-color: var(--r-blue-light-1, #EAF2FF);
 }
 .inputMenu:global(.ant-dropdown-menu)
   :global(.ant-dropdown-menu-item .text-wrapper.show-more) {

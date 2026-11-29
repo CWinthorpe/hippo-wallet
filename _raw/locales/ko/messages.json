@@ -945,7 +945,6 @@
         "oneKeySigned": "서명 완료. 트랜잭션 생성 중 ({{current}}/{{total}})"
       }
     },
-    "gasTopUp": {},
     "swap": {
       "rabbyFee": {
         "title": "Hippo 수수료",
@@ -1067,14 +1066,6 @@
       "search-by-token-name-address": "토큰 이름 / 주소 검색",
       "best-subtitle": "최적의 견적은 환율과 가스비를 포함한 가장 낮은 예상 총 비용을 기준으로 결정됩니다."
     },
-    "bridge": {
-      "showMore": {},
-      "settingModal": {
-        "confirmModal": {}
-      },
-      "tokenPairDrawer": {},
-      "pendingItem": {}
-    },
     "manageAddress": {
       "deleted": "삭제됨",
       "current-address": "현재 주소",
@@ -1174,7 +1165,6 @@
         "pendingCountPlural": "{{countStr}} 대기 중",
         "metamaskIsInUseAndRabbyIsBanned": "MetaMask가 사용 중이며 Hippo는 금지되었습니다.",
         "whatsNew": "새로운 내용",
-        "firstNotice": {},
         "chainEnd": " 체인",
         "chain": " 체인, ",
         "missingDataTooltip": "현재 {{text}}의 네트워크 문제로 인해 잔액이 업데이트되지 않을 수 있습니다.",
@@ -1282,7 +1272,6 @@
         "lock": {
           "never": "절대"
         },
-        "updateCard": {},
         "updateVersion": {
           "okText": "튜토리얼 보기",
           "title": "업데이트 가능",
@@ -2365,13 +2354,6 @@
       "searchButton": "검색",
       "searchPlaceholder": "Dapp 이름 검색"
     },
-    "rabbyPoints": {
-      "claimItem": {},
-      "claimModal": {},
-      "referralCode": {
-        "verifyAddressModal": {}
-      }
-    },
     "customTestnet": {
       "CustomTestnetForm": {
         "id": "체인 ID",
@@ -2413,25 +2395,6 @@
     "sign": {
       "transactionSpeed": "거래 속도"
     },
-    "ecology": {
-      "sonic": {
-        "home": {},
-        "points": {}
-      },
-      "dbk": {
-        "home": {},
-        "bridge": {
-          "tabs": {},
-          "info": {},
-          "error": {},
-          "ActivityPopup": {
-            "status": {}
-          },
-          "WithdrawConfirmPopup": {}
-        },
-        "minNFT": {}
-      }
-    },
     "miniSignFooterBar": {
       "status": {
         "txCreated": "거래 생성됨",
@@ -2445,21 +2408,6 @@
       "cancleDesc": "더 빠른 취소를 위해 Gas Price가 {{percent}} 증가했습니다",
       "speedUpDesc": "더 빠른 처리를 위해 Gas Price가 {{percent}} 증가했습니다",
       "signWithOneKey": "OneKey으로 서명하십시오."
-    },
-    "gasAccount": {
-      "history": {},
-      "loginInTip": {},
-      "loginConfirmModal": {},
-      "gasAccountList": {},
-      "logoutConfirmModal": {},
-      "depositPopup": {},
-      "withdrawPopup": {},
-      "withdrawConfirmModal": {},
-      "GasAccountDepositTipPopup": {},
-      "switchLoginAddressBeforeDeposit": {},
-      "about": {},
-      "benefitCard": {},
-      "depositPayPopup": {}
     },
     "safeMessageQueue": {
       "loading": "로드 중 메시지",
@@ -2669,9 +2617,6 @@
       "alert": "Dapp에 연결할 수 없나요? Hippo Wallet이 옵션으로 표시되지 않아서요?",
       "step1Desc": "Hippo가 현재 Dapp에서 MetaMask로 가장하도록 허용합니다.",
       "manage": "허용된 Dapp 관리하기"
-    },
-    "syncToMobile": {
-      "selectAddress": {}
     },
     "search": {
       "sectionHeader": {
@@ -2986,87 +2931,10 @@
       "opening": "{{name}}를 여는 중..."
     },
     "perps": {
-      "closeAllPopup": {},
-      "cancelAllOrdersPopup": {},
-      "limitOrderDetail": {},
-      "toast": {},
-      "closePositionPopup": {},
-      "candleMenuKey": {},
-      "PerpsCard": {
-        "period": {}
-      },
-      "newUserProcess": {},
-      "historyDetail": {
-        "title": {}
-      },
-      "logoutConfirmModal": {},
       "depositAmountPopup": {
         "estReceiveTooltipV2": "크로스체인 입금은 {{name}}를 통해 처리되며 약간의 슬리피지가 발생할 수 있습니다. 도착 예정 시간은 {{number}}초입니다.",
         "estReceiveTooltipNoTimeV2": "크로스체인 입금은 {{name}}를 통해 처리되며, 일부 슬리피지가 발생할 수 있습니다."
-      },
-      "home": {},
-      "singleCoin": {},
-      "accountSelector": {},
-      "riskLevel": {
-        "danger": {},
-        "warning": {},
-        "safe": {}
-      },
-      "searchPerpsPopup": {},
-      "categories": {},
-      "invitePopup": {},
-      "newUserGuide": {},
-      "PerpsDepositCard": {},
-      "EnableUnifiedAccount": {},
-      "PerpsSpotSwap": {},
-      "PerpsTransferToPerps": {},
-      "PerpsMultiBalance": {},
-      "PerpsAbout": {},
-      "perpsWidgetGuide": {}
-    },
-    "perpsPro": {
-      "chatArea": {},
-      "userInfo": {
-        "tab": {},
-        "emptyMessage": {},
-        "positionInfo": {},
-        "openOrders": {},
-        "distanceRiskTag": {},
-        "twap": {},
-        "status": {},
-        "assets": {},
-        "floatingWidget": {}
-      },
-      "statusBar": {},
-      "orderConfirm": {
-        "orderTypeName": {}
-      },
-      "settings": {
-        "orderConfirmationRow": {},
-        "accountTypeOption": {}
-      },
-      "tradingPanel": {
-        "slippagePage": {},
-        "limitOrderTypeOptions": {}
-      },
-      "marginMode": {},
-      "leverage": {},
-      "editTpSl": {},
-      "positionTpSl": {},
-      "accountInfo": {},
-      "accountActions": {},
-      "orderBook": {},
-      "editMargin": {},
-      "topBar": {}
-    },
-    "perpsDetail": {
-      "PerpsAddPositionPopup": {},
-      "PerpsOpenPositionPopup": {},
-      "PerpEditLimitPriceTag": {},
-      "PerpsEditMarginPopup": {},
-      "PerpsClosePositionPopup": {},
-      "PerpsAutoCloseModal": {},
-      "simpleAccount": {}
+      }
     },
     "desktopSmallSwap": {
       "failReason": {
@@ -3121,19 +2989,6 @@
         "continue": "계속",
         "send": "서명 요청 전송 중"
       }
-    },
-    "staking": {
-      "actions": {},
-      "filter": {},
-      "empty": {},
-      "error": {},
-      "metrics": {},
-      "tabs": {},
-      "detail": {},
-      "about": {},
-      "security": {},
-      "portfolio": {},
-      "actionModal": {}
     },
     "manageBatchApprovals": {
       "cols": {
@@ -3271,7 +3126,6 @@
     "Uploader": {
       "placeholder": "JSON 파일을 선택하세요"
     },
-    "WalletConnectBridgeModal": {},
     "PillsSwitch": {
       "NetSwitchTabs": {
         "mainnet": "통합 네트워크",
@@ -3337,8 +3191,6 @@
     "testnetCheckModal": {
       "title": "테스트넷에 접속하기 전에 \"더 보기\"에서 \"테스트넷 활성화\"를 켜 주세요."
     },
-    "EcologyNavBar": {},
-    "EcologyNoticeModal": {},
     "ReserveGasPopup": {
       "instant": "빠른",
       "title": "가스 예약",

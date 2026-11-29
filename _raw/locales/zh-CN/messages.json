@@ -157,7 +157,6 @@
           "count": "{{count}} 笔"
         },
         "whatsNew": "更新内容",
-        "firstNotice": {},
         "importType": "由 {{type}} 导入",
         "missingDataTooltip": "由于 {{text}} 当前存在网络问题，地址余额可能无法更新。",
         "chain": " 链、",
@@ -297,7 +296,6 @@
         },
         "testnetBackendServiceUrl": "测试网后端服务 URL",
         "updateAvailable": "有可用更新",
-        "updateCard": {},
         "updateVersion": {
           "content": "检测到 Hippo Wallet 更新版本\n点击查看如何手动更新",
           "okText": "查看教程",
@@ -1242,7 +1240,6 @@
       "connectAddress": "连接地址",
       "connected": "已连接"
     },
-    "gasTopUp": {},
     "manageAddress": {
       "add-address": "添加地址",
       "address-management": "地址管理",
@@ -2405,13 +2402,6 @@
       "foundDapps": "找到 <2>{{count}}</2> 个 Dapp",
       "totalDapps": "共 <2>{{count}}</2> 个 Dapp"
     },
-    "rabbyPoints": {
-      "claimItem": {},
-      "claimModal": {},
-      "referralCode": {
-        "verifyAddressModal": {}
-      }
-    },
     "customTestnet": {
       "title": "自定义网络",
       "desc": "Hippo 无法验证自定义网络的安全性，请仅添加可信网络。",
@@ -2494,33 +2484,6 @@
         "descriptionNoData": "添加地址即可开始使用"
       }
     },
-    "bridge": {
-      "showMore": {},
-      "settingModal": {
-        "confirmModal": {}
-      },
-      "tokenPairDrawer": {},
-      "pendingItem": {}
-    },
-    "ecology": {
-      "sonic": {
-        "home": {},
-        "points": {}
-      },
-      "dbk": {
-        "home": {},
-        "bridge": {
-          "tabs": {},
-          "info": {},
-          "error": {},
-          "ActivityPopup": {
-            "status": {}
-          },
-          "WithdrawConfirmPopup": {}
-        },
-        "minNFT": {}
-      }
-    },
     "miniSignFooterBar": {
       "status": {
         "txSendings": "正在发送签名请求（{{current}}/{{total}}）",
@@ -2534,21 +2497,6 @@
       "signWithOneKey": "使用 OneKey 签名",
       "cancleDesc": "已将 Gas 价格提高 {{percent}}，以更快取消交易",
       "speedUpDesc": "已将 Gas 价格提高 {{percent}}，以加速交易"
-    },
-    "gasAccount": {
-      "benefitCard": {},
-      "history": {},
-      "loginInTip": {},
-      "loginConfirmModal": {},
-      "logoutConfirmModal": {},
-      "depositPopup": {},
-      "depositPayPopup": {},
-      "withdrawPopup": {},
-      "withdrawConfirmModal": {},
-      "GasAccountDepositTipPopup": {},
-      "switchLoginAddressBeforeDeposit": {},
-      "gasAccountList": {},
-      "about": {}
     },
     "safeMessageQueue": {
       "loading": "正在加载消息",
@@ -2719,9 +2667,6 @@
       "title": "通过伪装成 MetaMask 来连接 Hippo",
       "step2Desc": "刷新并通过 MetaMask 连接",
       "manage": "管理允许的 Dapp"
-    },
-    "syncToMobile": {
-      "selectAddress": {}
     },
     "search": {
       "sectionHeader": {
@@ -3036,87 +2981,10 @@
       "serviceNotSupported": "该服务在你当前所在的地区不支持。"
     },
     "perps": {
-      "closeAllPopup": {},
-      "cancelAllOrdersPopup": {},
-      "limitOrderDetail": {},
-      "toast": {},
-      "closePositionPopup": {},
-      "candleMenuKey": {},
-      "PerpsCard": {
-        "period": {}
-      },
-      "newUserProcess": {},
-      "historyDetail": {
-        "title": {}
-      },
-      "logoutConfirmModal": {},
       "depositAmountPopup": {
         "estReceiveTooltipV2": "跨链充值通过 {{name}} 进行，可能产生一些滑点。预计在 {{number}} 秒内到达。",
         "estReceiveTooltipNoTimeV2": "跨链充值通过 {{name}} 进行处理，可能会产生一些滑点。"
-      },
-      "home": {},
-      "singleCoin": {},
-      "accountSelector": {},
-      "riskLevel": {
-        "danger": {},
-        "warning": {},
-        "safe": {}
-      },
-      "searchPerpsPopup": {},
-      "categories": {},
-      "invitePopup": {},
-      "newUserGuide": {},
-      "perpsWidgetGuide": {},
-      "PerpsDepositCard": {},
-      "EnableUnifiedAccount": {},
-      "PerpsSpotSwap": {},
-      "PerpsTransferToPerps": {},
-      "PerpsMultiBalance": {},
-      "PerpsAbout": {}
-    },
-    "perpsPro": {
-      "chatArea": {},
-      "userInfo": {
-        "tab": {},
-        "emptyMessage": {},
-        "positionInfo": {},
-        "openOrders": {},
-        "distanceRiskTag": {},
-        "twap": {},
-        "status": {},
-        "assets": {},
-        "floatingWidget": {}
-      },
-      "statusBar": {},
-      "orderConfirm": {
-        "orderTypeName": {}
-      },
-      "settings": {
-        "orderConfirmationRow": {},
-        "accountTypeOption": {}
-      },
-      "tradingPanel": {
-        "slippagePage": {},
-        "limitOrderTypeOptions": {}
-      },
-      "marginMode": {},
-      "leverage": {},
-      "editTpSl": {},
-      "positionTpSl": {},
-      "accountInfo": {},
-      "accountActions": {},
-      "orderBook": {},
-      "editMargin": {},
-      "topBar": {}
-    },
-    "perpsDetail": {
-      "PerpsAddPositionPopup": {},
-      "PerpsOpenPositionPopup": {},
-      "PerpEditLimitPriceTag": {},
-      "PerpsEditMarginPopup": {},
-      "PerpsClosePositionPopup": {},
-      "PerpsAutoCloseModal": {},
-      "simpleAccount": {}
+      }
     },
     "desktopSmallSwap": {
       "title": "小额资产归集",
@@ -3171,19 +3039,6 @@
         "continue": "继续",
         "send": "正在发送签名请求"
       }
-    },
-    "staking": {
-      "actions": {},
-      "filter": {},
-      "empty": {},
-      "error": {},
-      "metrics": {},
-      "tabs": {},
-      "detail": {},
-      "about": {},
-      "security": {},
-      "portfolio": {},
-      "actionModal": {}
     },
     "manageBatchApprovals": {
       "cols": {
@@ -3321,7 +3176,6 @@
     "Uploader": {
       "placeholder": "选择 JSON 文件"
     },
-    "WalletConnectBridgeModal": {},
     "PillsSwitch": {
       "NetSwitchTabs": {
         "mainnet": "集成网络",
@@ -3387,8 +3241,6 @@
     "testnetCheckModal": {
       "title": "请在\"更多\"中打开“开启测试网”后再发起测试网签名"
     },
-    "EcologyNavBar": {},
-    "EcologyNoticeModal": {},
     "ReserveGasPopup": {
       "doNotReserve": "不预留 Gas",
       "normal": "慢",

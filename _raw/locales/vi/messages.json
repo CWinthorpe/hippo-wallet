@@ -945,7 +945,6 @@
         "oneKeySigned": "Đã ký. Đang tạo giao dịch ({{current}}/{{total}})"
       }
     },
-    "gasTopUp": {},
     "swap": {
       "rabbyFee": {
         "wallet": "Ví",
@@ -1067,14 +1066,6 @@
       "search-by-token-name-address": "Tìm kiếm Tên / Địa chỉ Token",
       "best-subtitle": "Định giá tốt nhất được xác định bởi tổng chi phí ước tính thấp nhất, bao gồm tỷ giá và phí gas."
     },
-    "bridge": {
-      "showMore": {},
-      "settingModal": {
-        "confirmModal": {}
-      },
-      "tokenPairDrawer": {},
-      "pendingItem": {}
-    },
     "manageAddress": {
       "no-match": "Không tìm thấy",
       "no-address": "Không có địa chỉ",
@@ -1166,7 +1157,6 @@
         "view": "Xem",
         "refreshTheWebPageToTakeEffect": "Làm mới trang web để có hiệu lực",
         "whatsNew": "Có gì mới",
-        "firstNotice": {},
         "rejectAll": "Từ chối Tất cả",
         "flip": "Lật",
         "metamaskIsInUseAndRabbyIsBanned": "MetaMask đang được sử dụng và Hippo bị cấm.",
@@ -1282,7 +1272,6 @@
         "lock": {
           "never": "Không bao giờ"
         },
-        "updateCard": {},
         "updateVersion": {
           "content": "Một bản cập nhật mới cho Hippo Wallet đã có sẵn. Nhấp vào đây để kiểm tra cách cập nhật thủ công.",
           "successTip": "Bạn đang sử dụng phiên bản mới nhất",
@@ -2365,13 +2354,6 @@
       "searchPlaceholder": "Tìm kiếm tên Dapp",
       "searchButton": "Tìm kiếm"
     },
-    "rabbyPoints": {
-      "claimItem": {},
-      "claimModal": {},
-      "referralCode": {
-        "verifyAddressModal": {}
-      }
-    },
     "customTestnet": {
       "CustomTestnetForm": {
         "name": "Tên mạng",
@@ -2413,25 +2395,6 @@
     "sign": {
       "transactionSpeed": "Tốc độ Giao dịch"
     },
-    "ecology": {
-      "sonic": {
-        "home": {},
-        "points": {}
-      },
-      "dbk": {
-        "home": {},
-        "bridge": {
-          "tabs": {},
-          "info": {},
-          "error": {},
-          "ActivityPopup": {
-            "status": {}
-          },
-          "WithdrawConfirmPopup": {}
-        },
-        "minNFT": {}
-      }
-    },
     "miniSignFooterBar": {
       "status": {
         "txSending": "Gửi yêu cầu ký",
@@ -2445,21 +2408,6 @@
       "speedUpDesc": "Gas Price đã tăng {{percent}} để giao dịch nhanh hơn",
       "cancleDesc": "Gas Price đã tăng {{percent}} để hủy nhanh hơn",
       "signWithOneKey": "Ký với OneKey"
-    },
-    "gasAccount": {
-      "history": {},
-      "loginInTip": {},
-      "loginConfirmModal": {},
-      "gasAccountList": {},
-      "logoutConfirmModal": {},
-      "depositPopup": {},
-      "withdrawPopup": {},
-      "withdrawConfirmModal": {},
-      "GasAccountDepositTipPopup": {},
-      "switchLoginAddressBeforeDeposit": {},
-      "about": {},
-      "benefitCard": {},
-      "depositPayPopup": {}
     },
     "safeMessageQueue": {
       "noData": "Không có tin nhắn",
@@ -2669,9 +2617,6 @@
       "step2": "Bước 2",
       "alert": "Không thể kết nối với một Dapp vì nó không hiển thị Hippo Wallet như một tùy chọn?",
       "step1Desc": "Cho phép Hippo ngụy trang thành MetaMask trên Dapp hiện tại."
-    },
-    "syncToMobile": {
-      "selectAddress": {}
     },
     "search": {
       "sectionHeader": {
@@ -2986,87 +2931,10 @@
       "opening": "Mở {{name}}..."
     },
     "perps": {
-      "closeAllPopup": {},
-      "cancelAllOrdersPopup": {},
-      "limitOrderDetail": {},
-      "toast": {},
-      "closePositionPopup": {},
-      "candleMenuKey": {},
-      "PerpsCard": {
-        "period": {}
-      },
-      "newUserProcess": {},
-      "historyDetail": {
-        "title": {}
-      },
-      "logoutConfirmModal": {},
       "depositAmountPopup": {
         "estReceiveTooltipV2": "Gửi tiền liên chuỗi được xử lý qua {{name}}, có thể xảy ra một ít trượt giá. Thời gian dự kiến đến trong {{number}} giây.",
         "estReceiveTooltipNoTimeV2": "Gửi tiền xuyên chuỗi được xử lý qua {{name}}, có thể phát sinh trượt giá."
-      },
-      "home": {},
-      "singleCoin": {},
-      "accountSelector": {},
-      "riskLevel": {
-        "danger": {},
-        "warning": {},
-        "safe": {}
-      },
-      "searchPerpsPopup": {},
-      "categories": {},
-      "invitePopup": {},
-      "newUserGuide": {},
-      "PerpsDepositCard": {},
-      "EnableUnifiedAccount": {},
-      "PerpsSpotSwap": {},
-      "PerpsTransferToPerps": {},
-      "PerpsMultiBalance": {},
-      "PerpsAbout": {},
-      "perpsWidgetGuide": {}
-    },
-    "perpsPro": {
-      "chatArea": {},
-      "userInfo": {
-        "tab": {},
-        "emptyMessage": {},
-        "positionInfo": {},
-        "openOrders": {},
-        "distanceRiskTag": {},
-        "twap": {},
-        "status": {},
-        "assets": {},
-        "floatingWidget": {}
-      },
-      "statusBar": {},
-      "orderConfirm": {
-        "orderTypeName": {}
-      },
-      "settings": {
-        "orderConfirmationRow": {},
-        "accountTypeOption": {}
-      },
-      "tradingPanel": {
-        "slippagePage": {},
-        "limitOrderTypeOptions": {}
-      },
-      "marginMode": {},
-      "leverage": {},
-      "editTpSl": {},
-      "positionTpSl": {},
-      "accountInfo": {},
-      "accountActions": {},
-      "orderBook": {},
-      "editMargin": {},
-      "topBar": {}
-    },
-    "perpsDetail": {
-      "PerpsAddPositionPopup": {},
-      "PerpsOpenPositionPopup": {},
-      "PerpEditLimitPriceTag": {},
-      "PerpsEditMarginPopup": {},
-      "PerpsClosePositionPopup": {},
-      "PerpsAutoCloseModal": {},
-      "simpleAccount": {}
+      }
     },
     "desktopSmallSwap": {
       "failReason": {
@@ -3121,19 +2989,6 @@
         "continue": "Tiếp tục",
         "send": "Đang gửi yêu cầu ký"
       }
-    },
-    "staking": {
-      "actions": {},
-      "filter": {},
-      "empty": {},
-      "error": {},
-      "metrics": {},
-      "tabs": {},
-      "detail": {},
-      "about": {},
-      "security": {},
-      "portfolio": {},
-      "actionModal": {}
     },
     "manageBatchApprovals": {
       "cols": {
@@ -3271,7 +3126,6 @@
     "Uploader": {
       "placeholder": "Chọn một tệp JSON"
     },
-    "WalletConnectBridgeModal": {},
     "PillsSwitch": {
       "NetSwitchTabs": {
         "testnet": "Mạng Tùy Chỉnh",
@@ -3337,8 +3191,6 @@
     "testnetCheckModal": {
       "title": "Vui lòng bật \"Testnet\" trong \"Thêm\" trước khi truy cập testnet."
     },
-    "EcologyNavBar": {},
-    "EcologyNoticeModal": {},
     "ReserveGasPopup": {
       "instant": "Nhanh",
       "fast": "Bình thường",

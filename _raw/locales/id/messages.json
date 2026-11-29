@@ -945,7 +945,6 @@
         "oneKeySigned": "Ditandatangani. Membuat transaksi ({{current}}/{{total}})"
       }
     },
-    "gasTopUp": {},
     "swap": {
       "rabbyFee": {
         "button": "Mengerti",
@@ -1067,14 +1066,6 @@
       "search-by-token-name-address": "Cari Nama Token / Alamat",
       "best-subtitle": "Penawaran terbaik ditentukan oleh total perkiraan biaya terendah, termasuk nilai tukar dan biaya gas."
     },
-    "bridge": {
-      "showMore": {},
-      "settingModal": {
-        "confirmModal": {}
-      },
-      "tokenPairDrawer": {},
-      "pendingItem": {}
-    },
     "manageAddress": {
       "address-management": "Manajemen Alamat",
       "no-match": "Tidak ada yang cocok",
@@ -1167,7 +1158,6 @@
         "rabbyIsInUseAndMetamaskIsBanned": "Hippo sedang digunakan dan Metamask dilarang",
         "offline": "Jaringan terputus dan tidak ada data yang diperoleh",
         "whatsNew": "Apa yang baru",
-        "firstNotice": {},
         "chainEnd": " rantai",
         "chain": " rantai, ",
         "viewFirstOne": "Lihat yang pertama",
@@ -1282,7 +1272,6 @@
         "lock": {
           "never": "Tidak Pernah"
         },
-        "updateCard": {},
         "updateVersion": {
           "okText": "Lihat Tutorial",
           "successTip": "Anda menggunakan versi terbaru",
@@ -2365,13 +2354,6 @@
       "searchButton": "Cari",
       "searchPlaceholder": "Cari nama Dapp"
     },
-    "rabbyPoints": {
-      "claimItem": {},
-      "claimModal": {},
-      "referralCode": {
-        "verifyAddressModal": {}
-      }
-    },
     "customTestnet": {
       "CustomTestnetForm": {
         "rpcUrl": "RPC URL",
@@ -2413,25 +2395,6 @@
     "sign": {
       "transactionSpeed": "Kecepatan Transaksi"
     },
-    "ecology": {
-      "sonic": {
-        "home": {},
-        "points": {}
-      },
-      "dbk": {
-        "home": {},
-        "bridge": {
-          "tabs": {},
-          "info": {},
-          "error": {},
-          "ActivityPopup": {
-            "status": {}
-          },
-          "WithdrawConfirmPopup": {}
-        },
-        "minNFT": {}
-      }
-    },
     "miniSignFooterBar": {
       "status": {
         "txCreated": "Transaksi dibuat",
@@ -2445,21 +2408,6 @@
       "signWithOneKey": "Tandatangani dengan OneKey",
       "cancleDesc": "Gas Price dinaikkan {{percent}} agar pembatalan lebih cepat",
       "speedUpDesc": "Gas Price dinaikkan {{percent}} agar transaksi lebih cepat"
-    },
-    "gasAccount": {
-      "history": {},
-      "loginInTip": {},
-      "loginConfirmModal": {},
-      "gasAccountList": {},
-      "logoutConfirmModal": {},
-      "depositPopup": {},
-      "withdrawPopup": {},
-      "withdrawConfirmModal": {},
-      "GasAccountDepositTipPopup": {},
-      "switchLoginAddressBeforeDeposit": {},
-      "about": {},
-      "benefitCard": {},
-      "depositPayPopup": {}
     },
     "safeMessageQueue": {
       "loading": "Memuat pesan",
@@ -2669,9 +2617,6 @@
       "alert": "Tidak dapat terhubung ke Dapp karena tidak menampilkan Hippo Wallet sebagai pilihan?",
       "step1Desc": "Izinkan Hippo menyamar sebagai MetaMask di Dapp saat ini",
       "step1": "Langkah 1"
-    },
-    "syncToMobile": {
-      "selectAddress": {}
     },
     "search": {
       "sectionHeader": {
@@ -2986,87 +2931,10 @@
       "serviceNotSupported": "Layanan tidak didukung di wilayah Anda saat ini."
     },
     "perps": {
-      "closeAllPopup": {},
-      "cancelAllOrdersPopup": {},
-      "limitOrderDetail": {},
-      "toast": {},
-      "closePositionPopup": {},
-      "candleMenuKey": {},
-      "PerpsCard": {
-        "period": {}
-      },
-      "newUserProcess": {},
-      "historyDetail": {
-        "title": {}
-      },
-      "logoutConfirmModal": {},
       "depositAmountPopup": {
         "estReceiveTooltipV2": "Setoran lintas rantai diproses melalui {{name}}, mungkin terjadi selisih harga. Perkiraan kedatangan dalam {{number}} detik.",
         "estReceiveTooltipNoTimeV2": "Setoran lintas rantai diproses melalui {{name}}, mungkin terjadi slippage."
-      },
-      "home": {},
-      "singleCoin": {},
-      "accountSelector": {},
-      "riskLevel": {
-        "danger": {},
-        "warning": {},
-        "safe": {}
-      },
-      "searchPerpsPopup": {},
-      "categories": {},
-      "invitePopup": {},
-      "newUserGuide": {},
-      "PerpsDepositCard": {},
-      "EnableUnifiedAccount": {},
-      "PerpsSpotSwap": {},
-      "PerpsTransferToPerps": {},
-      "PerpsMultiBalance": {},
-      "PerpsAbout": {},
-      "perpsWidgetGuide": {}
-    },
-    "perpsPro": {
-      "chatArea": {},
-      "userInfo": {
-        "tab": {},
-        "emptyMessage": {},
-        "positionInfo": {},
-        "openOrders": {},
-        "distanceRiskTag": {},
-        "twap": {},
-        "status": {},
-        "assets": {},
-        "floatingWidget": {}
-      },
-      "statusBar": {},
-      "orderConfirm": {
-        "orderTypeName": {}
-      },
-      "settings": {
-        "orderConfirmationRow": {},
-        "accountTypeOption": {}
-      },
-      "tradingPanel": {
-        "slippagePage": {},
-        "limitOrderTypeOptions": {}
-      },
-      "marginMode": {},
-      "leverage": {},
-      "editTpSl": {},
-      "positionTpSl": {},
-      "accountInfo": {},
-      "accountActions": {},
-      "orderBook": {},
-      "editMargin": {},
-      "topBar": {}
-    },
-    "perpsDetail": {
-      "PerpsAddPositionPopup": {},
-      "PerpsOpenPositionPopup": {},
-      "PerpEditLimitPriceTag": {},
-      "PerpsEditMarginPopup": {},
-      "PerpsClosePositionPopup": {},
-      "PerpsAutoCloseModal": {},
-      "simpleAccount": {}
+      }
     },
     "desktopSmallSwap": {
       "failReason": {
@@ -3121,19 +2989,6 @@
         "continue": "Lanjutkan",
         "send": "Mengirim permintaan penandatanganan"
       }
-    },
-    "staking": {
-      "actions": {},
-      "filter": {},
-      "empty": {},
-      "error": {},
-      "metrics": {},
-      "tabs": {},
-      "detail": {},
-      "about": {},
-      "security": {},
-      "portfolio": {},
-      "actionModal": {}
     },
     "manageBatchApprovals": {
       "cols": {
@@ -3271,7 +3126,6 @@
     "Uploader": {
       "placeholder": "Pilih file JSON"
     },
-    "WalletConnectBridgeModal": {},
     "PillsSwitch": {
       "NetSwitchTabs": {
         "testnet": "Jaringan Kustom",
@@ -3337,8 +3191,6 @@
     "testnetCheckModal": {
       "title": "Aktifkan \"Testnet\" melalui \"Lainnya\" sebelum masuk ke testnet."
     },
-    "EcologyNavBar": {},
-    "EcologyNoticeModal": {},
     "ReserveGasPopup": {
       "fast": "Normal",
       "title": "Cadangan Gas",

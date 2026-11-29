@@ -1,5 +1,5 @@
 .bg {
-  background: var(--r-blue-default, #7084ff);
+  background: var(--r-blue-default, #0372ff);
   overflow-x: auto;
   min-height: 100vh;
   display: flex;
@@ -13,7 +13,7 @@
       rgba(0, 0, 0, 0.5) 0%,
       rgba(0, 0, 0, 0.5) 100%
     ),
-    var(--r-blue-default, #7084ff);
+    var(--r-blue-default, #0372ff);
 }
 
 .card {

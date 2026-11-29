@@ -945,7 +945,6 @@
         "oneKeySigned": "Assinado. A criar a transação ({{current}}/{{total}})"
       }
     },
-    "gasTopUp": {},
     "swap": {
       "rabbyFee": {
         "title": "Taxa Hippo",
@@ -1067,14 +1066,6 @@
       "search-by-token-name-address": "Pesquisar Nome / Endereço do Token",
       "best-subtitle": "A melhor cotação é determinada pelo menor custo total estimado, incluindo a taxa de câmbio e as taxas de gas."
     },
-    "bridge": {
-      "showMore": {},
-      "settingModal": {
-        "confirmModal": {}
-      },
-      "tokenPairDrawer": {},
-      "pendingItem": {}
-    },
     "manageAddress": {
       "whitelisted-address": "Endereço na lista branca",
       "manage-address": "Gerir Endereço",
@@ -1167,7 +1158,6 @@
         "soon": "Em breve",
         "comingSoon": "Em breve",
         "whatsNew": "O que há de novo",
-        "firstNotice": {},
         "refreshTheWebPageToTakeEffect": "Atualize a página da web para que tenha efeito.",
         "flip": "Virar",
         "pendingCountPlural": "{{countStr}} Pendentes",
@@ -1282,7 +1272,6 @@
         "lock": {
           "never": "Nunca"
         },
-        "updateCard": {},
         "updateVersion": {
           "okText": "Veja o Tutorial",
           "title": "Atualização Disponível",
@@ -2365,13 +2354,6 @@
       "searchButton": "Pesquisar",
       "searchPlaceholder": "Pesquisar nome do Dapp"
     },
-    "rabbyPoints": {
-      "claimItem": {},
-      "claimModal": {},
-      "referralCode": {
-        "verifyAddressModal": {}
-      }
-    },
     "customTestnet": {
       "CustomTestnetForm": {
         "name": "Nome da rede",
@@ -2413,25 +2395,6 @@
     "sign": {
       "transactionSpeed": "Velocidade da Transação"
     },
-    "ecology": {
-      "sonic": {
-        "home": {},
-        "points": {}
-      },
-      "dbk": {
-        "home": {},
-        "bridge": {
-          "tabs": {},
-          "info": {},
-          "error": {},
-          "ActivityPopup": {
-            "status": {}
-          },
-          "WithdrawConfirmPopup": {}
-        },
-        "minNFT": {}
-      }
-    },
     "miniSignFooterBar": {
       "status": {
         "txCreated": "Transação criada",
@@ -2445,21 +2408,6 @@
       "signWithOneKey": "Assine com OneKey",
       "cancelTitle": "Cancelamento on-chain",
       "cancleDesc": "O preço do gas aumentou {{percent}} para cancelar a transação mais depressa"
-    },
-    "gasAccount": {
-      "history": {},
-      "loginInTip": {},
-      "loginConfirmModal": {},
-      "gasAccountList": {},
-      "logoutConfirmModal": {},
-      "depositPopup": {},
-      "withdrawPopup": {},
-      "withdrawConfirmModal": {},
-      "GasAccountDepositTipPopup": {},
-      "switchLoginAddressBeforeDeposit": {},
-      "about": {},
-      "benefitCard": {},
-      "depositPayPopup": {}
     },
     "safeMessageQueue": {
       "loading": "A carregar mensagens",
@@ -2669,9 +2617,6 @@
       "step1Desc": "Permitir que o Hippo se disfarce de MetaMask no Dapp atual",
       "step2Desc": "Atualizar e ligar via MetaMask",
       "step1": "Passo 1"
-    },
-    "syncToMobile": {
-      "selectAddress": {}
     },
     "search": {
       "sectionHeader": {
@@ -2986,87 +2931,10 @@
       "opening": "A abrir {{name}}..."
     },
     "perps": {
-      "closeAllPopup": {},
-      "cancelAllOrdersPopup": {},
-      "limitOrderDetail": {},
-      "toast": {},
-      "closePositionPopup": {},
-      "candleMenuKey": {},
-      "PerpsCard": {
-        "period": {}
-      },
-      "newUserProcess": {},
-      "historyDetail": {
-        "title": {}
-      },
-      "logoutConfirmModal": {},
       "depositAmountPopup": {
         "estReceiveTooltipV2": "O depósito entre blockchains é processado via {{name}}, pode ocorrer algum deslizamento. Chegada estimada em {{number}}s.",
         "estReceiveTooltipNoTimeV2": "Depósito entre redes é processado via {{name}} e pode ocorrer deslizamento de preço."
-      },
-      "home": {},
-      "singleCoin": {},
-      "accountSelector": {},
-      "riskLevel": {
-        "danger": {},
-        "warning": {},
-        "safe": {}
-      },
-      "searchPerpsPopup": {},
-      "categories": {},
-      "invitePopup": {},
-      "newUserGuide": {},
-      "PerpsDepositCard": {},
-      "EnableUnifiedAccount": {},
-      "PerpsSpotSwap": {},
-      "PerpsTransferToPerps": {},
-      "PerpsMultiBalance": {},
-      "PerpsAbout": {},
-      "perpsWidgetGuide": {}
-    },
-    "perpsPro": {
-      "chatArea": {},
-      "userInfo": {
-        "tab": {},
-        "emptyMessage": {},
-        "positionInfo": {},
-        "openOrders": {},
-        "distanceRiskTag": {},
-        "twap": {},
-        "status": {},
-        "assets": {},
-        "floatingWidget": {}
-      },
-      "statusBar": {},
-      "orderConfirm": {
-        "orderTypeName": {}
-      },
-      "settings": {
-        "orderConfirmationRow": {},
-        "accountTypeOption": {}
-      },
-      "tradingPanel": {
-        "slippagePage": {},
-        "limitOrderTypeOptions": {}
-      },
-      "marginMode": {},
-      "leverage": {},
-      "editTpSl": {},
-      "positionTpSl": {},
-      "accountInfo": {},
-      "accountActions": {},
-      "orderBook": {},
-      "editMargin": {},
-      "topBar": {}
-    },
-    "perpsDetail": {
-      "PerpsAddPositionPopup": {},
-      "PerpsOpenPositionPopup": {},
-      "PerpEditLimitPriceTag": {},
-      "PerpsEditMarginPopup": {},
-      "PerpsClosePositionPopup": {},
-      "PerpsAutoCloseModal": {},
-      "simpleAccount": {}
+      }
     },
     "desktopSmallSwap": {
       "failReason": {
@@ -3121,19 +2989,6 @@
         "continue": "Continuar",
         "send": "A enviar pedido de assinatura"
       }
-    },
-    "staking": {
-      "actions": {},
-      "filter": {},
-      "empty": {},
-      "error": {},
-      "metrics": {},
-      "tabs": {},
-      "detail": {},
-      "about": {},
-      "security": {},
-      "portfolio": {},
-      "actionModal": {}
     },
     "manageBatchApprovals": {
       "cols": {
@@ -3271,7 +3126,6 @@
     "Uploader": {
       "placeholder": "Selecione um ficheiro JSON"
     },
-    "WalletConnectBridgeModal": {},
     "PillsSwitch": {
       "NetSwitchTabs": {
         "testnet": "Rede Personalizada",
@@ -3337,8 +3191,6 @@
     "testnetCheckModal": {
       "title": "Por favor, ative \"Ativar Testnets\" em \"Mais\" antes de assinar em testnets."
     },
-    "EcologyNavBar": {},
-    "EcologyNoticeModal": {},
     "ReserveGasPopup": {
       "normal": "Lento",
       "instant": "Rápido",

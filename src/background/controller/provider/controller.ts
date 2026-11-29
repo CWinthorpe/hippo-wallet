@@ -1037,12 +1037,22 @@ class ProviderController extends BaseController {
             !isCancel &&
             !is7702 &&
             !isTempoTx;
-          const submission = await RPCService.submitRawTransaction({
-            chain,
-            chainServerId,
-            rawTx,
-            allowMevBlocker,
-          });
+          let submission;
+          try {
+            submission = await RPCService.submitRawTransaction({
+              chain,
+              chainServerId,
+              rawTx,
+              allowMevBlocker,
+            });
+          } catch (submitError) {
+            // Port of upstream #4297's post-push re-check onto Hippo's
+            // single-endpoint broadcast: if the user's signing request was
+            // cancelled or replaced while the broadcast was in flight, the
+            // cancelled/replaced error wins over the raw RPC failure.
+            assertSigningActive();
+            throw submitError;
+          }
           hash = submission.hash;
         }
 

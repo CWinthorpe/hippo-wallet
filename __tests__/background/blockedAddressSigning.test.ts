@@ -42,11 +42,9 @@ jest.mock('background/service', () => ({
     addSubmitFailedTransaction: jest.fn(),
   },
   RPCService: {
-    probeBestRPC: jest.fn(),
     hasCustomRPC: jest.fn(() => false),
-    getDefaultRPC: jest.fn(() => ({ txPushToRPC: true })),
-    getDefaultRPCByChainServerId: jest.fn(() => ({})),
-    defaultRPCSubmitTxWithFallback: jest.fn(),
+    getRPCByChain: jest.fn(() => undefined),
+    submitRawTransaction: jest.fn(),
   },
   openapiService: { submitTxV2: jest.fn() },
 }));
@@ -60,6 +58,9 @@ jest.mock('consts', () => ({
   KEYRING_CATEGORY_MAP: {},
   GASPRICE_RANGE: {},
   EVENTS: { COMMON_HARDWARE: { REJECTED: 'REJECTED' } },
+  // Hippo plane: single-endpoint broadcast path reads these (no FE-push).
+  CHAINS_ENUM: { ETH: 'ETH' },
+  CHAINS: { ETH: { serverId: 'eth', isTestnet: false } },
 }));
 jest.mock('@/utils/chain', () => {
   const chain = { id: 4217, serverId: 'tempo', enum: 'TEMPO' };
@@ -226,8 +227,8 @@ describe('ethSendTransaction blocked address check', () => {
   test.each([
     ['signing', true],
     ['signing', false],
-    ['frontend RPC push', true],
-    ['frontend RPC push', false],
+    ['broadcast', true],
+    ['broadcast', false],
   ] as const)(
     'stops when the record is removed during %s (confirmed cancel: %s)',
     async (stage, userCancelled) => {
@@ -248,7 +249,7 @@ describe('ethSendTransaction blocked address check', () => {
           } as any;
         });
       jest
-        .mocked(RPCService.defaultRPCSubmitTxWithFallback)
+        .mocked(RPCService.submitRawTransaction)
         .mockImplementation(async () => {
           mockSigningTx = undefined;
           throw new Error('RPC unavailable');
@@ -256,7 +257,7 @@ describe('ethSendTransaction blocked address check', () => {
       jest.spyOn(console, 'log').mockImplementation(() => undefined);
 
       const error = await submit().catch((e) => e);
-      expect(RPCService.defaultRPCSubmitTxWithFallback).toHaveBeenCalledTimes(
+      expect(RPCService.submitRawTransaction).toHaveBeenCalledTimes(
         stage === 'signing' ? 0 : 1
       );
       expect(error.message).toContain(
