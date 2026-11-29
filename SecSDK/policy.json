@@ -76199,6 +76199,12 @@
       "src/ui/wallet/index.ts"
     ]
   },
+  "src/ui/state/desktopProfile.ts": {
+    "enable": true,
+    "require": [
+      "node_modules/zustand/esm/react.mjs"
+    ]
+  },
   "src/ui/state/exchange.ts": {
     "enable": true,
     "require": [
@@ -77044,6 +77050,12 @@
     ]
   },
   "src/ui/views/AddressManagement/style.less": {
+    "enable": true,
+    "require": [
+      "node_modules/css-loader/dist/runtime/api.js"
+    ]
+  },
+  "src/ui/views/AdvanceSettings/style.less": {
     "enable": true,
     "require": [
       "node_modules/css-loader/dist/runtime/api.js"
@@ -79275,7 +79287,6 @@
       "node_modules/recharts/es6/chart/AreaChart.js",
       "node_modules/recharts/es6/component/Tooltip.js",
       "node_modules/style-loader/dist/runtime/injectStylesIntoStyleTag.js",
-      "node_modules/zustand/esm/react.mjs",
       "node_modules/zustand/esm/react/shallow.mjs",
       "src/constant/eip7702.ts",
       "src/constant/gas-account.ts",
@@ -79340,6 +79351,7 @@
       "src/ui/hooks/useSigner.tsx",
       "src/ui/hooks/useSortTokens.ts",
       "src/ui/state/contactBook.ts",
+      "src/ui/state/desktopProfile.ts",
       "src/ui/state/transactions.ts",
       "src/ui/store.ts",
       "src/ui/utils/address.ts",
@@ -79666,6 +79678,18 @@
       "node_modules/css-loader/dist/runtime/api.js"
     ]
   },
+  "src/ui/views/ImportMyMetaMaskAccount/style.less": {
+    "enable": true,
+    "require": [
+      "node_modules/css-loader/dist/runtime/api.js"
+    ]
+  },
+  "src/ui/views/ImportPrivateKey.module.css": {
+    "enable": true,
+    "require": [
+      "node_modules/css-loader/dist/runtime/api.js"
+    ]
+  },
   "src/ui/views/ImportSuccess/index.less": {
     "enable": true,
     "require": [
@@ -79765,6 +79789,7 @@
       "node_modules/dayjs/dayjs.min.js",
       "node_modules/lodash/lodash.js",
       "node_modules/p-queue/dist/index.js",
+      "node_modules/process/browser.js",
       "node_modules/qs/lib/index.js",
       "node_modules/rc-switch/es/index.js",
       "node_modules/react-i18next/dist/es/index.js",
@@ -79777,6 +79802,7 @@
       "node_modules/react-use/esm/useClickAway.js",
       "node_modules/react-use/esm/useDebounce.js",
       "node_modules/react-use/esm/useInterval.js",
+      "node_modules/react-use/esm/useMedia.js",
       "node_modules/react-use/esm/useToggle.js",
       "node_modules/react-virtuoso/dist/index.mjs",
       "node_modules/react-window/dist/index.esm.js",
@@ -79871,6 +79897,7 @@
       "src/ui/hooks/useSigner.tsx",
       "src/ui/query/queryKey.ts",
       "src/ui/state/customRPC.ts",
+      "src/ui/state/desktopProfile.ts",
       "src/ui/state/importMnemonics.ts",
       "src/ui/store.ts",
       "src/ui/utils/address.ts",
@@ -79891,6 +79918,7 @@
       "src/ui/utils/transaction.ts",
       "src/ui/utils/url.ts",
       "src/ui/utils/useCheckSeedPhraseBackup.ts",
+      "src/ui/utils/useRepeatImportConfirm.tsx",
       "src/ui/views/Activities/index.tsx",
       "src/ui/views/AddAddress/AddMoreAddressesFromSeedPhrase.tsx",
       "src/ui/views/AddAddress/AddNewAddress.tsx",
@@ -79907,6 +79935,7 @@
       "src/ui/views/AddressBackup/PrivateKey.tsx",
       "src/ui/views/AddressDetail/index.tsx",
       "src/ui/views/AddressManagement/style.less",
+      "src/ui/views/AdvanceSettings/style.less",
       "src/ui/views/Approval/components/Connect/index.tsx",
       "src/ui/views/Approval/components/FooterBar/CommonAccount.tsx",
       "src/ui/views/Approval/components/Popup/Dots.tsx",
@@ -79942,6 +79971,8 @@
       "src/ui/views/ImportHardware/index.css",
       "src/ui/views/ImportHardware/OneKeyConnect/style.less",
       "src/ui/views/ImportMnemonics/InputMnemonics.module.css",
+      "src/ui/views/ImportMyMetaMaskAccount/style.less",
+      "src/ui/views/ImportPrivateKey.module.css",
       "src/ui/views/ImportSuccess/index.tsx",
       "src/ui/views/ImportWatchAddress.tsx",
       "src/ui/views/ManageAddress/hooks.tsx",
