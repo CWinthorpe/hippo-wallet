@@ -16,6 +16,18 @@ import {
 } from '@/ui/utils/biometric';
 import styles from './index.module.css';
 
+// Hippo sunset law (#4354 release-line): production builds retire NEW
+// biometric enrollment. This page stays available for users whose biometric
+// unlock is still enabled (re-enrollment after OS credential changes) and for
+// debug builds; the disable/sunset flow on the Unlock page is unaffected.
+export const canEnrollBiometricUnlock = ({
+  isDebug,
+  currentlyEnabled,
+}: {
+  isDebug: boolean;
+  currentlyEnabled: boolean;
+}) => isDebug || currentlyEnabled;
+
 export const BiometricUnlockSetup = () => {
   const { t } = useTranslation();
   const wallet = useWallet();
@@ -80,6 +92,18 @@ export const BiometricUnlockSetup = () => {
     }
 
     try {
+      if (
+        !canEnrollBiometricUnlock({
+          isDebug: Boolean(process.env.DEBUG),
+          currentlyEnabled: Boolean(
+            await wallet.getPreference('biometricUnlockEnabled')
+          ),
+        })
+      ) {
+        setInputError(t('page.unlock.biometricSunsetTip'));
+        setLoading(false);
+        return;
+      }
       const payload = await createBiometricUnlockPayload(password);
       await dispatch.preference.setBiometricUnlock({
         enabled: true,

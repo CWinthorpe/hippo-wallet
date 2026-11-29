@@ -1,0 +1,24 @@
+.tipTextList {
+  margin-top: 32px;
+}
+
+.tipTextList h3 {
+  font-weight: 700;
+  font-size: 13px;
+  line-height: 15px;
+  color: var(--r-neutral-title-1, #f7fafc);
+  margin-top: 0;
+  margin-bottom: 8px;
+}
+
+.tipTextList p {
+  font-weight: 400;
+  font-size: 13px;
+  line-height: 15px;
+  color: var(--r-neutral-body, #d3d8e0);
+  margin: 0;
+}
+
+.tipTextList section + section {
+  margin-top: 16px;
+}

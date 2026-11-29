@@ -5,6 +5,8 @@ import Welcome from './Welcome';
 import NoAddress from './NoAddress';
 import CreatePassword from './CreatePassword';
 import ImportWatchAddress from './ImportWatchAddress';
+import ImportPrivateKey from './ImportPrivateKey';
+import ImportJson from './ImportJson';
 import SelectAddress from './SelectAddress';
 import ImportSuccess from './ImportSuccess';
 import ImportGnosis from './ImportGnosisAddress';
@@ -183,6 +185,12 @@ const Main = () => {
         <Route exact path="/biometric-unlock-setup">
           <BiometricUnlockSetup />
         </Route>
+        <PrivateRoute exact path="/import/key">
+          <ImportPrivateKey />
+        </PrivateRoute>
+        <PrivateRoute exact path="/import/json">
+          <ImportJson />
+        </PrivateRoute>
         <PrivateRoute exact path="/import/mnemonics">
           <InputMnemonics />
         </PrivateRoute>
@@ -304,6 +312,9 @@ const Main = () => {
         <PrivateRoute exact path="/settings/chain-list">
           <ChainList />
         </PrivateRoute>
+        <PrivateRoute exact path="/settings/advanced">
+          <AdvancedSettings />
+        </PrivateRoute>
         <PrivateRoute exact path="/request-permission">
           <RequestPermission />
         </PrivateRoute>
@@ -325,6 +336,10 @@ const Main = () => {
 
         <PrivateRoute exact path="/dapp-search">
           <DappSearchPage />
+        </PrivateRoute>
+
+        <PrivateRoute exact path="/import/metamask">
+          <ImportMyMetaMaskAccount />
         </PrivateRoute>
 
         <PrivateRoute exact path="/switch-address">
