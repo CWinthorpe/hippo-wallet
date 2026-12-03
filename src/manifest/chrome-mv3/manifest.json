@@ -24,25 +24,18 @@
       "48": "images/icon-48.png",
       "128": "images/icon-128.png"
     },
-    "default_title": "Rabby",
+    "default_title": "Hippo Wallet",
     "default_popup": "popup.html"
   },
-  "author": "https://rabby.io/",
+  "author": "Hippo Wallet contributors",
   "background": {
     "service_worker": "sw.js"
   },
   "content_scripts": [
     {
       "all_frames": true,
-      "js": [
-        "webextension-polyfill.js",
-        "content-script.js"
-      ],
-      "matches": [
-        "file://*/*",
-        "http://*/*",
-        "https://*/*"
-      ],
+      "js": ["webextension-polyfill.js", "content-script.js"],
+      "matches": ["file://*/*", "http://*/*", "https://*/*"],
       "run_at": "document_start"
     },
     {
@@ -76,22 +69,26 @@
     "notifications",
     "offscreen",
     "contextMenus",
-    "webRequest"
+    "declarativeNetRequest"
   ],
-  "host_permissions": [
-    "<all_urls>"
-  ],
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "privacy",
+        "enabled": true,
+        "path": "rules/privacy.json"
+      }
+    ]
+  },
+  "host_permissions": ["<all_urls>"],
   "web_accessible_resources": [
     {
-      "resources": [
-        "pageProvider.js"
-      ],
-      "matches": [
-        "<all_urls>"
-      ]
+      "resources": ["pageProvider.js"],
+      "matches": ["<all_urls>"]
     }
   ],
   "externally_connectable": {
     "ids": []
-  }
+  },
+  "homepage_url": "https://github.com/CWinthorpe/hippo-wallet"
 }
