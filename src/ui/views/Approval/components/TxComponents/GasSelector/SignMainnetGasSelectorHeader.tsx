@@ -74,6 +74,7 @@ export interface SignMainnetGasSelectorHeaderProps
   tempoPreferredFeeTokenId?: string;
   onAutoChangeGasMethod?: (value: 'native' | 'gasAccount') => void;
   disableAutoGasLevelSwitch?: boolean;
+  preserveManualGasLevel?: boolean;
   onCustomGasSheetOpen?: () => void;
   rightPrefix?: React.ReactNode;
   summaryClassName?: string;
@@ -114,6 +115,7 @@ export const SignMainnetGasSelectorHeader = ({
   tempoGasTokenLoading = false,
   onAutoChangeGasMethod,
   disableAutoGasLevelSwitch = false,
+  preserveManualGasLevel = false,
   onCustomGasSheetOpen,
   rightPrefix,
   summaryClassName,
@@ -134,6 +136,11 @@ export const SignMainnetGasSelectorHeader = ({
   const [showMoreOpen, setShowMoreOpen] = useState(false);
   const [autoOpenSignal, setAutoOpenSignal] = useState(0);
   const hasOpenedOnceRef = useRef(false);
+  const manualGasLevelRef = useRef<GasSelectorHeaderProps['selectedGas']>(null);
+  const handleManualGasChange: GasSelectorHeaderProps['onChange'] = (gas) => {
+    if (preserveManualGasLevel) manualGasLevelRef.current = gas;
+    onChange(gas);
+  };
   const noCustomRPCEnabled = noCustomRPC ?? true;
   const chain = useMemo(
     () =>
@@ -455,6 +462,7 @@ export const SignMainnetGasSelectorHeader = ({
   useEffect(() => {
     if (
       disableAutoGasLevelSwitch ||
+      (preserveManualGasLevel && customVisible) ||
       freeGasAvailable ||
       props.disabled ||
       !props.isReady ||
@@ -508,6 +516,14 @@ export const SignMainnetGasSelectorHeader = ({
       return;
     }
 
+    const manualGas = manualGasLevelRef.current;
+    if (
+      manualGas &&
+      (manualGas.level !== gasLevel.level || manualGas.price !== gasLevel.price)
+    ) {
+      return;
+    }
+
     const switchKey = [
       txFingerprint,
       selectedSupportedLevel || '',
@@ -532,6 +548,7 @@ export const SignMainnetGasSelectorHeader = ({
       price: Number(gasLevel.price),
     };
     void changeGasMethod(nextGasLevel.gasMethod);
+    if (manualGas) return;
     onChange({
       ...gasLevel,
       gasLimit: Number(gasLimit),
@@ -546,6 +563,7 @@ export const SignMainnetGasSelectorHeader = ({
     });
   }, [
     chainId,
+    customVisible,
     disableAutoGasLevelSwitch,
     fetchMode,
     freeGasAvailable,
@@ -558,6 +576,7 @@ export const SignMainnetGasSelectorHeader = ({
     nonce,
     onAutoChangeGasMethod,
     onChange,
+    preserveManualGasLevel,
     props.disabled,
     props.isReady,
     props.onChangeGasMethod,
@@ -899,7 +918,7 @@ export const SignMainnetGasSelectorHeader = ({
               chainId={chainId}
               gasLimit={gasLimit || '0'}
               nonce={nonce}
-              onChange={onChange}
+              onChange={handleManualGasChange}
               isCancel={isCancel}
               isSpeedUp={isSpeedUp}
               selectedGasCostUsdStr={gasCostUsdStr}
@@ -955,7 +974,7 @@ export const SignMainnetGasSelectorHeader = ({
           chainId={chainId}
           gasLimit={gasLimit || '0'}
           nonce={nonce}
-          onChange={onChange}
+          onChange={handleManualGasChange}
           isCancel={isCancel}
           isSpeedUp={isSpeedUp}
           selectedGasCostUsdStr={gasCostUsdStr}
@@ -1001,7 +1020,7 @@ export const SignMainnetGasSelectorHeader = ({
         chainId={chainId}
         gasLimit={gasLimit}
         nonce={nonce}
-        onChange={onChange}
+        onChange={handleManualGasChange}
         isCancel={isCancel}
         isSpeedUp={isSpeedUp}
         gasCalcMethod={gasCalcMethod}

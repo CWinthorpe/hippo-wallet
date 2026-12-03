@@ -2,12 +2,7 @@ import React from 'react';
 import { message } from 'antd';
 import { useTranslation } from 'react-i18next';
 import { Account } from 'background/service/preference';
-import {
-  CHAINS,
-  WALLETCONNECT_STATUS_MAP,
-  EVENTS,
-  KEYRING_CLASS,
-} from 'consts';
+import { WALLETCONNECT_STATUS_MAP, EVENTS, KEYRING_CLASS } from 'consts';
 import {
   bindApproval,
   useApproval,
@@ -320,6 +315,7 @@ export const ImKeyHardwareWaiting = ({
     description: description,
   });
 
+  const failedRetryType = txFailedResult?.[1];
   React.useEffect(() => {
     if (
       [
@@ -328,12 +324,12 @@ export const ImKeyHardwareWaiting = ({
       ].includes(connectStatus)
     ) {
       setContent(
-        txFailedResult?.[1]
+        failedRetryType
           ? t('page.signFooterBar.qrcode.txFailedRetry')
           : t('page.signFooterBar.qrcode.txFailed')
       );
     }
-  }, [txFailedResult?.[1], connectStatus]);
+  }, [failedRetryType, connectStatus]);
 
   return (
     <ApprovalPopupContainer

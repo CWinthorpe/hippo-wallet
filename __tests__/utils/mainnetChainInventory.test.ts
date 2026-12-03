@@ -16,7 +16,7 @@ jest.mock('consts', () => ({
 }));
 
 import browser from 'webextension-polyfill';
-import type { Chain } from '@debank/common';
+import type { Chain } from '@/types/chain';
 import {
   getMainnetListFromLocal,
   mergeMainnetChainInventory,

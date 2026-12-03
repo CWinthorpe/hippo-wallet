@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { CHAINS_ENUM } from '@debank/common';
+import { CHAINS_ENUM } from '@/types/chain';
 import { TxPushType } from '@rabby-wallet/rabby-api/dist/types';
 import { Account } from '@/background/service/preference';
 

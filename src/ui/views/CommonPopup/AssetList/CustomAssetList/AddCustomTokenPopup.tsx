@@ -5,7 +5,7 @@ import ChainSelectorModal from '@/ui/component/ChainSelector/Modal';
 import { TooltipWithMagnetArrow } from '@/ui/component/Tooltip/TooltipWithMagnetArrow';
 import { formatAmount, useWallet } from '@/ui/utils';
 import { findChain, getChainList } from '@/utils/chain';
-import { CHAINS_ENUM } from '@debank/common';
+import { CHAINS_ENUM } from '@/types/chain';
 import { useRequest, useSetState } from 'ahooks';
 import { Button, Form, Input, InputRef, Spin, message } from 'antd';
 import { useForm } from 'antd/lib/form/Form';
@@ -119,7 +119,7 @@ export const AddCustomTokenPopup = ({ visible, onClose, onConfirm }: Props) => {
     if (tokenId) {
       doSearch();
     }
-  }, [chain?.serverId, tokenId]);
+  }, [chain?.serverId, tokenId, doSearch]);
 
   const token = useMemo(() => tokenList?.[0], [tokenList]);
   // const { isLocal: isLocalToken } = useIsTokenAddedLocally(token);
@@ -170,7 +170,7 @@ export const AddCustomTokenPopup = ({ visible, onClose, onConfirm }: Props) => {
       setChecked(false);
       form.resetFields();
     }
-  }, [visible, resetSearchResult]);
+  }, [visible, resetSearchResult, form, setChainSelectorState]);
 
   const inputRef = useRef<InputRef>(null);
   useLayoutEffect(() => {

@@ -1,8 +1,10 @@
 jest.mock('@/constant', () => ({
-  CHAINS: { ETH: { hex: '0x1', network: '1' } },
   CHAINS_ENUM: { ETH: 'ETH' },
 }));
 
+jest.mock('@/utils/chain', () => ({
+  getEthChain: jest.fn(() => ({ hex: '0x1', network: '1' })),
+}));
 jest.mock('@/background/utils', () => ({ createPersistStore: jest.fn() }));
 
 jest.mock('@/background/service', () => ({

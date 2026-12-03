@@ -9,7 +9,6 @@ import IconSuccess from 'ui/assets/success.svg';
 import { Navbar, StrayPageWithButton } from 'ui/component';
 import { useWallet, useWalletRequest } from 'ui/utils';
 import { clearClipboard } from 'ui/utils/clipboard';
-import { useMedia } from 'react-use';
 import clsx from 'clsx';
 import { useRepeatImportConfirm } from '../utils/useRepeatImportConfirm';
 import { safeJSONParse } from '@/utils';
@@ -29,7 +28,7 @@ const ImportPrivateKey: React.FC<{
   const [importedAccountsLength, setImportedAccountsLength] = useState<number>(
     0
   );
-  const isWide = useMedia('(min-width: 401px)');
+  const isWide = UI_TYPE.isTab || UI_TYPE.isDesktop;
   const setAddAddress = useDesktopProfileStore((state) => state.setAddAddress);
 
   const { show, contextHolder } = useRepeatImportConfirm();

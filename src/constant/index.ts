@@ -4,7 +4,7 @@ import {
   getChainList,
   getMainnetChainList,
 } from '@/utils/chain';
-import { CHAINS, CHAINS_ENUM, Chain } from '@debank/common';
+import { CHAINS_ENUM, Chain } from '@/types/chain';
 import { Level } from '@rabby-wallet/rabby-security-engine/dist/rules';
 
 import IconClosed, {
@@ -217,7 +217,7 @@ import RabbyChainLogo from '@/ui/assets/rabby-chain-logo.png';
 
 export { default as LANGS } from '../../_raw/locales/index.json';
 
-export { CHAINS, CHAINS_ENUM };
+export { CHAINS_ENUM };
 
 const isDesktop =
   typeof window !== 'undefined' && window.location.pathname === '/desktop.html';
@@ -513,70 +513,7 @@ export const INTERNAL_REQUEST_SESSION = {
 
 export const INITIAL_OPENAPI_URL = 'https://api.rabby.io';
 
-export const EVENTS = {
-  BRIDGE_HISTORY_UPDATED: 'BRIDGE_HISTORY_UPDATED',
-  broadcastToUI: 'broadcastToUI',
-  broadcastToBackground: 'broadcastToBackground',
-  TX_COMPLETED: 'TX_COMPLETED',
-  SIGN_FINISHED: 'SIGN_FINISHED',
-  TX_SUBMITTING: 'TX_SUBMITTING',
-  WALLETCONNECT: {
-    STATUS_CHANGED: 'WALLETCONNECT_STATUS_CHANGED',
-    SESSION_STATUS_CHANGED: 'SESSION_STATUS_CHANGED',
-    SESSION_ACCOUNT_CHANGED: 'SESSION_ACCOUNT_CHANGED',
-    SESSION_NETWORK_DELAY: 'SESSION_NETWORK_DELAY',
-    INIT: 'WALLETCONNECT_INIT',
-    INITED: 'WALLETCONNECT_INITED',
-    TRANSPORT_ERROR: 'TRANSPORT_ERROR',
-    SCAN_ACCOUNT: 'SCAN_ACCOUNT',
-  },
-  GNOSIS: {
-    TX_BUILT: 'TransactionBuilt',
-    TX_CONFIRMED: 'TransactionConfirmed',
-  },
-  QRHARDWARE: {
-    ACQUIRE_MEMSTORE_SUCCEED: 'ACQUIRE_MEMSTORE_SUCCEED',
-  },
-  LEDGER: {
-    REJECTED: 'LEDGER_REJECTED',
-    REJECT_APPROVAL: 'LEDGER_REJECT_APPROVAL',
-  },
-  COMMON_HARDWARE: {
-    REJECTED: 'COMMON_HARDWARE_REJECTED',
-  },
-  ONEKEY: {
-    REQUEST_PERMISSION_WEBUSB: 'ONEKEY_REQUEST_PERMISSION_WEBUI',
-  },
-  LOCK_WALLET: 'LOCK_WALLET',
-  UNLOCK_WALLET: 'UNLOCK_WALLET',
-  // Boot/lock state changed out of band. Unlike LOCK_WALLET this carries no
-  // navigation intent, so the page that triggered the change keeps its route.
-  WALLET_STATUS_CHANGED: 'WALLET_STATUS_CHANGED',
-  RELOAD_TX: 'RELOAD_TX',
-  SIGN_BEGIN: 'SIGN_BEGIN',
-  SIGN_WAITING_AMOUNTED: 'SIGN_WAITING_AMOUNTED',
-  DIRECT_SIGN: 'DIRECT_SIGN',
-  // FORCE_EXPIRE_ADDRESS_BALANCE: 'FORCE_EXPIRE_ADDRESS_BALANCE',
-  GAS_ACCOUNT: {
-    LOG_IN: 'LOG_IN',
-    LOG_OUT: 'LOG_OUT',
-    CLOSE_WINDOW: 'CLOSE_WINDOW',
-    DISCOVERY_UPDATED: 'DISCOVERY_UPDATED',
-  },
-
-  INNER_HISTORY_ITEM_PENDING: 'INNER_HISTORY_ITEM_PENDING',
-  INNER_HISTORY_ITEM_COMPLETE: 'INNER_HISTORY_ITEM_COMPLETE',
-  PERSIST_KEYRING: 'PERSIST_KEYRING',
-
-  RELOAD_ACCOUNT_LIST: 'RELOAD_ACCOUNT_LIST',
-
-  DESKTOP: {
-    FOCUSED: 'DESKTOP_FOCUSED',
-  },
-
-  RELOAD_APPROVAL: 'RELOAD_APPROVAL',
-  APPROVAL_CREATED: 'APPROVAL_CREATED',
-};
+export { EVENTS } from './events';
 
 export const EVENTS_IN_BG = {
   ON_TX_COMPLETED: 'ON_TX_COMPLETED',

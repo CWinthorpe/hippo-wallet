@@ -1,4 +1,4 @@
-import { CHAINS_ENUM } from '@debank/common';
+import { CHAINS_ENUM } from '@/types/chain';
 import { createPersistStore } from 'background/utils';
 import { findChainByEnum, findChainByServerID } from '@/utils/chain';
 import { http } from '../utils/http';

@@ -10,13 +10,13 @@ import { useDesktopProfileStore } from '@/ui/state/desktopProfile';
 import { useRabbyDispatch, useRabbySelector } from '@/ui/store';
 import { formatUsdValue, splitNumberByStep, useAlias } from '@/ui/utils';
 import { isSameAccount, isSupportSmallSwapAccount } from '@/utils/account';
-import { useMemoizedFn } from 'ahooks';
+import { useMemoizedFn, useMount } from 'ahooks';
 import { Popover, Tooltip } from 'antd';
 import clsx from 'clsx';
+import { cn } from '@/ui/utils/cn';
 import { flatten } from 'lodash';
 import React, { useMemo, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useMount } from 'react-use';
 import { Virtuoso, VirtuosoHandle } from 'react-virtuoso';
 import { AddressViewer } from 'ui/component';
 import { CopyChecked } from '../CopyChecked';
@@ -297,7 +297,7 @@ const AccountItem: React.FC<{
     <Tooltip title={tips} overlayClassName="rectangle">
       <div className={clsx(!isLast ? 'pb-[12px]' : '', 'group min-h-[1px]')}>
         <div
-          className={clsx(
+          className={cn(
             'rounded-[12px] px-[12px] py-[11px] cursor-pointer flex items-center gap-[8px] min-h-[62px]',
             'border-solid border-[0.5px]',
             'desktop-account-item',

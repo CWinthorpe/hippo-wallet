@@ -6,7 +6,7 @@ import { Navbar, StrayPageWithButton } from 'ui/component';
 import { ReactComponent as RcUploader } from '@/ui/assets/uploader.svg';
 import { useWallet, useWalletRequest } from 'ui/utils';
 import clsx from 'clsx';
-import { useMedia } from 'react-use';
+import { UI_TYPE } from '@/constant/ui';
 
 const KeystoreUploader = ({
   className,
@@ -51,7 +51,7 @@ const ImportJson: React.FC<{
   const wallet = useWallet();
   const [isUpload, setUpload] = useState(false);
   const { t } = useTranslation();
-  const isWide = useMedia('(min-width: 401px)');
+  const isWide = UI_TYPE.isTab || UI_TYPE.isDesktop;
 
   const [run, loading] = useWalletRequest(wallet.importJson, {
     onSuccess(accounts) {

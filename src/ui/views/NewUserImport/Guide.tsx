@@ -13,11 +13,11 @@ export const Guide = () => {
 
   const gotoCreate = React.useCallback(() => {
     history.push('/new-user/create-seed-phrase');
-  }, []);
+  }, [history]);
 
   const gotoImport = React.useCallback(() => {
     history.push('/new-user/import-wallet-type');
-  }, []);
+  }, [history]);
 
   return (
     <div className="h-full relative flex items-center justify-center">

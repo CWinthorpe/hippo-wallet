@@ -35,7 +35,7 @@ import {
   normalizeRPCItem,
   validateRPCResult,
 } from '@/background/service/rpc';
-import { CHAINS_ENUM } from '@debank/common';
+import { CHAINS_ENUM } from '@/types/chain';
 import openapiService from '@/background/service/openapi';
 import fs from 'fs';
 import path from 'path';

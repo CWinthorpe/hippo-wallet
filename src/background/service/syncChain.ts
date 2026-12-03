@@ -1,4 +1,4 @@
-import { CHAINS, CHAINS_ENUM } from 'consts';
+import { getEthChain } from '@/utils/chain';
 import { createPersistStore } from '../utils';
 import { permissionService, sessionService } from '.';
 
@@ -41,7 +41,7 @@ class SyncChainService {
    * bootstrap and custom-network removal in wallet.ts.
    */
   disconnectSitesWithUnsupportedChain = () => {
-    const ethChain = CHAINS[CHAINS_ENUM.ETH];
+    const ethChain = getEthChain();
     permissionService
       .resetSitesWithUnsupportedChain()
       .filter((site) => site.isConnected)

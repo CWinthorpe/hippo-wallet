@@ -46,9 +46,9 @@ const Dashboard = () => {
     }
   };
 
-  useEffect(() => {
+  useMount(() => {
     getCurrentAccount();
-  }, []);
+  });
 
   useEffect(() => {
     (async () => {
@@ -57,16 +57,17 @@ const Dashboard = () => {
       const pendingCount = await wallet.getPendingApprovalCount();
       setPendingApprovalCount(pendingCount);
     })();
-  }, []);
+  }, [dispatch.accountToDisplay, dispatch.addressManagement, wallet]);
 
   useMount(() => {
     void checkIfFirstLoginAsync(locale);
   });
 
   const { t } = useTranslation();
-  const [currentConnectedSiteChain, setCurrentConnectedSiteChain] = useState(
-    CHAINS_ENUM.ETH
-  );
+  const [
+    currentConnectedSiteChain,
+    setCurrentConnectedSiteChain,
+  ] = useState<CHAINS_ENUM>(CHAINS_ENUM.ETH);
 
   const [settingVisible, setSettingVisible] = useState(false);
   const [autoScrollToBiometric, setAutoScrollToBiometric] = useState(false);

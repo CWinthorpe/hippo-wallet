@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import clsx from 'clsx';
 import { Input, Button, InputRef } from 'antd';
-import { useDebounce } from 'react-use';
+import { useDebounceEffect } from 'ahooks';
 import { useWallet } from 'ui/utils';
 import { CHAINS_ENUM } from 'consts';
 import { Popup, PageHeader } from 'ui/component';
@@ -116,12 +116,15 @@ const EditRPCModal = ({
     setIsValidating(false);
   }, [configurationKey]);
 
-  useDebounce(rpcValidation, 250, [
-    rpcUrl,
-    fallbackText,
-    broadcastUrl,
-    chainItem?.id,
-  ]);
+  // Hippo: custom RPC validation also covers fallback and broadcast URLs
+  // (user custom RPC policy surface), not just rpcUrl.
+  useDebounceEffect(
+    () => {
+      rpcValidation();
+    },
+    [rpcUrl, fallbackText, broadcastUrl, chainItem?.id],
+    { wait: 250 }
+  );
 
   useEffect(() => {
     setRpcUrl(rpcInfo?.rpc.url || '');
