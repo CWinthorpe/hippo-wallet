@@ -186,12 +186,15 @@ describe('SignTx gas selection after a changed gas estimate', () => {
     expect(onChange.mock.calls).toEqual([[custom]]);
   });
 
-  it('changes only the payment method when the selected fee is affordable via gas account', async () => {
+  it('never selects the removed gas-account payment method even when the fee would be affordable via gas account (Hippo clamp)', async () => {
     await render(false);
     const selected = { ...custom, level: fast.level, price: fast.price };
     act(() => menu().onChange(selected));
     await render(true, { selected, gasAccountCanPay: true });
-    expect(changeMethod).toHaveBeenCalledWith('gasAccount');
+    // Hippo removes the sponsored/gasless payment surface:
+    // SignMainnetGasSelectorHeader pins gasAccountMethodSupported to false,
+    // so a 'gasAccount' payment-method switch is never emitted.
+    expect(changeMethod).not.toHaveBeenCalledWith('gasAccount');
     expect(onChange.mock.calls).toEqual([[selected]]);
   });
 });
