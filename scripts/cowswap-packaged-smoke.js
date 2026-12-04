@@ -248,8 +248,8 @@ const smokeExpression = () => `
 
   await callController('setCustomRPC', [
     'ETH',
-    'https://eth.drpc.org',
-    ['https://1rpc.io/eth'],
+    'https://ethereum-rpc.publicnode.com',
+    ['https://public.1rpc.io/eth', 'https://eth.drpc.org'],
   ]);
   await callController('setRPCEnable', ['ETH', true]);
 
