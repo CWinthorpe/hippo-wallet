@@ -4,7 +4,7 @@
 export const LEDGER_BLIND_SIGNING_DISABLED_ERROR =
   'Ledger: Blind signing is disabled in the Ethereum app';
 
-// Added to that error only while Rabby's Ledger Clear Signing setting is off:
+// Added to that error only while Hippo's Ledger Clear Signing setting is off:
 // turning it on lets the device show some transactions without Blind signing.
 export const LEDGER_CLEAR_SIGNING_OFF_HINT =
-  'or enable Ledger Clear Signing in Rabby settings';
+  'or enable Ledger Clear Signing in Hippo Wallet settings';

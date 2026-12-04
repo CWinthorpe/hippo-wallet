@@ -113,6 +113,53 @@ describe('Hippo Wallet branding invariants', () => {
     expect(locales).not.toContain('Rabby Mobile');
   });
 
+  test('no user-facing locale leaf VALUE names the product Rabby', () => {
+    // Text-level "Rabby Wallet" checks miss localized product references that
+    // omit the word "Wallet" (e.g. #4349's "… in Rabby settings" recovery
+    // hint, which shipped in all 15 locales as "Rabby の設定/Rabby 설정/Rabby
+    // 设置", gpt61 round-1 blocker B1). Inert identifier KEYS (claimRabbyBadge,
+    // flagByRabby, helpImproveRabby, …) are code handles, not shown copy, so
+    // the check must walk parsed values, not raw text. Attribution/URL strings
+    // legitimately contain rabby.io domains; those are keys/values elsewhere,
+    // not user-facing product naming, and the word-boundary regex below skips
+    // them because they carry "Rabby Wallet"/domains, not a bare product noun.
+    const walk = (node: unknown, path: string, hits: string[]) => {
+      if (Array.isArray(node)) {
+        node.forEach((v, i) => walk(v, `${path}[${i}]`, hits));
+      } else if (node && typeof node === 'object') {
+        Object.entries(node).forEach(([k, v]) => walk(v, `${path}.${k}`, hits));
+      } else if (typeof node === 'string') {
+        // A bare product noun "Rabby" (not "Rabby Wallet", not a rabby.io URL)
+        // in shown copy is a legacy-branding leak.
+        if (/\bRabby\b(?! Wallet)/.test(node) && !/rabby\.io/.test(node)) {
+          hits.push(`${path}: ${node}`);
+        }
+      }
+    };
+    const collect = (relativeDir: string) => {
+      const hits: string[] = [];
+      const dir = path.join(root, relativeDir);
+      const visit = (d: string) => {
+        fs.readdirSync(d, { withFileTypes: true }).forEach((entry) => {
+          const p = path.join(d, entry.name);
+          if (entry.isDirectory()) visit(p);
+          else if (entry.name.endsWith('.json'))
+            walk(JSON.parse(fs.readFileSync(p, 'utf8')), entry.name, hits);
+        });
+      };
+      visit(dir);
+      return hits;
+    };
+    expect(collect('_raw/locales')).toEqual([]);
+    expect(collect('_raw/_locales')).toEqual([]);
+  });
+
+  test('Ledger clear-signing recovery hint names Hippo, not Rabby', () => {
+    const hint = read('src/constant/ledger.ts');
+    expect(hint).toMatch(/LEDGER_CLEAR_SIGNING_OFF_HINT[\s\S]*Hippo Wallet/);
+    expect(hint).not.toMatch(/LEDGER_CLEAR_SIGNING_OFF_HINT[\s\S]*\bRabby\b/);
+  });
+
   test('contributor docs never instruct operating the product as Rabby', () => {
     // Attribution lines ("derived from Rabby Wallet", license notices) are
     // fine; instructions that tell a contributor to run/verify a product

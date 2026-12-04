@@ -479,7 +479,7 @@
         "updateFirmwareAlert": "Пожалуйста, обновите прошивку и приложение Ethereum на вашем Ledger",
         "txRejectedByLedger": "Транзакция отклонена на вашем Ledger",
         "blindSigningDisabled": "Включите Blind signing на Ledger (приложение Ethereum > Настройки) и повторите попытку.",
-        "blindSigningDisabledOrClearSigning": "Включите Blind signing на Ledger (приложение Ethereum > Настройки) или Ledger Clear Signing в настройках Rabby и повторите попытку.",
+        "blindSigningDisabledOrClearSigning": "Включите Blind signing на Ledger (приложение Ethereum > Настройки) или Ledger Clear Signing в настройках Hippo Wallet и повторите попытку.",
         "submitting": "Подписано. Создание транзакции",
         "resubmited": "Повторно отправлено"
       },

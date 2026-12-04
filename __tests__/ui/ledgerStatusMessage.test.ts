@@ -9,6 +9,10 @@ jest.mock('@/ui/utils', () => ({
 }));
 
 import {
+  LEDGER_BLIND_SIGNING_DISABLED_ERROR,
+  LEDGER_CLEAR_SIGNING_OFF_HINT,
+} from '@/constant/ledger';
+import {
   getLedgerBlindSigningDisabledText,
   isLedgerBlindSigningDisabledError,
   isLedgerConnectionOpeningError,
@@ -64,10 +68,12 @@ describe('Ledger status message helpers', () => {
 
   test('offers Clear Signing only when the background reported it off', () => {
     const t = ((key: string) => key) as any;
+    // Fixtures derive from the real constants so the Clear Signing detection
+    // tracks the copy (Hippo rebrand of #4349, gpt61 round-1 B1).
     const disabled =
-      'Ledger: Blind signing is disabled in the Ethereum app. Turn on Blind signing on your Ledger (Ethereum app > Settings), then try again. 0x6a80';
+      `${LEDGER_BLIND_SIGNING_DISABLED_ERROR}. Turn on Blind signing on your Ledger (Ethereum app > Settings), then try again. 0x6a80`;
     const disabledWithClearSigningOff =
-      'Ledger: Blind signing is disabled in the Ethereum app. Turn on Blind signing on your Ledger (Ethereum app > Settings), or enable Ledger Clear Signing in Rabby settings, then try again. 0x6a80';
+      `${LEDGER_BLIND_SIGNING_DISABLED_ERROR}. Turn on Blind signing on your Ledger (Ethereum app > Settings), ${LEDGER_CLEAR_SIGNING_OFF_HINT}, then try again. 0x6a80`;
 
     expect(getLedgerBlindSigningDisabledText(t, disabled)).toBe(
       'page.signFooterBar.ledger.blindSigningDisabled'

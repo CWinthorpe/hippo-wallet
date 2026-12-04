@@ -455,7 +455,7 @@
         "updateFirmwareAlert": "Bitte aktualisieren Sie die Firmware und die Ethereum App auf Ihrem Ledger",
         "txRejectedByLedger": "Transaktion wurde auf Ihrem Ledger abgelehnt",
         "blindSigningDisabled": "Aktivieren Sie Blind signing auf Ihrem Ledger (Ethereum-App > Einstellungen) und versuchen Sie es dann erneut.",
-        "blindSigningDisabledOrClearSigning": "Aktivieren Sie Blind signing auf Ihrem Ledger (Ethereum-App > Einstellungen) oder Ledger Clear Signing in den Rabby-Einstellungen und versuchen Sie es dann erneut.",
+        "blindSigningDisabledOrClearSigning": "Aktivieren Sie Blind signing auf Ihrem Ledger (Ethereum-App > Einstellungen) oder Ledger Clear Signing in den Hippo Wallet-Einstellungen und versuchen Sie es dann erneut.",
         "submitting": "Signiert. Transaktion wird eingereicht",
         "resubmited": "Erneut eingereicht"
       },

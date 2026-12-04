@@ -1898,7 +1898,7 @@
       "ignoreAll": "Tout ignorer",
       "ledger": {
         "blindSigningDisabled": "Activez Blind signing sur votre Ledger (application Ethereum > Paramètres), puis réessayez.",
-        "blindSigningDisabledOrClearSigning": "Activez Blind signing sur votre Ledger (application Ethereum > Paramètres) ou Ledger Clear Signing dans les paramètres de Rabby, puis réessayez.",
+        "blindSigningDisabledOrClearSigning": "Activez Blind signing sur votre Ledger (application Ethereum > Paramètres) ou Ledger Clear Signing dans les paramètres de Hippo Wallet, puis réessayez.",
         "notConnected": "Votre wallet n'est pas connecté. Veuillez vous reconnecter.",
         "resent": "Renvoyer",
         "resubmited": "Envoyé à nouveau",

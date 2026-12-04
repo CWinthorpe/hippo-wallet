@@ -475,7 +475,7 @@
         "resent": "Dikirim ulang",
         "resubmited": "Dikirim ulang",
         "blindSigningDisabled": "Aktifkan Blind signing di Ledger Anda (aplikasi Ethereum > Pengaturan), lalu coba lagi.",
-        "blindSigningDisabledOrClearSigning": "Aktifkan Blind signing di Ledger Anda (aplikasi Ethereum > Pengaturan) atau Ledger Clear Signing di pengaturan Rabby, lalu coba lagi.",
+        "blindSigningDisabledOrClearSigning": "Aktifkan Blind signing di Ledger Anda (aplikasi Ethereum > Pengaturan) atau Ledger Clear Signing di pengaturan Hippo Wallet, lalu coba lagi.",
         "submitting": "Ditandatangani. Membuat transaksi",
         "signError": "Kesalahan penandatanganan Ledger:",
         "txRejected": "Transaksi ditolak",
