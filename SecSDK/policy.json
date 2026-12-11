@@ -73632,6 +73632,7 @@
       "src/ui/assets/waitcup.svg",
       "src/ui/assets/warning-cc.svg",
       "src/ui/component/AccountSelector/index.tsx",
+      "src/ui/component/AuthenticationModal/index.tsx",
       "src/ui/component/ChainSelector/Modal.tsx",
       "src/ui/component/Checkbox/index.tsx",
       "src/ui/component/ConnectStatus/CommonSignal.tsx",
@@ -74832,6 +74833,16 @@
       "src/utils/index.ts"
     ]
   },
+  "src/ui/views/Approval/components/Actions/components/PayNativeTokenNotice.tsx": {
+    "enable": true,
+    "require": [
+      "node_modules/bignumber.js/bignumber.js",
+      "node_modules/react-i18next/dist/es/index.js",
+      "node_modules/react/index.js",
+      "src/ui/utils/number.ts",
+      "src/ui/views/Approval/components/Actions/components/Table.tsx"
+    ]
+  },
   "src/ui/views/Approval/components/Actions/components/ProtocolListItem.module.css": {
     "enable": true,
     "require": [
@@ -74941,6 +74952,7 @@
       "src/ui/views/Approval/components/Actions/CancelTx.module.css",
       "src/ui/views/Approval/components/Actions/components/LogoWithText.tsx",
       "src/ui/views/Approval/components/Actions/components/NFTWithName.tsx",
+      "src/ui/views/Approval/components/Actions/components/PayNativeTokenNotice.tsx",
       "src/ui/views/Approval/components/Actions/components/ProtocolListItem.tsx",
       "src/ui/views/Approval/components/Actions/components/SecurityListItem.tsx",
       "src/ui/views/Approval/components/Actions/components/SubTable.tsx",
@@ -75416,6 +75428,7 @@
       "src/ui/utils/number.ts",
       "src/ui/utils/token.ts",
       "src/ui/views/Approval/components/Actions/components/LogoWithText.tsx",
+      "src/ui/views/Approval/components/Actions/components/PayNativeTokenNotice.tsx",
       "src/ui/views/Approval/components/Actions/components/SubTable.tsx",
       "src/ui/views/Approval/components/Actions/components/Table.tsx",
       "src/ui/views/Approval/components/Actions/components/TransactionActionList.tsx",
