@@ -2,26 +2,27 @@ import React from 'react';
 import { createRoot } from 'react-dom/client';
 import { QueryClientProvider } from '@tanstack/react-query';
 import BigNumber from 'bignumber.js';
-import Views from './views';
+import Views from './router';
 import { getUiType } from 'ui/utils';
 import eventBus from '@/eventBus';
 import * as Sentry from '@sentry/react';
 import i18n, { addResourceBundle, changeLanguage } from 'src/i18n';
 import browser from 'webextension-polyfill';
 
-import {
-  initializeWalletStatusStore,
-  useWalletStatusStore,
-} from './state/walletStatus';
+import { initializeWalletStatusStore } from './state/walletStatus';
 import { useChainsStore } from './state/chains';
 
 import { isManifestV3 } from '@/utils/env';
 import { updateChainStore } from '@/utils/chain';
-import { Button } from 'antd';
+import { Button, ConfigProvider } from 'antd';
+import { AntdProvider } from './style/AntdProvider';
 import { wallet } from './wallet';
 import { queryClient } from './query';
 
 BigNumber.config({ EXPONENTIAL_AT: [-20, 100] });
+ConfigProvider.config({
+  holderRender: (children) => <AntdProvider>{children}</AntdProvider>,
+});
 
 function initAppMeta() {
   const head = document.querySelector('head');
@@ -212,16 +213,18 @@ const main = async () => {
 
   bootstrapStatus.step = 'render';
   root?.render(
-    <Sentry.ErrorBoundary
-      fallback={renderSentryErrorFallback}
-      beforeCapture={(scope) => {
-        scope.setTag('error_boundary', 'root');
-      }}
-    >
-      <QueryClientProvider client={queryClient}>
-        <Views wallet={wallet} />
-      </QueryClientProvider>
-    </Sentry.ErrorBoundary>
+    <AntdProvider>
+      <Sentry.ErrorBoundary
+        fallback={renderSentryErrorFallback}
+        beforeCapture={(scope) => {
+          scope.setTag('error_boundary', 'root');
+        }}
+      >
+        <QueryClientProvider client={queryClient}>
+          <Views wallet={wallet} />
+        </QueryClientProvider>
+      </Sentry.ErrorBoundary>
+    </AntdProvider>
   );
   clearTimeout(bootstrapTimeoutTimer);
   bootstrapStatus.step = 'done';
@@ -266,7 +269,11 @@ const BootstrapTimeoutFallback = () => {
 const bootstrapTimeoutTimer = setTimeout(() => {
   bootstrapStatus.timedOut = true;
   Sentry.captureMessage('bootstrap timeout', getBootstrapDiagnostics());
-  root?.render(<BootstrapTimeoutFallback />);
+  root?.render(
+    <AntdProvider>
+      <BootstrapTimeoutFallback />
+    </AntdProvider>
+  );
 }, BOOTSTRAP_TIMEOUT);
 
 const runMain = () => {

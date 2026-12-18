@@ -8,7 +8,7 @@ const IGNORE_MODULES = [
   'nanoid',
   'uuid',
   '@ethereumjs',
-  'dom-align',
+  '@debank',
 ].join('|');
 
 // ts-jest only transpiles; `yarn typecheck` (whose tsconfig includes __tests__)
@@ -36,11 +36,16 @@ const tsJest = (compilerOptions = {}) => [
 module.exports = {
   // A map from regular expressions to module names or to arrays of module names that allow to stub out resources with a single module
   moduleNameMapper: {
-    '\\.module\\.css$': '<rootDir>/__tests__/styleModuleMock.js',
+    '\\.css$': '<rootDir>/__tests__/styleModuleMock.js',
     '^utils/(.*)$': '<rootDir>/src/utils/$1',
     '^utils': '<rootDir>/src/utils',
     '^consts/(.*)$': '<rootDir>/src/constant/$1',
     '^consts': '<rootDir>/src/constant',
+    // antd's ES build; `antd` itself resolves to the CommonJS one in Jest.
+    '^antd/es/(.*)$': '<rootDir>/node_modules/antd/lib/$1',
+    // @ant-design/icons' CommonJS build requires `@ant-design/colors/es/generate`.
+    '^@ant-design/colors/es/(.*)$':
+      '<rootDir>/node_modules/@ant-design/colors/lib/$1',
     '^@/(.*)$': '<rootDir>/src/$1',
     '^ui/(.*)$': '<rootDir>/src/ui/$1',
     '^background/(.*)$': '<rootDir>/src/background/$1',

@@ -17,7 +17,8 @@ import {
   shouldUpdateNonce,
   validateGasPriceRange,
 } from '@/utils/transaction';
-import Safe, { BasicSafeInfo } from '@rabby-wallet/gnosis-sdk';
+import { resolveSignTxPendingScope } from '@/utils/preExecScope';
+import { BasicSafeInfo } from '@rabby-wallet/gnosis-sdk';
 import * as Sentry from '@sentry/browser';
 import { Drawer, message, Modal } from 'antd';
 import { isEqual, maxBy } from 'lodash';
@@ -41,7 +42,7 @@ import {
   ALIAS_ADDRESS,
 } from 'consts';
 import React, { ReactNode, useEffect, useMemo, useRef, useState } from 'react';
-import { useTranslation, Trans } from 'react-i18next';
+import { useTranslation } from 'react-i18next';
 import { useSize, useRequest, useMemoizedFn, useScroll } from 'ahooks';
 import IconGnosis from 'ui/assets/walletlogo/safe.svg';
 import {
@@ -650,6 +651,14 @@ const SignTx = ({
   // EIP-7702 requests that must not be signed never reach this component:
   // SignTxWrap renders EIP7702Warning for them instead (see shouldBlockEIP7702Tx).
   const enable7702 = (is7702 && isSpeedUp) || params?.$ctx?.eip7702Revoke;
+  // The local txs the nonce and the pre-exec pending list follow; must match
+  // the scope the background preparation resolves in startSignTxPreparation.
+  const pendingTxScope = resolveSignTxPendingScope({
+    origin,
+    ga: params?.$ctx?.ga,
+    isSpeedUp,
+    isCancel,
+  });
 
   const [pushInfo, setPushInfo] = useState<{
     type: TxPushType;
@@ -1219,6 +1228,7 @@ const SignTx = ({
                 | number
                 | bigint
                 | undefined,
+              scope: pendingTxScope,
             });
           }
         }
@@ -1292,6 +1302,7 @@ const SignTx = ({
             wallet,
             address,
             chainId: tx.chainId,
+            scope: pendingTxScope,
           })),
         delegateCall,
       });
@@ -1306,9 +1317,8 @@ const SignTx = ({
     if (explainEpochRef.current !== detailEpoch) {
       return;
     }
-    // The prepared path's request was built in the background from the same
-    // tx (SignTx adopted the prepared one), nonce and pending list, so
-    // rebuilding it here retries the same pre-exec.
+    // Recover the original request for the prepared path. Retries use the
+    // current edits and pending history when building the next request.
     const preExecRetryRequest = res.pre_exec.success
       ? undefined
       : preExecRequest ?? (await buildPreExecRequest());
@@ -1484,15 +1494,15 @@ const SignTx = ({
         ...tx,
         gas: manuallyChangeGasLimit ? gasLimit : request.tx.gas,
       };
-      const pendingTxList =
-        nonce === request.tx.nonce
-          ? request.pending_tx_list
-          : await getPendingTxs({
-              recommendNonce: nonce,
-              wallet,
-              address: request.address,
-              chainId,
-            });
+      // Earlier transactions can confirm without changing the selected nonce.
+      // Use it only as the upper bound for the latest local pending history.
+      const pendingTxList = await getPendingTxs({
+        recommendNonce: nonce,
+        wallet,
+        address: request.address,
+        chainId,
+        scope: pendingTxScope,
+      });
       if (!isCurrent()) return false;
       const nextRequest = buildPreExecTxRequest({
         tx: retryTx,
@@ -1661,9 +1671,7 @@ const SignTx = ({
         $account: account,
         extra: {
           popupProps: {
-            maskStyle: {
-              backgroundColor: 'transparent',
-            },
+            styles: { mask: { backgroundColor: 'transparent' } },
           },
         },
       });
@@ -2311,6 +2319,7 @@ const SignTx = ({
           | number
           | bigint
           | undefined,
+        scope: pendingTxScope,
       });
     }
     const is1559 =
@@ -2797,11 +2806,11 @@ const SignTx = ({
         {isGnosisAccount && safeInfo && (
           <Drawer
             placement="bottom"
-            height="400px"
-            className="gnosis-drawer custom-popup is-support-darkmode"
-            visible={drawerVisible}
+            size="400px"
+            rootClassName="gnosis-drawer custom-popup is-support-darkmode"
+            open={drawerVisible}
             onClose={() => setDrawerVisible(false)}
-            maskClosable
+            mask={{ closable: true }}
           >
             <GnosisDrawer
               safeInfo={safeInfo}
@@ -2814,14 +2823,16 @@ const SignTx = ({
         {isGnosisAccount && safeInfo && currentGnosisAdmin && (
           <Drawer
             placement="bottom"
-            height="fit-content"
-            className="gnosis-footer-bar is-support-darkmode"
-            visible={gnosisFooterBarVisible}
+            size="fit-content"
+            rootClassName="gnosis-footer-bar is-support-darkmode"
+            open={gnosisFooterBarVisible}
             onClose={() => setGnosisFooterBarVisible(false)}
-            maskClosable
+            mask={{ closable: true }}
             closable={false}
-            bodyStyle={{
-              padding: 0,
+            styles={{
+              body: {
+                padding: 0,
+              },
             }}
           >
             <FooterBar
@@ -2859,11 +2870,11 @@ const SignTx = ({
         {isCoboArugsAccount && coboArgusInfo && (
           <Drawer
             placement="bottom"
-            height="260px"
-            className="gnosis-drawer is-support-darkmode"
-            visible={drawerVisible}
+            size="260px"
+            rootClassName="gnosis-drawer is-support-darkmode"
+            open={drawerVisible}
             onClose={() => setDrawerVisible(false)}
-            maskClosable
+            mask={{ closable: true }}
           >
             <CoboDelegatedDrawer
               owners={coboArgusInfo.delegates}

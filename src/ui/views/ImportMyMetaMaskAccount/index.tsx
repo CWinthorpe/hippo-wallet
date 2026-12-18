@@ -2,23 +2,22 @@ import { BlueHeader } from '@/ui/component';
 import { openInTab, openInternalPageInTab } from '@/ui/utils';
 import React from 'react';
 import { Trans, useTranslation } from 'react-i18next';
-import { useHistory } from 'react-router-dom';
+import { useNavigate } from 'react-router';
 import IconMetamask from 'ui/assets/dashboard/icon-metamask.svg';
 import { ReactComponent as RcIconMnemonics } from 'ui/assets/import/mnemonics-currentcolor.svg';
 import { ReactComponent as RcIconPrivatekey } from 'ui/assets/import/privatekey-currentcolor.svg';
 import IconTinRightArrow from 'ui/assets/address/tiny-arrow-right.svg';
 
-import './style.less';
+import './style.css';
 import clsx from 'clsx';
 import { UI_TYPE } from '@/constant/ui';
-import qs from 'qs';
 
 export const ImportMyMetaMaskAccount: React.FC<{
   isInModal?: boolean;
   onBack?(): void;
   onNavigate?(type: string, state?: Record<string, any>): void;
 }> = ({ isInModal, onBack, onNavigate }) => {
-  const history = useHistory();
+  const navigate = useNavigate();
   const { t } = useTranslation();
 
   const stepList = [
@@ -168,7 +167,7 @@ export const ImportMyMetaMaskAccount: React.FC<{
                 if (UI_TYPE.isDesktop) {
                   onNavigate?.('key');
                 } else {
-                  history.push('/import/key');
+                  navigate('/import/key');
                 }
               }}
             >

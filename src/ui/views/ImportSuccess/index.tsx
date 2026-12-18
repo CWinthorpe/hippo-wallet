@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect, useMemo } from 'react';
 import { Button } from 'antd';
-import { useHistory, useLocation } from 'react-router-dom';
+import { Location, useNavigate, useLocation } from 'react-router';
 import { useTranslation, Trans } from 'react-i18next';
 import { sortBy } from 'lodash';
 import { StrayPageWithButton } from 'ui/component';
@@ -8,15 +8,10 @@ import AddressItem from 'ui/component/AddressList/AddressItem';
 import { getUiType, bindApproval, useApproval } from 'ui/utils';
 import { Account } from 'background/service/preference';
 import clsx from 'clsx';
-import {
-  KEYRING_ICONS,
-  WALLET_BRAND_CONTENT,
-  KEYRING_CLASS,
-  HardwareKeyrings,
-} from 'consts';
+import { KEYRING_ICONS, WALLET_BRAND_CONTENT, KEYRING_CLASS } from 'consts';
 import { IconImportSuccess } from 'ui/assets';
 import SuccessLogo from 'ui/assets/success-logo.svg';
-import './index.less';
+import './index.css';
 import { useRabbyDispatch } from '@/ui/store';
 import { Chain } from '@/types/chain';
 import { UI_TYPE } from '@/constant/ui';
@@ -39,8 +34,8 @@ const ImportSuccess = ({
   onNavigate?(type: string, state?: Record<string, any>): void;
   state?: Record<string, any>;
 }) => {
-  const history = useHistory();
-  const location = useLocation<{
+  const navigate = useNavigate();
+  const location = useLocation() as Location<{
     accounts: Account[];
     hasDivider: boolean;
     title: string;
@@ -52,7 +47,7 @@ const ImportSuccess = ({
     importedLength?: number;
     supportChainList?: Chain[];
     approvalId?: string;
-  }>();
+  }>;
 
   const state = _state || location.state || {};
   // Threaded through route state, never re-derived from currentApproval — missing means this reach doesn't complete an approval.
@@ -117,7 +112,7 @@ const ImportSuccess = ({
     if (UI_TYPE.isDesktop) {
       onNavigate?.('done');
     } else {
-      history.push('/dashboard');
+      navigate('/dashboard');
     }
   };
   const importedIcon = accounts?.[0]

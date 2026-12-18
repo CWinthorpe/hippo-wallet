@@ -1,8 +1,7 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { Input, Form, Spin } from 'antd';
-import { useHistory } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router';
 import { useTranslation } from 'react-i18next';
-import QRCode from 'qrcode.react';
 import QRCodeReader from 'ui/component/QRCodeReader';
 import { isValidAddress } from '@ethereumjs/util';
 import { Popup, StrayPageWithButton } from 'ui/component';
@@ -29,7 +28,8 @@ const ImportWatchAddress: React.FC<{
   onNavigate?(type: string, state?: Record<string, any>): void;
 }> = ({ isInModal, onBack, onNavigate }) => {
   const { t } = useTranslation();
-  const history = useHistory();
+  const navigate = useNavigate();
+  const location = useLocation();
   const wallet = useWallet();
   const { openSuccessPage } = useCreateAddressActions({ onNavigate });
   const [form] = Form.useForm();
@@ -146,7 +146,7 @@ const ImportWatchAddress: React.FC<{
   const handleImportByQrcode = () => {
     setQRScanModalVisible(true);
   };
-  const handleValuesChange = ({ address }: { address: string }) => {
+  const handleValuesChange = ({ address = '' }: { address?: string }) => {
     setTags([]);
     const trimmedAddress = address?.trim();
     if (isValidAddress(trimmedAddress)) {
@@ -165,17 +165,17 @@ const ImportWatchAddress: React.FC<{
       onBack();
       return;
     }
-    if (history.length > 1) {
-      history.goBack();
+    if (window.history.length > 1) {
+      navigate(-1);
     } else {
-      history.replace('/');
+      navigate('/', { replace: true });
     }
   };
   useEffect(() => {
     let active = true;
     const handleLoadCache = async () => {
       const cache = await wallet.getPageStateCache();
-      if (active && cache && cache.path === history.location.pathname) {
+      if (active && cache && cache.path === location.pathname) {
         setInputAddress(cache.states?.address || '');
       }
     };
@@ -184,7 +184,7 @@ const ImportWatchAddress: React.FC<{
       active = false;
       wallet.clearPageStateCache();
     };
-  }, [history.location.pathname, setInputAddress, wallet]);
+  }, [location.pathname, setInputAddress, wallet]);
   return (
     <StrayPageWithButton
       custom={isWide}
@@ -229,7 +229,7 @@ const ImportWatchAddress: React.FC<{
       <div className="rabby-container widget-has-ant-input">
         <div className="relative">
           <Form.Item
-            className="pt-32 px-20"
+            className="import-watchmode-form-item pt-32 px-20"
             name="address"
             validateStatus={isNameNotFound ? 'error' : undefined}
             help={
@@ -278,18 +278,19 @@ const ImportWatchAddress: React.FC<{
       </div>
       <ModalComponent
         closable={false}
-        height={448}
+        // Modal's `height` was a style on its root; Popup sizes from `size`.
+        {...(isWide ? { style: { height: 448 } } : { size: 448 })}
         className="walletconnect-modal"
-        visible={QRScanModalVisible}
+        open={QRScanModalVisible}
         onCancel={handleQRScanModalCancel}
         // width={360}
-        destroyOnClose
+        destroyOnHidden
       >
         <p className="guide text-20 font-medium text-r-neutral-title1">
           {t('page.newAddress.addContacts.cameraTitle')}
         </p>
         <RcIconArrowDown className="icon icon-arrow-down" />
-        <div className="qrcode border-none w-[260px] h-[260px] mx-auto p-0">
+        <div className="qrcode relative flex items-center justify-center bg-white border-none w-[260px] h-[260px] mx-auto p-0">
           <QRCodeReader
             width={260}
             height={260}

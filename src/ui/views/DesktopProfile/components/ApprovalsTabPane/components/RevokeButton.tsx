@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useLayoutEffect } from 'react';
+import React, { useCallback, useLayoutEffect } from 'react';
 import { Button, Modal } from 'antd';
 import { Trans, useTranslation } from 'react-i18next';
 import { RevokeSummary } from '@/utils/approve';
@@ -6,7 +6,6 @@ import { modalCloseIcon20 } from '@/ui/component/Modal';
 import { useWallet } from '@/ui/utils';
 
 interface Props {
-  isLoading?: boolean;
   revokeSummary: RevokeSummary;
   onRevoke: () => any | Promise<any>;
   enableBatchRevoke?: boolean;
@@ -113,6 +112,7 @@ export const RevokeButton: React.FC<Props> = ({
       <Button
         loading={isRevokeLoading}
         className="w-[280px] h-[56px] text-[15px] leading-[18px] rounded-[16px] am-revoke-btn"
+        classNames={{ root: 'am-revoke-btn-root' }}
         type="primary"
         size="large"
         disabled={!revokeTxCount}
@@ -136,7 +136,6 @@ export const RevokeEIP7702Button = ({
   const { t } = useTranslation();
 
   const [isRevokeLoading, setIsRevokeLoading] = React.useState(false);
-  const wallet = useWallet();
   const handleOnRevoke = useCallback(async () => {
     if (isRevokeLoading) return;
 
@@ -155,6 +154,7 @@ export const RevokeEIP7702Button = ({
       <Button
         loading={isRevokeLoading}
         className="w-[280px] h-[56px] text-[15px] leading-[18px] rounded-[16px] am-revoke-btn"
+        classNames={{ root: 'am-revoke-btn-root' }}
         type="primary"
         size="large"
         disabled={!selectedCount}

@@ -3,7 +3,6 @@ import {
   KEYRING_TYPE,
   WALLET_BRAND_CATEGORY,
   WALLET_BRAND_CONTENT,
-  WALLET_BRAND_TYPES,
   WALLET_SORT_SCORE,
 } from '@/constant';
 import { IDisplayedAccountWithBalance } from '@/ui/state/accountToDisplay';
@@ -13,7 +12,7 @@ import { sortAccountsByBalance } from '@/ui/utils/account';
 import { groupBy, omit } from 'lodash';
 import { nanoid } from 'nanoid';
 import { useCallback, useEffect, useMemo, useRef } from 'react';
-import { useHistory } from 'react-router-dom';
+import { useNavigate } from 'react-router';
 import { useAsync } from 'react-use';
 import AuthenticationModalPromise from '@/ui/component/AuthenticationModal';
 import i18n from '@/i18n';
@@ -290,7 +289,7 @@ export const useWalletTypeData = () => {
 
 export const useBackUp = () => {
   const wallet = useWallet();
-  const history = useHistory();
+  const navigate = useNavigate();
   const { t } = useTranslation();
   const invokeEnterPassphrase = useEnterPassphraseModal('publickey');
 
@@ -307,11 +306,8 @@ export const useBackUp = () => {
         },
         async onFinished() {
           await invokeEnterPassphrase(publicKey);
-          history.replace({
-            search: `?index=${index}`,
-          });
-          history.push({
-            pathname: '/settings/address-backup/mneonics',
+          await navigate({ search: `?index=${index}` }, { replace: true });
+          navigate('/settings/address-backup/mneonics', {
             state: {
               data: data,
               publicKey,
@@ -325,7 +321,7 @@ export const useBackUp = () => {
         wallet,
       });
     },
-    [history, invokeEnterPassphrase, t, wallet]
+    [navigate, invokeEnterPassphrase, t, wallet]
   );
   return handleBackup;
 };

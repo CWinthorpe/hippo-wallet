@@ -146,11 +146,13 @@ const EditRPCModal = ({
 
   return (
     <Popup
-      height={600}
-      visible={visible}
+      size={440}
+      open={visible}
       onCancel={onCancel}
-      bodyStyle={{
-        paddingBottom: 0,
+      styles={{
+        body: {
+          paddingBottom: 0,
+        },
       }}
       style={{
         zIndex: 1001,

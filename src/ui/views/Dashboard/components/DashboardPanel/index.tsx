@@ -18,15 +18,9 @@ import styles from './index.module.css';
 import { Badge, Tooltip } from 'antd';
 import clsx from 'clsx';
 import { cn } from '@/ui/utils/cn';
-import React, {
-  createContext,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-} from 'react';
+import React, { createContext, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useHistory } from 'react-router-dom';
+import { useNavigate } from 'react-router';
 import { useAsync } from 'react-use';
 import IconAlertRed from 'ui/assets/alert-red.svg';
 
@@ -46,7 +40,7 @@ import { useThemeMode } from '@/ui/hooks/usePreference';
 
 import { useMemoizedFn, useMount, useScroll } from 'ahooks';
 import { isEqual } from 'lodash';
-import { openInTab, openInternalPageInTab, useWallet } from 'ui/utils';
+import { openInternalPageInTab, useWallet } from 'ui/utils';
 
 import { RecentConnectionsPopup } from '../RecentConnections';
 
@@ -177,7 +171,7 @@ export const DashboardPanel: React.FC<{ onSettingClick?(): void }> = ({
   onSettingClick,
 }) => {
   const { t } = useTranslation();
-  const history = useHistory();
+  const navigate = useNavigate();
   const wallet = useWallet();
 
   const [isShowDappsPopup, setIsShowDappsPopup] = useState(false);
@@ -237,14 +231,14 @@ export const DashboardPanel: React.FC<{ onSettingClick?(): void }> = ({
       icon: RcIconSwapCC,
       content: t('page.dashboard.home.panel.swap'),
       onClick: () => {
-        history.push('/dex-swap?rbisource=dashboard');
+        navigate('/dex-swap?rbisource=dashboard');
       },
     } as IPanelItem,
     send: {
       icon: RcIconSendCC,
       content: t('page.dashboard.home.panel.send'),
       onClick: () => {
-        history.push('/send-token?rbisource=dashboard');
+        navigate('/send-token?rbisource=dashboard');
       },
     } as IPanelItem,
 
@@ -252,7 +246,7 @@ export const DashboardPanel: React.FC<{ onSettingClick?(): void }> = ({
       icon: RcIconReceiveCC,
       content: t('page.dashboard.home.panel.receive'),
       onClick: () => {
-        history.push('/receive?rbisource=dashboard');
+        navigate('/receive?rbisource=dashboard');
       },
     } as IPanelItem,
     // queue: {
@@ -260,21 +254,21 @@ export const DashboardPanel: React.FC<{ onSettingClick?(): void }> = ({
     //   content: t('page.dashboard.home.panel.queue'),
     //   badge: gnosisPendingCount,
     //   onClick: () => {
-    //     history.push('/gnosis-queue');
+    //     navigate('/gnosis-queue');
     //   },
     // } as IPanelItem,
     transactions: {
       icon: RcIconTransactionsCC,
       content: t('page.dashboard.home.panel.transactions'),
       onClick: () => {
-        history.push('/history');
+        navigate('/history');
       },
     } as IPanelItem,
     security: {
       icon: RcIconApprovalsCC,
       content: t('page.dashboard.home.panel.approvals'),
       onClick: async (evt) => {
-        history.push('/revoke-approvals');
+        navigate('/revoke-approvals');
         // openInternalPageInTab('approval-manage');
         // await wallet.openInDesktop('/desktop/profile/approvals');
         // window.close();
@@ -308,7 +302,7 @@ export const DashboardPanel: React.FC<{ onSettingClick?(): void }> = ({
       icon: RcIconManageCC,
       content: t('page.dashboard.home.panel.manageAddress'),
       onClick: () => {
-        history.push('/settings/address');
+        navigate('/settings/address');
       },
     } as IPanelItem,
   };

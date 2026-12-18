@@ -1,13 +1,11 @@
-import { useInfiniteScroll } from 'ahooks';
-import { Button, Dropdown, Menu } from 'antd';
+import { useLocalTokenHistory } from '@/db/hooks/history';
+import { Button, Dropdown, Menu, Tooltip } from 'antd';
 import type { DrawerProps } from 'antd';
 import { TokenEntityDetail, TokenItem } from 'background/service/openapi';
 import clsx from 'clsx';
-import { last, sortBy } from 'lodash';
-import React, { useCallback, useMemo, useRef } from 'react';
+import React, { useCallback, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useHistory, useLocation } from 'react-router-dom';
-import { useSearchParams } from '@/ui/hooks/useSearchParams';
+import { useNavigate, useLocation, useSearchParams } from 'react-router';
 import IconUnknown from '@/ui/assets/token-default.svg';
 import { Image } from 'antd';
 import {
@@ -17,13 +15,12 @@ import {
   getUiType,
 } from 'ui/utils';
 import { getChain } from '@/utils';
-import { findChain } from '@/utils/chain';
+import { isSupportDBAccount } from '@/utils/account';
 import { HistoryItem } from './HistoryItem';
 import { Loading } from './Loading';
-import './style.less';
+import './style.css';
 import { ellipsisOverflowedText } from 'ui/utils';
 import { getTokenSymbol } from '@/ui/utils/token';
-import { TooltipWithMagnetArrow } from '@/ui/component/Tooltip/TooltipWithMagnetArrow';
 import { UnknownTag } from '@/ui/component';
 import TokenChainAndContract from './TokenInfo';
 import { TokenCharts } from '@/ui/component/TokenChart';
@@ -34,7 +31,6 @@ import { useCurrentAccount } from '@/ui/hooks/backgroundState/useAccount';
 
 import { isLpToken, isUnknownToken } from '@/ui/utils/portfolio/lpToken';
 import { LpTokenTag } from '@/ui/views/DesktopProfile/components/TokensTabPane/components/LpTokenTag';
-import { transformToHistory } from '@/utils/history';
 import { ReactComponent as RcIconMore } from '@/ui/assets/desktop/profile/more-cc.svg';
 import { ReactComponent as RcArrowRight } from '@/ui/assets/arrow-right-cc.svg';
 import { useRemovedTokens } from '@/ui/hooks/useRemovedTokens';
@@ -44,8 +40,8 @@ import type { RemovedTokenAction } from './RemovedTokenActions';
 import { ReactComponent as RcIconSend } from '@/ui/assets/dashboard/panel/send-cc.svg';
 import { ReactComponent as RcIconSwap } from '@/ui/assets/dashboard/panel/swap-cc.svg';
 import { ReactComponent as RcIconReceive } from '@/ui/assets/dashboard/panel/receive-cc.svg';
+import { getParentPopupContainer } from '@/ui/utils/popupContainer';
 const isDesktop = getUiType().isDesktop;
-const PAGE_COUNT = 10;
 
 interface TokenDetailProps {
   onClose?(): void;
@@ -92,8 +88,6 @@ const TokenDetail = ({
   const _currentAccount = useCurrentAccount();
   const currentAccount = account || _currentAccount;
 
-  const ref = useRef<HTMLDivElement | null>(null);
-
   const getTokenAmount = React.useCallback(async () => {
     // if (token.amount !== undefined) return;
     const info = await wallet.openapi.getToken(
@@ -129,65 +123,24 @@ const TokenDetail = ({
       getTokenAmount();
       getTokenEntity();
     }
-  }, [currentAccount, getTokenAmount]);
+  }, [currentAccount, getTokenAmount, getTokenEntity]);
 
-  const fetchData = async (startTime = 0) => {
-    const res = await wallet.openapi.listTxHistory({
-      id: currentAccount!.address,
-      chain_id: token.chain,
-      start_time: startTime,
-      page_count: PAGE_COUNT,
-      token_id: token.id,
-    });
-    const displayList = sortBy(
-      transformToHistory({
-        data: res,
-        address: currentAccount!.address,
-      }),
-      (item) => -item.time_at
-    );
-    const txs = displayList.map((item) => ({
-      chainId: findChain({ serverId: item.chain })?.id,
-      hash: item.id,
-    }));
-    const checks = await wallet
-      .checkIsGasDepositTxs(txs)
-      .catch(() => [] as boolean[]);
-    const list = displayList.map((item, index) => {
-      if (!checks[index]) {
-        return item;
-      }
-
-      return {
-        ...item,
-        isGasDeposit: true,
-      };
-    });
-
-    return {
-      last: last(list)?.time_at,
-      list,
-    };
-  };
-
-  const { data, loading, loadingMore } = useInfiniteScroll(
-    (d) => fetchData(d?.last),
-    {
-      target: ref,
-      isNoMore: (d) => {
-        return !d?.last || (d?.list.length || 0) < PAGE_COUNT;
-      },
-    }
-  );
-
-  const isEmpty = (data?.list?.length || 0) <= 0 && !loading;
+  const {
+    data: historyItems,
+    loading,
+    loadMore,
+    noMore,
+  } = useLocalTokenHistory(currentAccount?.address, token);
+  const showEmptyHistory =
+    !loading && !historyItems.length && isSupportDBAccount(currentAccount);
 
   const { setVisible } = useCommonPopupView();
 
-  const history = useHistory();
+  const navigate = useNavigate();
   const location = useLocation();
 
-  const { action } = useSearchParams();
+  const [searchParams] = useSearchParams();
+  const action = searchParams.get('action');
 
   const isSwap =
     location.pathname === '/dex-swap' || (action === 'swap' && isDesktop);
@@ -222,17 +175,17 @@ const TokenDetail = ({
       handleInTokenSelect(token);
     } else {
       if (isDesktop) {
-        history.push(
+        navigate(
           `${desktopPathname}?action=send&rbisource=tokendetail&token=${token?.chain}:${token?.id}`
         );
       } else {
-        history.push(
+        navigate(
           `/send-token?rbisource=tokendetail&token=${token?.chain}:${token?.id}`
         );
       }
     }
   }, [
-    history,
+    navigate,
     token,
     isSend,
     handleInTokenSelect,
@@ -245,19 +198,19 @@ const TokenDetail = ({
     setVisible(false);
     onClose?.();
     if (isDesktop) {
-      history.push(
+      navigate(
         `${desktopPathname}?rbisource=tokendetail&action=receive&chain=${
           getChain(token?.chain)?.enum
         }&token=${encodeURIComponent(token?.symbol ?? '')}`
       );
     } else {
-      history.push(
+      navigate(
         `/receive?rbisource=tokendetail&chain=${
           getChain(token?.chain)?.enum
         }&token=${encodeURIComponent(token?.symbol ?? '')}`
       );
     }
-  }, [history, token, desktopPathname, onClose, setVisible]);
+  }, [navigate, token, desktopPathname, onClose, setVisible]);
 
   const goToSwap = useCallback(() => {
     setVisible(false);
@@ -266,17 +219,17 @@ const TokenDetail = ({
       handleInTokenSelect(token);
     } else {
       if (isDesktop) {
-        history.push(
+        navigate(
           `${desktopPathname}?rbisource=tokendetail&action=swap&chain=${token?.chain}&payTokenId=${token?.id}`
         );
       } else {
-        history.push(
+        navigate(
           `/dex-swap?rbisource=tokendetail&chain=${token?.chain}&payTokenId=${token?.id}`
         );
       }
     }
   }, [
-    history,
+    navigate,
     token,
     isSwap,
     handleInTokenSelect,
@@ -293,12 +246,12 @@ const TokenDetail = ({
     if (isSwap || isSend) {
       return (
         <div className="flex flex-row justify-between J_buttons_area relative height-[70px] px-20 py-14 ">
-          <TooltipWithMagnetArrow
-            overlayClassName="rectangle w-[max-content]"
+          <Tooltip
+            classNames={{ root: 'w-[max-content]' }}
             placement="top"
-            arrowPointAtCenter
+            arrow={{ pointAtCenter: true }}
             title={tipsFromTokenSelect || ''}
-            visible={!tipsFromTokenSelect ? false : undefined}
+            open={!tipsFromTokenSelect ? false : undefined}
           >
             <Button
               type="primary"
@@ -314,7 +267,7 @@ const TokenDetail = ({
             >
               {t('global.confirm')}
             </Button>
-          </TooltipWithMagnetArrow>
+          </Tooltip>
         </div>
       );
     }
@@ -423,13 +376,17 @@ const TokenDetail = ({
             trigger={['click']}
             placement="bottomRight"
             align={{ offset: [12, 4] }}
-            overlayClassName="token-detail-more-menu"
-            visible={moreMenuVisible}
-            onVisibleChange={setMoreMenuVisible}
+            classNames={{ root: 'token-detail-more-menu w-[180px]' }}
+            open={moreMenuVisible}
+            onOpenChange={setMoreMenuVisible}
             disabled={!removedTokensReady}
             getPopupContainer={(trigger) => trigger.parentElement!}
-            overlay={
+            popupRender={() => (
               <Menu
+                classNames={{
+                  root: 'token-detail-more-menu-list',
+                  item: 'token-detail-more-menu-option',
+                }}
                 onClick={() => {
                   setMoreMenuVisible(false);
                   setRemoveConfirmToken(token);
@@ -438,19 +395,19 @@ const TokenDetail = ({
                   {
                     key: 'remove',
                     label: (
-                      <span className="token-detail-more-menu-item">
+                      <span className="token-detail-more-menu-item flex items-center justify-between">
                         <span>
                           {t('page.dashboard.tokenDetail.removed.removeToken')}
                         </span>
                         <span className="token-detail-more-menu-arrow">
-                          <RcArrowRight />
+                          <RcArrowRight className="block [&_path]:stroke-2" />
                         </span>
                       </span>
                     ),
                   },
                 ]}
               />
-            }
+            )}
           >
             <button
               type="button"
@@ -474,15 +431,15 @@ const TokenDetail = ({
                 preview={false}
               />
               {chain?.logo ? (
-                <TooltipWithMagnetArrow
+                <Tooltip
                   title={chain?.name || ''}
-                  className="rectangle w-[max-content]"
+                  classNames={{ root: 'w-[max-content]' }}
                 >
                   <img
                     className="w-14 h-14 absolute right-[-2px] bottom-[-2px] rounded-full"
                     src={chain?.logo}
                   />
-                </TooltipWithMagnetArrow>
+                </Tooltip>
               ) : null}
             </div>
 
@@ -506,7 +463,12 @@ const TokenDetail = ({
       </div>
 
       <div
-        ref={ref}
+        onScroll={({ currentTarget }) => {
+          const { scrollHeight, scrollTop, clientHeight } = currentTarget;
+          if (!noMore && scrollHeight - scrollTop - clientHeight <= 100) {
+            loadMore();
+          }
+        }}
         className={clsx('token-detail-body flex flex-col gap-12', 'pt-[0px]')}
       >
         {isPortfolioDisplay && isRemoved && (
@@ -554,10 +516,11 @@ const TokenDetail = ({
                   preview={false}
                 />
                 <div className="relative">
-                  <TooltipWithMagnetArrow
-                    destroyTooltipOnHide
-                    viewportOffset={[50, 0, 0, 0]}
-                    className="rectangle w-[max-content]"
+                  <Tooltip
+                    getPopupContainer={getParentPopupContainer}
+                    align={{ viewportOffset: [50, 0, 0, 0] }}
+                    destroyOnHidden
+                    classNames={{ root: 'w-[max-content]' }}
                     title={(tokenWithAmount.amount || 0).toString()}
                     placement="bottom"
                   >
@@ -567,22 +530,20 @@ const TokenDetail = ({
                       )}{' '}
                       {ellipsisOverflowedText(getTokenSymbol(token), 8)}
                     </div>
-                  </TooltipWithMagnetArrow>
+                  </Tooltip>
                 </div>
               </div>
               {tokenWithAmount.amount ? (
                 <div className="relative">
-                  <TooltipWithMagnetArrow
-                    viewportOffset={[50, 0, 0, 0]}
-                    destroyTooltipOnHide
+                  <Tooltip
+                    getPopupContainer={getParentPopupContainer}
+                    align={{ viewportOffset: [50, 0, 0, 0] }}
+                    destroyOnHidden
                     title={`≈ $${(
                       tokenWithAmount.amount * token.price || 0
                     ).toString()}`}
                     placement="bottom"
-                    className={clsx(
-                      'rectangle w-[max-content]',
-                      !tokenWithAmount.amount && ''
-                    )}
+                    classNames={{ root: 'w-[max-content]' }}
                   >
                     <div className="balance-value-usd truncate">
                       ≈ $
@@ -590,7 +551,7 @@ const TokenDetail = ({
                         (tokenWithAmount.amount * token.price || 0)?.toFixed(2)
                       )}
                     </div>
-                  </TooltipWithMagnetArrow>
+                  </Tooltip>
                 </div>
               ) : (
                 <div></div>
@@ -598,7 +559,6 @@ const TokenDetail = ({
             </div>
           </div>
         </div>
-
         <TokenChainAndContract
           entityLoading={entityLoading}
           token={token}
@@ -606,7 +566,7 @@ const TokenDetail = ({
           popupHeight={popupHeight}
         ></TokenChainAndContract>
         <div className="token-txs-history flex flex-col">
-          {data?.list.map((item) => (
+          {historyItems.map((item) => (
             <HistoryItem
               data={item}
               key={item.id}
@@ -615,12 +575,12 @@ const TokenDetail = ({
               isInDesktopActionModal={isInDesktopActionModal}
             ></HistoryItem>
           ))}
-          {(loadingMore || loading) && <Loading count={5} active />}
-          {isEmpty && (
+          {loading && <Loading count={5} active />}
+          {showEmptyHistory && (
             <div className="token-txs-history__empty bg-r-neutral-card-1 rounded-[8px] pt-[30px] pb-[30px]">
               <img className="no-data" src="./images/nodata-tx.png" />
               <p className="text-14 text-r-neutral-foot mt-12">
-                {t('page.dashboard.tokenDetail.noTransactions')}
+                {t('page.transactions.empty.noTxInThreeMonth')}
               </p>
             </div>
           )}

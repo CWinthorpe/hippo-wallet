@@ -1,17 +1,12 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import clsx from 'clsx';
-import { useHistory } from 'react-router-dom';
+import { useNavigate } from 'react-router';
 import { Button, Input, Switch, message } from 'antd';
 import { useTranslation } from 'react-i18next';
 import { isValidAddress } from '@ethereumjs/util';
 
 import { FullscreenContainer } from '@/ui/component/FullscreenContainer';
-import {
-  getUiType,
-  isSameAddress,
-  openInternalPageInTab,
-  useWallet,
-} from '@/ui/utils';
+import { getUiType, isSameAddress, useWallet } from '@/ui/utils';
 import { PageHeader } from '@/ui/component';
 import { AddressRiskAlert } from '@/ui/component/AddressRiskAlert';
 import { CexListSelectModal, IExchange } from '@/ui/component/CexSelect';
@@ -30,7 +25,8 @@ import { ReactComponent as RcIconContactCC } from '@/ui/assets/contact-cc.svg';
 import { useExchangeStore } from '@/ui/state/exchange';
 import { getNormalizedAddressInputAfterPaste } from '@/ui/utils/addressInput';
 
-import './styles.less';
+import sendPageStyles from '@/ui/component/SendLike/sendPage.module.css';
+import './styles.css';
 import styles from './index.module.css';
 
 const isTab = getUiType().isTab;
@@ -40,7 +36,7 @@ const getContainer =
 
 const WhitelistInput = () => {
   const { t } = useTranslation();
-  const history = useHistory();
+  const navigate = useNavigate();
   const wallet = useWallet();
   const exchanges = useExchangeStore((state) => state.exchanges);
   // main state
@@ -75,14 +71,13 @@ const WhitelistInput = () => {
     });
   }, [wallet]);
   const handleClickBack = useCallback(() => {
-    if (history.length > 1) {
-      history.goBack();
+    if (window.history.length > 1) {
+      navigate(-1);
     } else {
-      history.replace('/');
-      history.push('/send-token');
+      navigate('/send-token', { replace: true });
     }
     wallet.clearPageStateCache();
-  }, [history, wallet]);
+  }, [navigate, wallet]);
 
   const detectAddress = useCallback(
     async (address: string) => {
@@ -261,7 +256,7 @@ const WhitelistInput = () => {
           if (
             cache?.path === '/whitelist-input' &&
             cache?.states?.inputAddress &&
-            history.length === 1
+            window.history.length === 1
           ) {
             const cachedAddress = cache.states.inputAddress as string;
             handleInputChangeAddress(cachedAddress);
@@ -277,7 +272,7 @@ const WhitelistInput = () => {
         /* empty */
       }
     })();
-  }, [wallet, history, handleInputChangeAddress]);
+  }, [wallet, handleInputChangeAddress]);
 
   useEffect(() => {
     const handlePopState = () => {
@@ -295,7 +290,7 @@ const WhitelistInput = () => {
     <FullscreenContainer className={isDesktop ? 'h-[600px]' : 'h-[700px]'}>
       <div
         className={clsx(
-          'send-token',
+          sendPageStyles.sendToken,
           isDesktop || isTab
             ? 'w-full h-full overflow-auto min-h-0 rounded-[12px] shadow-[0px_40px_80px_0px_rgba(43,57,143,0.40)'
             : ''
@@ -338,6 +333,7 @@ const WhitelistInput = () => {
                 onChange={(v) => handleInputChangeAddress(v.target.value)}
                 onPaste={handlePasteAddress}
                 className="rounded-[12px] leading-normal"
+                classNames={{ textarea: styles.textarea }}
               />
               <div className="absolute w-[20px] h-[20px] right-[16px] bottom-[16px]">
                 <IconClearCC
@@ -381,6 +377,7 @@ const WhitelistInput = () => {
                 onBlur={() => setIsFocusAlias(false)}
                 onChange={(v) => setInputAlias(v.target.value)}
                 className="border-bright-on-active bg-r-neutral-card1 rounded-[12px] leading-normal"
+                classNames={{ input: styles.input }}
               />
               <div className="absolute w-[20px] h-[20px] right-[16px] bottom-[16px]">
                 <IconClearCC

@@ -1,15 +1,16 @@
+import { useSearchParams } from 'react-router';
 import { SvgIconCross } from '@/ui/assets';
 import { PopupContainer } from '@/ui/hooks/usePopupContainer';
 import AddressBackupMnemonics from '@/ui/views/AddressBackup/Mnemonics';
 import AddressBackupPrivateKey from '@/ui/views/AddressBackup/PrivateKey';
 import { Modal, ModalProps } from 'antd';
 import React from 'react';
-import { useSearchParams } from '@/ui/hooks/useSearchParams';
 
 export const AddressBackupModal: React.FC<
   ModalProps & { onCancel?(): void }
 > = (props) => {
-  const { backupType } = useSearchParams();
+  const [searchParams] = useSearchParams();
+  const backupType = searchParams.get('backupType');
 
   return (
     <Modal
@@ -22,15 +23,17 @@ export const AddressBackupModal: React.FC<
       }
       className="modal-support-darkmode"
       footer={null}
-      bodyStyle={{
-        maxHeight: 'unset',
-        padding: 0,
+      styles={{
+        body: {
+          maxHeight: 'unset',
+          padding: 0,
+        },
+        mask: {
+          background: 'rgba(0, 0, 0, 0.30)',
+          backdropFilter: 'blur(8px)',
+        },
       }}
-      maskStyle={{
-        background: 'rgba(0, 0, 0, 0.30)',
-        backdropFilter: 'blur(8px)',
-      }}
-      destroyOnClose
+      destroyOnHidden
     >
       <PopupContainer>
         {backupType === 'private-key' ? (

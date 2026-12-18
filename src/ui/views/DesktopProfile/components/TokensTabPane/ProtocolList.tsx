@@ -7,7 +7,6 @@ import { AbstractProject } from 'ui/utils/portfolio/types';
 import { DisplayedProject } from 'ui/utils/portfolio/project';
 import { IconWithChain } from '@/ui/component/TokenWithChain';
 import { openInTab, useWallet } from '@/ui/utils';
-import { ReactComponent as RcOpenExternalCC } from '@/ui/assets/open-external-cc.svg';
 import { ReactComponent as RcIconInfoCC } from '@/ui/assets/info-cc.svg';
 import { useCurrentAccount } from '@/ui/hooks/backgroundState/useAccount';
 import { ReactComponent as RcIconDropdown } from '@/ui/assets/dashboard/dropdown-cc.svg';
@@ -15,7 +14,7 @@ import * as PortfolioTemplate from './Protocols/template';
 import { RcIconExternal1CC } from '@/ui/assets/desktop/common';
 
 import { useSticky } from '@/ui/hooks/useSticky';
-import { useLocation } from 'react-router-dom';
+import { useLocation } from 'react-router';
 import styles from './ProtocolList.module.css';
 
 const TemplateDict = {
@@ -170,7 +169,9 @@ const ProtocolItem = ({
 
             {!!isAppChain && (
               <Tooltip
-                overlayClassName="app-chain-tooltip rectangle addressType__tooltip"
+                classNames={{
+                  root: 'app-chain-tooltip addressType__tooltip',
+                }}
                 title={t('component.ChainItem.appChain', {
                   chain: protocol.name,
                 })}

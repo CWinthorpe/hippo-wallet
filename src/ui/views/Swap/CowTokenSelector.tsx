@@ -238,7 +238,6 @@ const CowTokenSelector = ({
       placeholder="Search name, symbol, or contract address"
       chainId={chainServerId}
       supportChains={chain ? [chain.enum] : undefined}
-      drawerHeight="min(540px, 90vh)"
       getContainer={getContainer}
       disableItemCheck={(token) => {
         const risky = isRiskyCowSwapToken(token);

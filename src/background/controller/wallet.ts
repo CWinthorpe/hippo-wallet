@@ -8,17 +8,7 @@ import { ethErrors } from 'eth-rpc-errors';
 import { SignTypedDataVersion, TypedDataUtils } from '@metamask/eth-sig-util';
 import { KEYRING_IMPORT_EXPIRED } from '@/constant/message';
 import { ethers, Contract } from 'ethers';
-import {
-  capitalize,
-  groupBy,
-  isEqual,
-  last,
-  omit,
-  pick,
-  sortBy,
-  truncate,
-  uniq,
-} from 'lodash';
+import { groupBy, isEqual, last, omit, pick, sortBy, uniq } from 'lodash';
 import abiCoder, { AbiCoder } from 'web3-eth-abi';
 import {
   keyringService,
@@ -32,7 +22,6 @@ import {
   remoteDataPolicyService,
   pageStateCacheService,
   transactionHistoryService,
-  transactionsService,
   contactBookService,
   currencyService,
   signTextHistoryService,
@@ -56,11 +45,10 @@ import buildinProvider, {
 } from 'background/utils/buildinProvider';
 import { openIndexPage } from 'background/webapi/tab';
 import { CacheState } from 'background/service/pageStateCache';
-import { DisplayedKeryring, KeyringService } from 'background/service/keyring';
+import { DisplayedKeryring } from 'background/service/keyring';
 import providerController from './provider/controller';
 import BaseController from './base';
 import {
-  KEYRING_WITH_INDEX,
   EVENTS,
   BRAND_ALIAN_TYPE_TEXT,
   WALLET_BRAND_CONTENT,
@@ -81,8 +69,6 @@ import { ConnectedSite } from '../service/permission';
 import {
   TokenItem,
   Tx,
-  TxHistoryResult,
-  NFTDetail,
   getOpenapiStore,
   patchOpenapiStore,
 } from '../service/openapi';
@@ -117,12 +103,7 @@ import KeystoneKeyring, {
   MemStoreDataReady,
 } from '../service/keyring/eth-keystone-keyring';
 import WatchKeyring from '@rabby-wallet/eth-watch-keyring';
-import stats, { EventParams } from '@/stats';
-import {
-  generateAliasName,
-  isFullVersionAccountType,
-  isSameAccount,
-} from '@/utils/account';
+import { generateAliasName, isSameAccount } from '@/utils/account';
 import BigNumber from 'bignumber.js';
 import * as Sentry from '@sentry/browser';
 import PQueue from 'p-queue';
@@ -146,20 +127,11 @@ import {
   encodeFunctionData,
   fromHex,
   isAddress,
-  parseAbi,
   zeroAddress,
 } from 'viem';
-import {
-  ensureChainListValid,
-  findChain,
-  findChainByEnum,
-  findChainByID,
-  findChainByServerID,
-  getChainList,
-} from '@/utils/chain';
+import { ensureChainListValid, findChain, getChainList } from '@/utils/chain';
 import { cached } from '../utils/cache';
 import { createSafeService } from '../utils/safe';
-import { OpenApiService } from '@rabby-wallet/rabby-api';
 import type { RemoteDataCapabilityState } from '../service/remoteDataPolicy';
 import {
   EMPTY_REMOTE_DATA_CAPABILITIES,
@@ -167,12 +139,7 @@ import {
 } from '../service/remoteDataPolicy';
 import { autoLockService } from '../service/autoLock';
 import { t } from 'i18next';
-import {
-  broadcastChainChanged,
-  createWeb3Provider,
-  getWeb3Provider,
-  web3AbiCoder,
-} from './utils';
+import { broadcastChainChanged, getWeb3Provider, web3AbiCoder } from './utils';
 import { CoboSafeAccount } from '@/utils/cobo-agrus-sdk/cobo-agrus-sdk';
 import CoboArgusKeyring from '../service/keyring/eth-cobo-argus-keyring';
 import { GET_WALLETCONNECT_CONFIG, allChainIds } from '@/utils/walletconnect';
@@ -197,11 +164,7 @@ import {
   decodePermit2GroupKey,
 } from '@/utils/approve';
 import { appIsProd, isManifestV3 } from '@/utils/env';
-import {
-  buildTempoBatchTransaction,
-  getTxMatchData,
-  shouldUseTempoBatchTransaction,
-} from '@/utils/tempo';
+
 import { getRecommendGas, getRecommendNonce } from './walletUtils/sign';
 import { bootWallet } from './walletUtils/boot';
 import { addCustomTestnetFromApproval } from './walletUtils/addChain';
@@ -220,18 +183,12 @@ import {
 } from '../service/signTxPreparation';
 import { hasBlockedAddress } from '../service/blockedAddress';
 import { waitSignComponentAmounted } from '@/utils/signEvent';
-import pRetry from 'p-retry';
 import Browser, { Windows } from 'webextension-polyfill';
 import { hashSafeMessage } from '@safe-global/protocol-kit';
 import { userGuideService } from '../service/userGuide';
 import { metamaskModeService } from '../service/metamaskModeService';
 import { ga4 } from '@/utils/ga4';
 import { bgRetryTxMethods } from '../utils/errorTxRetry';
-import {
-  SendNftTxHistoryItem,
-  SendTxHistoryItem,
-  SwapTxHistoryItem,
-} from '../service/transactionHistory';
 
 import { GNOSIS_SUPPORT_CHAINS } from '@rabby-wallet/gnosis-sdk/dist/api';
 import { syncDbService } from '@/db/services/syncDbService';
@@ -1620,34 +1577,6 @@ export class WalletController extends BaseController {
   };
   clearPageStateCache = () => pageStateCacheService.clear();
   setPageStateCache = (cache: CacheState) => pageStateCacheService.set(cache);
-  getTransactionsCache = (address: string) =>
-    transactionsService.getTransactions(address);
-  updateTransactionsCache = (address: string, data: TxHistoryResult) =>
-    transactionsService.updateTransactions(address, data);
-
-  getIndexByAddress = (address: string, type: string) => {
-    const hasIndex = KEYRING_WITH_INDEX.includes(type as any);
-    if (!hasIndex) return null;
-    const keyring = keyringService.getKeyringByType(type);
-    if (!keyring) return null;
-    switch (type) {
-      case KEYRING_CLASS.HARDWARE.LEDGER: {
-        return keyring.getIndexFromAddress(address);
-      }
-      case KEYRING_CLASS.HARDWARE.GRIDPLUS: {
-        const accountIndices = keyring.accountIndices;
-        const accounts = keyring.accounts;
-        const index = accounts.findIndex(
-          (account) => account.toLowerCase() === address.toLowerCase()
-        );
-        if (index === -1) return null;
-        if (accountIndices.length - 1 < index) return null;
-        return accountIndices[index];
-      }
-      default:
-        return null;
-    }
-  };
 
   // 写入本地余额缓存；仅完整刷新时更新时间戳，确保部分失败时下次会重试
   private persistBalanceCache = async (
@@ -1859,8 +1788,6 @@ export class WalletController extends BaseController {
 
   getLocale = () => preferenceService.getLocale();
   setLocale = (locale: string) => preferenceService.setLocale(locale);
-
-  getCurrencyStore = () => currencyService.getStore();
   syncCurrencyList = (force = false) => currencyService.syncCurrencyList(force);
   getCurrency = () => currencyService.getCurrency();
   setCurrency = (currency: string) => currencyService.setCurrency(currency);
@@ -2042,7 +1969,6 @@ export class WalletController extends BaseController {
   };
 
   addHDKeyRingLastAddAddrTime = HDKeyRingLastAddAddrTimeService.addUnixRecord;
-  getHDKeyRingLastAddAddrTimeStore = HDKeyRingLastAddAddrTimeService.getStore;
 
   getCloseTipsChains = OfflineChainsService.getCloseTipsChains;
   setCloseTipsChains = OfflineChainsService.setCloseTipsChains;
@@ -2082,7 +2008,6 @@ export class WalletController extends BaseController {
     RPCService.removeCustomRPC(chainEnum);
     this.syncCustomTestnetRPC(chainEnum);
   };
-  getAllCustomRPC = RPCService.getAllRPC;
   getCustomRpcByChain = RPCService.getRPCByChain;
   pingCustomRPC = RPCService.ping;
   setRPCEnable = (chainEnum: CHAINS_ENUM, enable: boolean) => {
@@ -2228,27 +2153,6 @@ export class WalletController extends BaseController {
       })
       .filter((v): v is ConnectedSite => !!v);
   };
-  removePreferMetamask = (origin: string) => {
-    const site = permissionService.getSite(origin);
-    if (!site?.preferMetamask) {
-      return;
-    }
-    const prevIsDefaultWallet = preferenceService.getIsDefaultWallet(
-      site?.origin
-    );
-    site.preferMetamask = false;
-    permissionService.setSite(site);
-    const currentIsDefaultWallet = preferenceService.getIsDefaultWallet(origin);
-    const hasOtherProvider = preferenceService.getHasOtherProvider();
-    if (prevIsDefaultWallet !== currentIsDefaultWallet && hasOtherProvider) {
-      sessionService.broadcastEvent(
-        'defaultWalletChanged',
-        currentIsDefaultWallet ? 'rabby' : 'metamask',
-        site.origin,
-        undefined
-      );
-    }
-  };
   updateConnectSite = (origin: string, data: ConnectedSite) => {
     const chainItem = findChain({ enum: data.chain });
 
@@ -2383,18 +2287,6 @@ export class WalletController extends BaseController {
     ).then((chains) => chains.filter((chain): chain is Chain => !!chain));
   };
 
-  syncAllGnosisNetworks = async () => {
-    const keyring: GnosisKeyring = this.#getKeyringByType(KEYRING_CLASS.GNOSIS);
-    if (!keyring) {
-      return;
-    }
-    await Promise.all(
-      Object.keys(keyring.networkIdsMap).map((address) =>
-        this.syncGnosisNetworks(address)
-      )
-    );
-  };
-
   syncGnosisNetworks = async (address: string) => {
     const keyring: GnosisKeyring = this.#getKeyringByType(KEYRING_CLASS.GNOSIS);
     if (!keyring) {
@@ -2432,18 +2324,6 @@ export class WalletController extends BaseController {
     }
   };
 
-  /**
-   * @deprecated
-   */
-  getGnosisNetworkId = (address: string) => {
-    const keyring: GnosisKeyring = this.#getKeyringByType(KEYRING_CLASS.GNOSIS);
-    const networkId = keyring.networkIdMap[address.toLowerCase()];
-    if (networkId === undefined) {
-      throw new Error(`Address ${address} is not in keyring"`);
-    }
-    return networkId;
-  };
-
   getGnosisNetworkIds = (address: string) => {
     const keyring: GnosisKeyring = this.#getKeyringByType(KEYRING_CLASS.GNOSIS);
     const networkId = keyring.networkIdsMap[address.toLowerCase()];
@@ -2451,14 +2331,6 @@ export class WalletController extends BaseController {
       throw new Error(`Address ${address} is not in keyring"`);
     }
     return networkId;
-  };
-
-  getGnosisTransactionHash = () => {
-    const keyring: GnosisKeyring = this.#getKeyringByType(KEYRING_CLASS.GNOSIS);
-    if (keyring.currentTransaction) {
-      return keyring.getTransactionHash();
-    }
-    return null;
   };
 
   getGnosisTransactionSignatures = (expectedHash?: string) => {
@@ -2651,55 +2523,6 @@ export class WalletController extends BaseController {
     return results;
   };
 
-  getGnosisOwners = async (
-    account: Account,
-    safeAddress: string,
-    version: string,
-    networkId: string
-  ) => {
-    const keyring: GnosisKeyring = this.#getKeyringByType(KEYRING_CLASS.GNOSIS);
-    if (!keyring) throw new Error(t('background.error.notFoundGnosisKeyring'));
-    const currentProvider = new EthereumProvider();
-    currentProvider.currentAccount = account.address;
-    currentProvider.currentAccountType = account.type;
-    currentProvider.currentAccountBrand = account.brandName;
-    currentProvider.chainId = networkId;
-
-    const owners = await keyring.getOwners(
-      safeAddress,
-      version,
-      new ethers.providers.Web3Provider(currentProvider),
-      networkId
-    );
-    return owners;
-  };
-
-  signGnosisTransaction = (account: Account) => {
-    const keyring: GnosisKeyring = this.#getKeyringByType(KEYRING_CLASS.GNOSIS);
-    if (keyring.currentTransaction && keyring.safeInstance) {
-      buildinProvider.currentProvider.currentAccount = account.address;
-      buildinProvider.currentProvider.currentAccountType = account.type;
-      buildinProvider.currentProvider.currentAccountBrand = account.brandName;
-      return keyring.confirmTransaction({
-        safeAddress: keyring.safeInstance.safeAddress,
-        transaction: keyring.currentTransaction,
-        networkId: keyring.safeInstance.network,
-        provider: new ethers.providers.Web3Provider(
-          buildinProvider.currentProvider
-        ),
-      });
-    }
-  };
-
-  checkGnosisTransactionCanExec = async () => {
-    const keyring: GnosisKeyring = this.#getKeyringByType(KEYRING_CLASS.GNOSIS);
-    if (keyring.currentTransaction && keyring.safeInstance) {
-      const threshold = await keyring.safeInstance.getThreshold();
-      return keyring.currentTransaction.signatures.size >= threshold;
-    }
-    return false;
-  };
-
   execGnosisTransaction = async (account: Account) => {
     try {
       const keyring: GnosisKeyring = this.#getKeyringByType(
@@ -2829,14 +2652,6 @@ export class WalletController extends BaseController {
     } else {
       throw new Error(t('background.error.notFoundGnosisKeyring'));
     }
-  };
-
-  getGnosisSafeMessageInfo = () => {
-    const keyring: GnosisKeyring = this.#getKeyringByType(KEYRING_CLASS.GNOSIS);
-    if (!keyring) {
-      throw new Error(t('background.error.notFoundGnosisKeyring'));
-    }
-    return keyring.getMessageInfo();
   };
 
   addGnosisMessage = async ({
@@ -3057,18 +2872,6 @@ export class WalletController extends BaseController {
     return null;
   };
 
-  getWalletConnectSessionNetworkDelay = (
-    address: string,
-    brandName: string
-  ) => {
-    const keyringType = KEYRING_CLASS.WALLETCONNECT;
-    const keyring: WalletConnectKeyring = this.#getKeyringByType(keyringType);
-    if (keyring) {
-      return keyring.getSessionNetworkDelay(address, brandName);
-    }
-    return null;
-  };
-
   getWalletConnectSessionAccount = (address: string, brandName: string) => {
     const keyringType =
       brandName === KEYRING_CLASS.Coinbase
@@ -3081,28 +2884,6 @@ export class WalletController extends BaseController {
       }
     } catch (e) {
       // ignore
-    }
-    return null;
-  };
-
-  walletConnectSwitchChain = async (account: Account, chainId: number) => {
-    const keyringType =
-      account.brandName === KEYRING_CLASS.Coinbase
-        ? KEYRING_CLASS.Coinbase
-        : KEYRING_CLASS.WALLETCONNECT;
-    try {
-      const keyring = this.#getKeyringByType(keyringType);
-      if (keyring) {
-        await keyring.switchEthereumChain(
-          account.brandName,
-          chainId,
-          account.address
-        );
-      }
-    } catch (e) {
-      // ignore
-      console.log('walletconnect error', e);
-      this.killWalletConnectConnector(account.address, account.brandName, true);
     }
     return null;
   };
@@ -3863,26 +3644,6 @@ export class WalletController extends BaseController {
     }
   };
 
-  checkHasMnemonic = () => {
-    try {
-      const keyring = this.#getKeyringByType(KEYRING_CLASS.MNEMONIC);
-      return !!keyring.mnemonic;
-    } catch (e) {
-      return false;
-    }
-  };
-
-  /**
-   * @deprecated
-   */
-  deriveNewAccountFromMnemonic = async () => {
-    const keyring = this.#getKeyringByType(KEYRING_CLASS.MNEMONIC);
-
-    const result = await keyringService.addNewAccount(keyring);
-    this._setCurrentAccountFromKeyring(keyring, -1);
-    return result;
-  };
-
   deriveNextAccountFromMnemonicByPublicKey = async (publicKey: string) => {
     const keyring = this.#getMnemonicKeyRingFromPublicKey(publicKey);
     if (!keyring) {
@@ -3899,11 +3660,6 @@ export class WalletController extends BaseController {
       alias: this.getAlianName(nextAddress) || '',
       publicKey,
     };
-  };
-
-  getAccountsCount = async () => {
-    const accounts = await keyringService.getAccounts();
-    return accounts.filter((x) => x).length;
   };
 
   getTypedAccounts = async (type) => {
@@ -3977,14 +3733,6 @@ export class WalletController extends BaseController {
       KEYRING_CLASS.HARDWARE.ONEKEY
     );
     await keyring.cancel();
-  };
-
-  checkLedgerHasHIDPermission = () => {
-    const keyring = keyringService.getKeyringByType(
-      KEYRING_CLASS.HARDWARE.LEDGER
-    );
-    if (!keyring) return false;
-    return keyring.hasHIDPermission;
   };
 
   connectHardware = async ({
@@ -4182,21 +3930,6 @@ export class WalletController extends BaseController {
       },
     });
     return res;
-  };
-
-  signPersonalMessageWithUI = async (
-    type: string,
-    from: string,
-    data: string,
-    options?: any
-  ) => {
-    const fn = () =>
-      waitSignComponentAmounted().then(() => {
-        this.signPersonalMessage(type, from, data as any, options);
-      });
-
-    notificationService.setCurrentRequestDeferFn(fn);
-    return fn();
   };
 
   signTypedData = async (
@@ -4561,15 +4294,6 @@ export class WalletController extends BaseController {
     transactionHistoryService.removeSigningTx(id);
 
   getSigningTx = (id: string) => transactionHistoryService.getSigningTx(id);
-
-  completedTransaction = (params: {
-    address: string;
-    chainId: number;
-    nonce: number;
-    hash: string;
-    success?: boolean;
-    gasUsed?: number;
-  }) => transactionHistoryService.completeTx(params);
   getPendingCount = (address: string) =>
     transactionHistoryService.getPendingCount(address);
   getNonceByChain = (address: string, chainId: number) =>
@@ -4717,14 +4441,6 @@ export class WalletController extends BaseController {
     return preferenceService.updateHighlightedAddresses(list);
   };
 
-  getHighlightWalletList = () => {
-    return preferenceService.getWalletSavedList();
-  };
-
-  updateHighlightWalletList = (list) => {
-    return preferenceService.updateWalletSavedList(list);
-  };
-
   getAlianName = (address: string) => {
     const contact = contactBookService.getContactByAddress(address);
     if (contact?.isAlias) return contact.name;
@@ -4870,8 +4586,6 @@ export class WalletController extends BaseController {
   }
 
   getInitAlianNameStatus = () => preferenceService.getInitAlianNameStatus();
-  updateInitAlianNameStatus = () =>
-    preferenceService.changeInitAlianNameStatus();
   getLastTimeGasSelection = (
     ...[chainId]: Parameters<typeof preferenceService.getLastTimeGasSelection>
   ) => {
@@ -5038,9 +4752,12 @@ export class WalletController extends BaseController {
           })?.id;
           if (!chainId) throw new Error(t('background.error.invalidChainId'));
 
+          // The authorization nonce is bound to this tx's nonce, so it
+          // queues behind every local tx of the account.
           const _nonce = await this.getRecommendNonce({
             from: account.address,
             chainId,
+            scope: 'all',
           });
 
           const nonce = fromHex(_nonce as `0x${string}`, 'number') + 1;
@@ -5105,9 +4822,12 @@ export class WalletController extends BaseController {
           })?.id;
           if (!chainId) throw new Error(t('background.error.invalidChainId'));
 
+          // The authorization nonce is bound to this tx's nonce, so it
+          // queues behind every local tx of the account.
           const _nonce = await this.getRecommendNonce({
             from: account.address,
             chainId,
+            scope: 'all',
           });
 
           const nonce = fromHex(_nonce as `0x${string}`, 'number') + 1;
@@ -5424,31 +5144,6 @@ export class WalletController extends BaseController {
     this.rejectAllApprovals();
   };
 
-  walletConnectScanAccount = async () => {
-    let keyring: WalletConnectKeyring, isNewKey;
-    const keyringType = KEYRING_CLASS.WALLETCONNECT;
-    try {
-      keyring = this.#getKeyringByType(keyringType);
-    } catch {
-      const WalletConnect = keyringService.getKeyringClassForType(keyringType);
-      keyring = new WalletConnect(GET_WALLETCONNECT_CONFIG());
-      isNewKey = true;
-    }
-
-    if (isNewKey) {
-      this.addKeyringToStash(keyring);
-    }
-
-    keyring.on('scanAccount', (payload) => {
-      eventBus.emit(EVENTS.broadcastToUI, {
-        method: EVENTS.WALLETCONNECT.SCAN_ACCOUNT,
-        params: payload,
-      });
-    });
-
-    return await keyring.scanAccount();
-  };
-
   _currentCoinbaseStashId?: undefined | null | number;
 
   connectCoinbase = async () => {
@@ -5606,8 +5301,6 @@ export class WalletController extends BaseController {
 
   estimateCustomTestnetGas = customTestnetService.estimateGas;
 
-  getCustomTestnetGasPrice = customTestnetService.getGasPrice;
-
   getCustomBlockGasLimit = customTestnetService.getBlockGasLimit;
 
   getCustomTestnetGasMarket = customTestnetService.getGasMarket;
@@ -5618,8 +5311,6 @@ export class WalletController extends BaseController {
   getCustomTestnetTokenList = customTestnetService.getTokenList;
   hasCustomTestnetTokens = customTestnetService.hasCustomTokens;
   isAddedCustomTestnetToken = customTestnetService.hasToken;
-  getCustomTestnetTx = customTestnetService.getTx;
-  getCustomTestnetTxReceipt = customTestnetService.getTransactionReceipt;
   getCustomTestnetLogos = customTestnetService.fetchLogos;
   // getCustomTestnetTokenListWithBalance = customTestnetService.getTokenListWithBalance;
 

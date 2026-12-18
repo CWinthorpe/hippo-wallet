@@ -1,7 +1,7 @@
 const webpack = require('webpack');
 const MinimizerPlugin = require('minimizer-webpack-plugin');
 const sentrySourceMap = !!process.env.sourcemap || false;
-const SecSDK = require('warden-for-js').WardenPlugin;
+const { WardenPlugin } = require('@rabby-wallet/warden-for-js');
 
 const config = {
   mode: 'production',
@@ -14,13 +14,12 @@ const config = {
     new webpack.DefinePlugin({
       'process.env.BUILD_ENV': JSON.stringify('PRO'),
     }),
-    true &&
-      new SecSDK({
-        dev: false,
-      }),
-  ].filter(Boolean),
+    new WardenPlugin({ dev: false }),
+  ],
 
   optimization: {
+    // Keep third-party JSON in separate module factories for Warden's package policies.
+    concatenateModules: false,
     minimize: true,
     minimizer: [
       // Upstream #4204 moved webpack 5.108.4 to minimizer-webpack-plugin

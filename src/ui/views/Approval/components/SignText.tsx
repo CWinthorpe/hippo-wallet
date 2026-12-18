@@ -1,12 +1,11 @@
 import { useEnterPassphraseModal } from '@/ui/hooks/useEnterPassphraseModal';
 import { useSecurityEngineStore } from '@/ui/state/securityEngine';
 import { findChain, getEthChain } from '@/utils/chain';
-import { useLedgerDeviceConnected } from '@/ui/utils/ledger';
 import { ParseTextResponse } from '@rabby-wallet/rabby-api/dist/types';
 import { Result } from '@rabby-wallet/rabby-security-engine';
 import { Level } from '@rabby-wallet/rabby-security-engine/dist/rules';
 import { useSize, useScroll } from 'ahooks';
-import { Button, Drawer, message, Modal, Skeleton } from 'antd';
+import { Button, Drawer, Modal, Skeleton } from 'antd';
 import { Account } from 'background/service/preference';
 import {
   INTERNAL_REQUEST_ORIGIN,
@@ -17,7 +16,6 @@ import {
 import React, { ReactNode, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAsync } from 'react-use';
-import IconGnosis from 'ui/assets/walletlogo/safe.svg';
 import {
   getTimeSpan,
   hex2Text,
@@ -42,7 +40,6 @@ import {
   ParsedTextActionData,
 } from '@rabby-wallet/rabby-action';
 import GnosisDrawer from './TxComponents/GnosisDrawer';
-import { BasicSafeInfo } from '@rabby-wallet/gnosis-sdk';
 import { generateTypedData } from '@safe-global/protocol-kit';
 import { createSigningOperation } from '@/utils/signEvent';
 import { useGetCurrentSafeInfo } from '../hooks/useGetCurrentSafeInfo';
@@ -320,7 +317,7 @@ const SignText = ({
         // a stored Safe signature must not bypass the protection
         if (res?.isFinished && !extraFeeBlockedRef.current) {
           const modal = Modal.info({
-            maskClosable: false,
+            mask: { closable: false },
             closable: false,
             width: 320,
             centered: true,
@@ -500,9 +497,7 @@ const SignText = ({
         },
         extra: {
           popupProps: {
-            maskStyle: {
-              backgroundColor: 'transparent',
-            },
+            styles: { mask: { backgroundColor: 'transparent' } },
           },
         },
       });
@@ -541,11 +536,11 @@ const SignText = ({
       {isGnosisAccount && safeInfo && (
         <Drawer
           placement="bottom"
-          height="400px"
-          className="gnosis-drawer is-support-darkmode"
-          visible={drawerVisible}
+          size="400px"
+          rootClassName="gnosis-drawer is-support-darkmode"
+          open={drawerVisible}
           onClose={() => setDrawerVisible(false)}
-          maskClosable
+          mask={{ closable: true }}
         >
           <GnosisDrawer
             safeInfo={safeInfo}
@@ -563,14 +558,16 @@ const SignText = ({
       {isGnosisAccount && safeInfo && currentGnosisAdmin && (
         <Drawer
           placement="bottom"
-          height="fit-content"
-          className="gnosis-footer-bar is-support-darkmode"
-          visible={gnosisFooterBarVisible}
+          size="fit-content"
+          rootClassName="gnosis-footer-bar is-support-darkmode"
+          open={gnosisFooterBarVisible}
           onClose={() => setGnosisFooterBarVisible(false)}
-          maskClosable
+          mask={{ closable: true }}
           closable={false}
-          bodyStyle={{
-            padding: 0,
+          styles={{
+            body: {
+              padding: 0,
+            },
           }}
         >
           <FooterBar

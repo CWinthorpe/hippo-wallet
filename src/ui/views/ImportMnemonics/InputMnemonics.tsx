@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { Button, Form, Input } from 'antd';
-import { useHistory } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router';
 import clsx from 'clsx';
 import { getUiType, useWallet, useWalletRequest } from '@/ui/utils';
 import { clearClipboard } from '@/ui/utils/clipboard';
@@ -16,7 +16,8 @@ type IFormStates = {
   passphrase: string;
 };
 const ImportMnemonicsContent = () => {
-  const history = useHistory();
+  const navigate = useNavigate();
+  const location = useLocation();
   const wallet = useWallet();
   const [form] = Form.useForm<IFormStates>();
   const { t } = useTranslation();
@@ -80,7 +81,7 @@ const ImportMnemonicsContent = () => {
       onSuccess() {
         setErrMsgs([]);
         clearClipboard();
-        history.push({
+        navigate({
           pathname: '/new-user/success',
           search: `?hd=${
             KEYRING_CLASS.MNEMONIC
@@ -107,7 +108,7 @@ const ImportMnemonicsContent = () => {
     (async () => {
       if (await wallet.hasPageStateCache()) {
         const cache = await wallet.getPageStateCache();
-        if (cache && cache.path === history.location.pathname) {
+        if (cache && cache.path === location.pathname) {
           form.setFieldsValue({
             ...cache.states,
             mnemonics: '',
@@ -226,14 +227,14 @@ const ImportMnemonicsContent = () => {
 // The popup check lives here so it does not sit in front of the content
 // component's hooks (rules of hooks). In the popup, redirect to the dashboard.
 const ImportMnemonicsGate = () => {
-  const history = useHistory();
+  const navigate = useNavigate();
   const isPop = getUiType().isPop;
 
   useEffect(() => {
     if (isPop) {
-      history.replace('/dashboard');
+      navigate('/dashboard', { replace: true });
     }
-  }, [isPop, history]);
+  }, [isPop, navigate]);
 
   return isPop ? null : <ImportMnemonicsContent />;
 };

@@ -16,7 +16,6 @@ import { useGetDappActions } from './components/DappActions/hook';
 import { ProtocolLowValueItem } from './ProtocolLowValueItem';
 import BigNumber from 'bignumber.js';
 import { useExpandList } from '@/ui/utils/portfolio/expandList';
-import { useRequest } from 'ahooks';
 import { cn } from '@/ui/utils/cn';
 
 const TemplateDict = {
@@ -200,7 +199,7 @@ export const ProtocolItem = ({
             </span>
             {!!isAppChain && (
               <Tooltip
-                overlayClassName="app-chain-tooltip"
+                classNames={{ root: 'app-chain-tooltip' }}
                 title={t('component.ChainItem.appChain', {
                   chain: protocol.name,
                 })}

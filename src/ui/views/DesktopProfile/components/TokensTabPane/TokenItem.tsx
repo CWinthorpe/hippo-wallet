@@ -4,7 +4,7 @@ import { AbstractPortfolioToken } from '@/ui/utils/portfolio/types';
 import IconUnknown from '@/ui/assets/token-default.svg';
 import { Image, Tooltip } from 'antd';
 import { findChain } from '@/utils/chain';
-import { useHistory } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router';
 import { DesktopTokenLabel } from '../TransactionsTabPane/DesktopTokenLabel';
 import { CustomTestnetToken } from '@/background/service/customTestnet';
 import { useTranslation } from 'react-i18next';
@@ -70,20 +70,22 @@ export const TokenItemAsset: React.FC<Props> = ({
   const chain = findChain({
     serverId: item.chain,
   });
-  const history = useHistory();
+  const navigate = useNavigate();
+  const location = useLocation();
   const gotoSwap = useCallback(() => {
-    history.replace(
-      history.location.pathname +
-        `?action=swap&chain=${item.chain}&payTokenId=${item._tokenId}`
+    navigate(
+      location.pathname +
+        `?action=swap&chain=${item.chain}&payTokenId=${item._tokenId}`,
+      { replace: true }
     );
-  }, [history, item._tokenId, item.chain]);
+  }, [navigate, location.pathname, item._tokenId, item.chain]);
 
   const gotoSend = useCallback(() => {
-    history.replace(
-      history.location.pathname +
-        `?action=send&token=${item.chain}:${item._tokenId}`
+    navigate(
+      location.pathname + `?action=send&token=${item.chain}:${item._tokenId}`,
+      { replace: true }
     );
-  }, [history, item._tokenId, item.chain]);
+  }, [navigate, location.pathname, item._tokenId, item.chain]);
 
   return (
     <TCell
@@ -102,9 +104,10 @@ export const TokenItemAsset: React.FC<Props> = ({
         />
         <Tooltip
           title={chain?.name}
-          overlayClassName="rectangle"
-          overlayStyle={{
-            padding: 0,
+          styles={{
+            root: {
+              padding: 0,
+            },
           }}
           mouseEnterDelay={0}
         >
@@ -158,13 +161,14 @@ export const TestnetTokenItemAsset: React.FC<TestnetTokenItemProps> = ({
   const chain = findChain({
     id: item.chainId,
   });
-  const history = useHistory();
+  const navigate = useNavigate();
+  const location = useLocation();
   const gotoSend = useCallback(() => {
-    history.replace(
-      history.location.pathname +
-        `?action=send&token=${chain?.serverId}:${item.id}`
+    navigate(
+      location.pathname + `?action=send&token=${chain?.serverId}:${item.id}`,
+      { replace: true }
     );
-  }, [chain?.serverId, history, item.id]);
+  }, [chain?.serverId, navigate, location.pathname, item.id]);
   return (
     <TCell className="py-8 flex gap-10 flex-1 items-center overflow-hidden">
       <div className="relative h-[24px]">
@@ -177,9 +181,10 @@ export const TestnetTokenItemAsset: React.FC<TestnetTokenItemProps> = ({
         />
         <Tooltip
           title={chain?.name}
-          overlayClassName="rectangle"
-          overlayStyle={{
-            padding: 0,
+          styles={{
+            root: {
+              padding: 0,
+            },
           }}
           mouseEnterDelay={0}
         >

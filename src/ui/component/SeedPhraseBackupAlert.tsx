@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { useHistory } from 'react-router-dom';
+import { useNavigate } from 'react-router';
 import { useCurrentAccount } from '../hooks/backgroundState/useAccount';
 import { useCheckSeedPhraseBackup } from '../utils/useCheckSeedPhraseBackup';
 import { useEnterPassphraseModal } from '../hooks/useEnterPassphraseModal';
@@ -11,15 +11,15 @@ import { ReactComponent as RcIconInfoCC } from '@/ui/assets/dashboard/warning-cc
 import { ReactComponent as RcIconArrowRightCC } from '@/ui/assets/dashboard/arrow-right-1-cc.svg';
 import { cn } from '@/ui/utils/cn';
 import { UI_TYPE } from '@/constant/ui';
-import { obj2query } from '../utils/url';
 import browser from 'webextension-polyfill';
 
 export const SeedPhraseBackupAlert: React.FC<{
   style?: React.CSSProperties;
   className?: string;
-}> = ({ style, className }) => {
+  onBackupClick?: () => void;
+}> = ({ style, className, onBackupClick }) => {
   const { t } = useTranslation();
-  const history = useHistory();
+  const navigate = useNavigate();
   const wallet = useWallet();
   const currentAccount = useCurrentAccount();
 
@@ -39,6 +39,7 @@ export const SeedPhraseBackupAlert: React.FC<{
     if (!address) {
       return;
     }
+    onBackupClick?.();
     if (UI_TYPE.isDesktop) {
       await wallet.setPageStateCache({
         path: '/dashboard',
@@ -76,8 +77,7 @@ export const SeedPhraseBackupAlert: React.FC<{
           data = await wallet.getMnemonics(password, address);
         },
         onFinished() {
-          history.push({
-            pathname: '/settings/address-backup/mneonics',
+          navigate('/settings/address-backup/mneonics', {
             state: {
               data: data,
               goBack: true,

@@ -15,7 +15,7 @@ import { CHAINS_ENUM, SecurityEngineLevel } from 'consts';
 import PQueue from 'p-queue';
 import React, { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useLocation } from 'react-router-dom';
+import { useLocation } from 'react-router';
 import IconMetamask from 'ui/assets/metamask-mode-circle.svg';
 import IconSuccess from 'ui/assets/success.svg';
 import { ChainSelector, FallbackSiteLogo, Spin } from 'ui/component';
@@ -30,10 +30,8 @@ import RuleDrawer from '../SecurityEngine/RuleDrawer';
 import RuleResult from './RuleResult';
 import UserListDrawer from './UserListDrawer';
 import { AccountSelector } from '@/ui/component/AccountSelector';
-import { useCurrentAccount } from '@/ui/hooks/backgroundState/useAccount';
 import { useRabbySelector } from '@/ui/store';
 import { Account } from '@/background/service/preference';
-import { useMemoizedFn } from 'ahooks';
 import styles from './ConnectContent.module.css';
 
 interface ConnectProps {
@@ -105,9 +103,9 @@ export const ConnectContent = (props: ConnectProps) => {
     approvalId,
   } = props;
   const [selectedAccount, setSelectedAccount] = useState<Account | null>(null);
-  const { state } = useLocation<{
+  const state = useLocation().state as {
     showChainsModal?: boolean;
-  }>();
+  };
   const { showChainsModal = false } = state ?? {};
   const [showModal] = useState(showChainsModal);
   const [, resolveApproval, rejectApproval] = useApproval(

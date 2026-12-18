@@ -13,7 +13,7 @@ import {
   useWallet,
 } from '@/ui/utils';
 import { getDefaultRateGuideLastExposure } from '@/utils/rateGuidance';
-import { __DEV__, appIsDev } from '@/utils/env';
+import { appIsDev } from '@/utils/env';
 import { ensurePrefix } from '@/utils/string';
 import { ga4 } from '@/utils/ga4';
 import { KEYRING_CLASS } from '@/constant';

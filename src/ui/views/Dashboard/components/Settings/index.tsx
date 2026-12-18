@@ -11,7 +11,7 @@ import {
 } from 'consts';
 import React, { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useHistory } from 'react-router-dom';
+import { useNavigate } from 'react-router';
 import { ReactComponent as RcIconActivities } from 'ui/assets/dashboard/activities.svg';
 import { ReactComponent as RcIconArrowRight } from 'ui/assets/dashboard/settings/icon-right-arrow.svg';
 import { useRabbyDispatch, useRabbySelector } from '@/ui/store';
@@ -40,14 +40,13 @@ import {
   openInternalPageInTab,
   useWallet,
 } from 'ui/utils';
-import './style.less';
+import './style.css';
 
 import IconCheck from 'ui/assets/check-2.svg';
 import { ReactComponent as RcIconSettingsFeatureConnectedDapps } from 'ui/assets/dashboard/settings/connected-dapps.svg';
 import { ReactComponent as RcIconSettingsAboutSupporetedChains } from 'ui/assets/dashboard/settings/supported-chains.svg';
 import { ReactComponent as RcIconSettingsAboutVersion } from 'ui/assets/dashboard/settings/version.svg';
 import { ReactComponent as RcIconSettingsGitForkCC } from 'ui/assets/dashboard/settings/git-fork-cc.svg';
-import { ReactComponent as RcIconSettingsCodeCC } from 'ui/assets/dashboard/settings/code-cc.svg';
 import { ReactComponent as RcIconSettingsSearchDapps } from 'ui/assets/dashboard/settings/search.svg';
 import { ReactComponent as RcIconI18n } from 'ui/assets/dashboard/settings/i18n.svg';
 import { ReactComponent as RcIconRemovedToken } from 'ui/assets/settings/removed-token.svg';
@@ -63,7 +62,7 @@ import IconIntro from 'ui/assets/dashboard/dapp-account-intro.png';
 
 import { useAsync } from 'react-use';
 import Contacts from '../Contacts';
-import RecentConnections from '../RecentConnections';
+import { RecentConnectionsPopup } from '../RecentConnections';
 import SwitchThemeModal from './components/SwitchThemeModal';
 import { CurrencyModal } from './components/CurrencyModal';
 import { useRemovedTokenPopup } from './components/RemovedTokenPopup';
@@ -681,7 +680,7 @@ const SettingsInner = ({
   onPopupToggleShow: (type: 'nonWhitelistedTxPwdModal') => void;
 }) => {
   const wallet = useWallet();
-  const history = useHistory();
+  const navigate = useNavigate();
   const { t } = useTranslation();
   const [showOpenApiModal, setShowOpenApiModal] = useState(false);
   const [showResetAccountModal, setShowResetAccountModal] = useState(false);
@@ -966,14 +965,14 @@ const SettingsInner = ({
           leftIcon: RcIconActivities,
           content: t('page.dashboard.settings.features.signatureRecord'),
           onClick: () => {
-            history.push('/activities');
+            navigate('/activities');
           },
         },
         {
           leftIcon: RcIconAddresses,
           content: t('page.dashboard.settings.features.manageAddress'),
           onClick: () => {
-            history.push('/settings/address');
+            navigate('/settings/address');
           },
         },
 
@@ -1077,7 +1076,7 @@ const SettingsInner = ({
           leftIconClassName: 'text-r-neutral-body',
           content: 'Privacy & Data Sources',
           description: 'Control every Rabby/DeBank connection',
-          onClick: () => history.push('/settings/privacy-data'),
+          onClick: () => navigate('/settings/privacy-data'),
           rightIcon: (
             <ThemeIcon
               src={RcIconArrowRight}
@@ -1089,7 +1088,7 @@ const SettingsInner = ({
           leftIcon: RcIconCustomTestnet,
           content: t('page.dashboard.settings.settings.customTestnet'),
           onClick: () => {
-            history.push('/custom-testnet');
+            navigate('/custom-testnet');
           },
         },
         ...(CUSTOM_RPC_ENABLED
@@ -1098,7 +1097,7 @@ const SettingsInner = ({
                 leftIcon: RcIconCustomRPC,
                 content: t('page.dashboard.settings.settings.customRpc'),
                 onClick: () => {
-                  history.push('/custom-rpc');
+                  navigate('/custom-rpc');
                 },
               },
             ]
@@ -1199,7 +1198,7 @@ const SettingsInner = ({
             </div>
           ),
           onClick: () => {
-            history.push('/metamask-mode-dapps');
+            navigate('/metamask-mode-dapps');
           },
         },
         {
@@ -1384,7 +1383,7 @@ const SettingsInner = ({
           leftIcon: RcIconSettingsAboutSupporetedChains,
           content: t('page.dashboard.settings.supportedChains'),
           onClick: () => {
-            history.push('/settings/chain-list');
+            navigate('/settings/chain-list');
           },
           rightIcon: (
             <>
@@ -1412,7 +1411,7 @@ const SettingsInner = ({
 
   const lockWallet = async () => {
     await wallet.lockWallet();
-    history.push('/unlock');
+    navigate('/unlock');
   };
 
   const handleClose: DrawerProps['onClose'] = (e) => {
@@ -1538,8 +1537,7 @@ const SettingsInner = ({
         onFinish={() => setIsShowThemeModeModal(false)}
         onCancel={() => setIsShowThemeModeModal(false)}
       />
-      <RecentConnections
-        canBack={true}
+      <RecentConnectionsPopup
         visible={connectedDappsVisible}
         onClose={() => {
           setConnectedDappsVisible(false);
@@ -1582,7 +1580,7 @@ const Settings = (props: SettingsProps) => {
   return (
     <>
       <Popup
-        visible={visible}
+        open={visible}
         onClose={onClose}
         height={488}
         push={false}

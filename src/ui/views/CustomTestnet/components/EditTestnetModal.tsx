@@ -4,7 +4,7 @@ import {
 } from '@/background/service/customTestnet';
 import ThemeIcon from '@/ui/component/ThemeMode/ThemeIcon';
 import { useRequest } from 'ahooks';
-import { Button, Form, Modal } from 'antd';
+import { Button, Form } from 'antd';
 import clsx from 'clsx';
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -15,7 +15,7 @@ import { useWallet } from 'ui/utils';
 import { AddFromChainList } from './AddFromChainList';
 import { CustomTestnetForm } from './CustomTestnetForm';
 import { ConfirmModifyRpcModal } from './ConfirmModifyRpcModal';
-import { useHistory } from 'react-router-dom';
+import { useNavigate } from 'react-router';
 import { usePopupContainer } from '@/ui/hooks/usePopupContainer';
 
 export const EditCustomTestnetModal = ({
@@ -101,22 +101,25 @@ export const EditCustomTestnetModal = ({
       form.resetFields();
     }
   }, [visible, form]);
-  const history = useHistory();
+  const navigate = useNavigate();
 
   return (
     <Popup
-      height={height || 520}
-      visible={visible}
+      size={height || 520}
+      open={visible}
       onCancel={onCancel}
-      bodyStyle={{
-        padding: 0,
+      styles={{
+        body: {
+          padding: 0,
+        },
+        mask: maskStyle,
       }}
       getContainer={getContainer}
       zIndex={zIndex || 1001}
       style={{
         zIndex: zIndex || 1001,
       }}
-      maskStyle={maskStyle}
+
       // isSupportDarkMode
     >
       <div className="h-full pt-20 pb-[76px] px-0">
@@ -194,8 +197,8 @@ export const EditCustomTestnetModal = ({
         onConfirm={() => {
           setIsShowModifyRpcModal(false);
           wallet.clearPageStateCache();
-          history.replace({
-            pathname: '/custom-rpc',
+          navigate('/custom-rpc', {
+            replace: true,
             state: {
               chainId: formValues.id,
               rpcUrl: formValues.rpcUrl,

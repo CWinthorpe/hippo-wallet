@@ -2,10 +2,10 @@ import React, { useEffect, useState } from 'react';
 import { Form, Input, Button, Switch } from 'antd';
 import { useTranslation } from 'react-i18next';
 import { useWallet } from 'ui/utils';
-import { PageHeader, Field, Modal, Popup } from 'ui/component';
+import { PageHeader, Field, Popup } from 'ui/component';
 import { INITIAL_OPENAPI_URL } from 'consts';
 import IconArrowRight from 'ui/assets/arrow-right-gray.svg';
-import './style.less';
+import './style.css';
 const OpenApiModal = ({
   visible,
   onFinish,
@@ -46,7 +46,7 @@ const OpenApiModal = ({
   return (
     <Popup
       title={t('Backend Service URL')}
-      visible={visible}
+      open={visible}
       onClose={onCancel}
       className="openapi-modal"
       height={280}

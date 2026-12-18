@@ -7,7 +7,6 @@ import { AccountListSkeleton } from './AccountListSkeleton';
 import { UsedChain } from '@rabby-wallet/rabby-api/dist/types';
 import { isSameAddress, splitNumberByStep, useWallet } from '@/ui/utils';
 import dayjs from 'dayjs';
-import { ReactComponent as RcArrowSVG } from 'ui/assets/ledger/arrow.svg';
 import clsx from 'clsx';
 import { HDManagerStateContext } from './utils';
 import { AliasName } from './AliasName';
@@ -22,9 +21,20 @@ import { InViewport } from './InViewport';
 import { useMemoizedFn } from 'ahooks';
 import { generateAliasName } from '@/utils/account';
 import { copyTextToClipboard } from '@/ui/utils/clipboard';
-import { uniqBy, values } from 'lodash';
+import { uniqBy } from 'lodash';
 import { ReactComponent as IconInfoCC } from '@/ui/assets/address/info-cc.svg';
 const isWin32 = detectClientOS() === 'win32';
+
+// The slots `.AccountList` in index.css styles. `.ant-table`, the scroll
+// header and body, and the scrollbar cell have no slot and keep antd's class.
+const TABLE_CLASS_NAMES = {
+  header: { wrapper: 'account-list-thead', cell: 'account-list-cell' },
+  body: {
+    wrapper: 'account-list-tbody',
+    row: 'account-list-row',
+    cell: 'account-list-cell',
+  },
+};
 
 export interface Account {
   address: string;
@@ -297,6 +307,7 @@ export const AccountList: React.FC<Props> = ({
           isWin32 && 'is-win32',
           hoverEnabled && 'hover-enabled'
         )}
+        classNames={TABLE_CLASS_NAMES}
         onRow={() => ({
           // ignore synthetic moves from rows remounting under a still cursor
           onMouseMove: hoverEnabled
@@ -313,7 +324,7 @@ export const AccountList: React.FC<Props> = ({
         loading={
           !preventLoading && loading
             ? {
-                tip:
+                description:
                   t('page.newAddress.hd.waiting') +
                   (loadNum ? ` - ${loadNum}%` : ''),
               }

@@ -5,7 +5,7 @@ import React, {
   PropsWithChildren,
 } from 'react';
 import { ReactNode } from 'react';
-import { useHistory } from 'react-router-dom';
+import { useNavigate } from 'react-router';
 import IconArrowRight, {
   ReactComponent as RcIconArrowRight,
 } from 'ui/assets/address/right-arrow.svg';
@@ -44,7 +44,10 @@ interface ItemProps extends ComponentPropsWithoutRef<'div'> {
   disabled?: boolean;
 }
 
-export const Item = (props: PropsWithChildren<ItemProps>) => {
+export const Item = React.forwardRef<
+  HTMLDivElement,
+  PropsWithChildren<ItemProps>
+>(function Item(props, ref) {
   const {
     left,
     right,
@@ -64,6 +67,7 @@ export const Item = (props: PropsWithChildren<ItemProps>) => {
 
   return (
     <div
+      ref={ref}
       className={cn(
         styles.item,
         props.disabled && styles.itemDisabled,
@@ -98,7 +102,7 @@ export const Item = (props: PropsWithChildren<ItemProps>) => {
       ) : null}
     </div>
   );
-};
+});
 
 interface BlueHeaderProps extends ComponentPropsWithoutRef<'div'> {
   onBack?: () => void;
@@ -116,15 +120,15 @@ export const BlueHeader = ({
   children,
   ...rest
 }: BlueHeaderProps) => {
-  const history = useHistory();
+  const navigate = useNavigate();
 
   const goBack = React.useCallback(() => {
     if (onBack) {
       onBack();
     } else {
-      history.goBack();
+      navigate(-1);
     }
-  }, [onBack, history]);
+  }, [onBack, navigate]);
 
   const { fixed, className, ...divProps } = rest;
 

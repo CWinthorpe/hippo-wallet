@@ -1,20 +1,20 @@
 import { useWallet } from '@/ui/utils';
 import { useMount } from 'ahooks';
 import React from 'react';
-import { useHistory } from 'react-router-dom';
+import { useNavigate } from 'react-router';
 import SelectAddress from '../SelectAddress';
 import { useNewUserGuideStore } from './hooks/useNewUserGuideStore';
 
 export const NewUserSelectAddress = () => {
   const { store } = useNewUserGuideStore();
 
-  const history = useHistory();
+  const navigate = useNavigate();
 
   const wallet = useWallet();
 
   useMount(async () => {
     if (!store.password) {
-      history.replace('/new-user/guide');
+      navigate('/new-user/guide', { replace: true });
     }
     if (await wallet.isBooted()) {
       window.close();

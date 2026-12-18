@@ -7,7 +7,7 @@ import React, {
 } from 'react';
 import { Alert, Button, Input, Modal, Select, message } from 'antd';
 import { ethers } from 'ethers';
-import { useLocation } from 'react-router-dom';
+import { useLocation } from 'react-router';
 import type { TokenItem } from '@/background/service/openapi';
 import { useCurrentAccount } from '@/ui/hooks/backgroundState/useAccount';
 import { usePopupContainer } from '@/ui/hooks/usePopupContainer';

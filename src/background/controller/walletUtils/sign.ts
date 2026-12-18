@@ -8,6 +8,7 @@ import { t } from 'i18next';
 import { INTERNAL_REQUEST_SESSION } from '@/constant';
 import { decodeFunctionResult, encodeFunctionData } from 'viem';
 import { Abis as TempoAbis, Addresses as TempoAddresses } from 'viem/tempo';
+import type { PendingTxScope } from '@/utils/preExecScope';
 
 export const getRecommendGas = async ({
   gas,
@@ -88,10 +89,17 @@ export const getRecommendNonce = async ({
   from,
   chainId,
   nonceKey,
+  scope,
 }: {
   from: string;
   chainId: number;
   nonceKey?: string | number | bigint;
+  /**
+   * Which local txs the nonce follows besides the chain's count (see
+   * `PendingTxScope`): the sending feature's own txs, `null` for dapp txs
+   * (chain only), or `'all'` for account-wide nonces.
+   */
+  scope: PendingTxScope;
 }) => {
   const chain = findChain({
     id: chainId,
@@ -156,7 +164,9 @@ export const getRecommendNonce = async ({
     },
     chain.serverId
   );
+  // A pending tx of another feature or of a dapp no longer holds the nonce
+  // up, so a dropped one only blocks its own feature.
   const localNonce =
-    (await transactionHistoryService.getNonceByChain(from, chainId)) || 0;
+    transactionHistoryService.getNonceByChain(from, chainId, scope) || 0;
   return `0x${BigNumber.max(onChainNonce, localNonce).toString(16)}`;
 };

@@ -19,15 +19,14 @@ import {
 import QRCode from 'qrcode.react';
 import React, { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Link, useHistory } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router';
 import { ReactComponent as IconBack } from 'ui/assets/back.svg';
 import { ReactComponent as RcIconCopy } from 'ui/assets/icon-copy-1-cc.svg';
 import IconEyeHide from 'ui/assets/icon-eye-hide.svg';
 import IconEye from 'ui/assets/icon-eye.svg';
 import { ReactComponent as RcIconWarning } from 'ui/assets/icon-warning-large.svg';
 import { splitNumberByStep, useWallet } from 'ui/utils';
-import { useSearchParams } from '@/ui/hooks/useSearchParams';
-import './style.less';
+import './style.css';
 import { sortBy } from 'lodash';
 import { EditCustomTestnetModal } from '../CustomTestnet/components/EditTestnetModal';
 import { useThemeMode } from '@/ui/hooks/usePreference';
@@ -69,15 +68,15 @@ const useAccount = () => {
 
 const Receive = () => {
   const wallet = useWallet();
-  const history = useHistory();
+  const navigate = useNavigate();
   const [isShowAccount, setIsShowAccount] = useState(true);
   const [isShowAddTestnetModal, setIsShowAddTestnetModal] = useState(false);
   const { isDarkTheme } = useThemeMode();
 
   const account = useAccount();
-  const qs = useSearchParams();
+  const [searchParams] = useSearchParams();
   const [chainEnum, setChainEnum] = useState<CHAINS_ENUM | undefined>(
-    qs.chain ? (qs.chain as CHAINS_ENUM) : undefined
+    (searchParams.get('chain') || undefined) as CHAINS_ENUM | undefined
   );
   const chain = useMemo(() => findChainByEnum(chainEnum), [chainEnum]);
   const [isShowReceiveModal, setIsShowReceiveModal] = useState(false);
@@ -152,7 +151,7 @@ const Receive = () => {
     const account = await wallet.syncGetCurrentAccount();
 
     if (!account) {
-      history.replace('/');
+      navigate('/', { replace: true });
       return;
     }
   };
@@ -164,7 +163,7 @@ const Receive = () => {
       return;
     }
     const modal = Modal.info({
-      maskClosable: false,
+      mask: { closable: false },
       closable: false,
       className: 'page-receive-modal modal-support-darkmode',
       content: (
@@ -181,7 +180,7 @@ const Receive = () => {
               block
               onClick={() => {
                 modal.destroy();
-                history.goBack();
+                navigate(-1);
               }}
             >
               {t('global.Cancel')}
@@ -212,7 +211,7 @@ const Receive = () => {
           <div
             className="page-nav-left pointer"
             onClick={() => {
-              history.goBack();
+              navigate(-1);
             }}
           >
             <IconBack className="icon-back"></IconBack>
@@ -275,7 +274,7 @@ const Receive = () => {
           <div className="qr-card-header">
             <div className="text-[17px] leading-[20px] font-medium text-r-neutral-title1">
               {t('page.receive.receiveTitle', {
-                token: qs.token || t('global.assets'),
+                token: searchParams.get('token') || t('global.assets'),
               })}
             </div>
           </div>
@@ -343,7 +342,7 @@ const Receive = () => {
             </div>
           </div>
         </div>
-        {qs.isZero ? (
+        {searchParams.get('isZero') ? (
           <footer className="flex justify-center items-center mt-[16px]">
             <button
               type="button"

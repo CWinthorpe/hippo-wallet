@@ -6,12 +6,11 @@ import { SafeTransactionItem } from '@rabby-wallet/gnosis-sdk/dist/api';
 import clsx from 'clsx';
 import { CHAINS_ENUM } from 'consts';
 import { sortBy } from 'lodash';
-import moment from 'moment';
+import dayjs from 'dayjs';
 import React, { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useWallet } from 'ui/utils';
 import { GnosisTransactionQueueList } from './GnosisTransactionQueueList';
-import { UI_TYPE } from '@/constant/ui';
 
 const getTabs = (
   networks: string[],
@@ -39,7 +38,7 @@ const getTabs = (
     res,
     (item) => -(item?.count || 0),
     (item) => {
-      return -moment(item?.txs?.[0]?.submissionDate || 0).valueOf();
+      return -dayjs(item?.txs?.[0]?.submissionDate || 0).valueOf();
     }
   );
 };

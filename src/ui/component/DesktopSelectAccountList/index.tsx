@@ -1,20 +1,18 @@
 import React, { useCallback, useEffect, useMemo, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useHistory, useLocation } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router';
 import { AddressViewer } from 'ui/component';
 import { useRabbyDispatch } from '@/ui/store';
 import clsx from 'clsx';
-import { EVENTS, KEYRING_TYPE } from '@/constant';
+import { KEYRING_TYPE } from '@/constant';
 import { RcIconCopyCC } from '@/ui/assets/desktop/common';
 import { RcIconAddWalletCC, RcIconMoreCC } from '@/ui/assets/desktop/profile';
 import { useCurrentAccount } from '@/ui/hooks/backgroundState/useAccount';
 import { useAccounts } from '@/ui/hooks/useAccounts';
 import { useBrandIcon } from '@/ui/hooks/useBrandIcon';
-import { useEventBusListener } from '@/ui/hooks/useEventBusListener';
 import { IDisplayedAccountWithBalance } from '@/ui/state/accountToDisplay';
 import { useDesktopProfileStore } from '@/ui/state/desktopProfile';
 import { isSameAddress, splitNumberByStep } from '@/ui/utils';
-import { onBackgroundStoreChanged } from '@/ui/utils/broadcastToUI';
 import { obj2query } from '@/ui/utils/url';
 import { isSameAccount } from '@/utils/account';
 import { useMemoizedFn, useMount } from 'ahooks';
@@ -36,7 +34,6 @@ export const DesktopSelectAccountList: React.FC<DesktopSelectAccountListProps> =
   autoCollapse = false,
 }) => {
   const { t } = useTranslation();
-  const history = useHistory();
   const location = useLocation();
   const dispatch = useRabbyDispatch();
   const setAddAddress = useDesktopProfileStore((state) => state.setAddAddress);
@@ -162,7 +159,8 @@ const AccountItem: React.FC<{
   children?: React.ReactNode;
 }> = ({ item, onClick, isSelected, isShowApprovalCount, isPined }) => {
   const dispatch = useRabbyDispatch();
-  const history = useHistory();
+  const navigate = useNavigate();
+  const location = useLocation();
   const addressTypeIcon = useBrandIcon({
     ...item,
   });
@@ -219,14 +217,15 @@ const AccountItem: React.FC<{
                 e.preventDefault();
                 e.stopPropagation();
 
-                history.replace(
-                  `${history.location.pathname}?${obj2query({
+                navigate(
+                  `${location.pathname}?${obj2query({
                     action: 'address-detail',
                     address: item.address,
                     type: item.type,
                     brandName: item.brandName,
                     byImport: item.byImport || '',
-                  })}`
+                  })}`,
+                  { replace: true }
                 );
               }}
             >

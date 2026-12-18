@@ -2,7 +2,7 @@
  * @jest-environment jsdom
  */
 import browser from 'webextension-polyfill';
-import { ga4 } from '@/utils/ga4';
+import { ga4 } from '@/utils/analytics/ga4';
 import { resetUserDataTrackingCache } from '@/utils/user-data-tracking';
 import { getPageViewPath } from '@/ui/utils/ga-event';
 

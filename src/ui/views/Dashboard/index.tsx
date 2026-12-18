@@ -1,12 +1,12 @@
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import ReactMarkdown from 'react-markdown';
-import { useHistory, useLocation } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router';
 
 import { AuthenticationModal, Modal } from 'ui/component';
 import { useRabbyDispatch, useRabbySelector } from 'ui/store';
 import { useWallet } from 'ui/utils';
-import './style.less';
+import './style.css';
 
 import PendingApproval from './components/PendingApproval';
 
@@ -22,7 +22,7 @@ import { useEnterPassphraseModal } from '@/ui/hooks/useEnterPassphraseModal';
 import { useAppVersionStore } from '@/ui/state/appVersion';
 
 const Dashboard = () => {
-  const history = useHistory();
+  const navigate = useNavigate();
   const wallet = useWallet();
   const dispatch = useRabbyDispatch();
   const currentAccount = useCurrentAccount();
@@ -41,7 +41,7 @@ const Dashboard = () => {
   const getCurrentAccount = async () => {
     const account = await dispatch.account.getCurrentAccountAsync();
     if (!account) {
-      history.replace('/no-address');
+      navigate('/no-address', { replace: true });
       return;
     }
   };
@@ -118,8 +118,7 @@ const Dashboard = () => {
             data = await wallet.getMnemonics(password, address);
           },
           onFinished() {
-            history.push({
-              pathname: '/settings/address-backup/mneonics',
+            navigate('/settings/address-backup/mneonics', {
               state: {
                 data: data,
                 goBack: true,
@@ -151,13 +150,12 @@ const Dashboard = () => {
         </div>
       </div>
       <Modal
-        visible={firstNotice && updateContent}
+        open={!!(firstNotice && updateContent)}
         title={t('page.dashboard.home.whatsNew')}
         className="first-notice"
         onCancel={() => {
           afterFirstLogin();
         }}
-        maxHeight="420px"
       >
         <div>
           <p className="mb-12">{version}</p>

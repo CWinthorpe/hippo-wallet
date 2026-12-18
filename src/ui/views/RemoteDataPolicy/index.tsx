@@ -1,6 +1,6 @@
 import React, { ReactNode, useEffect, useMemo, useState } from 'react';
 import { Button, message, Spin, Switch } from 'antd';
-import { useHistory } from 'react-router-dom';
+import { useNavigate } from 'react-router';
 import { PageHeader } from '@/ui/component';
 import { useWallet } from '@/ui/utils';
 import {
@@ -297,7 +297,7 @@ export const RemoteDataPolicyGate = ({ children }: { children: ReactNode }) => {
 
 export const RemoteDataPolicySettings = () => {
   const wallet = useWallet();
-  const history = useHistory();
+  const navigate = useNavigate();
   const [policy, setPolicy] = useState<RemoteDataPolicy>();
 
   useEffect(() => {
@@ -306,7 +306,7 @@ export const RemoteDataPolicySettings = () => {
 
   return (
     <div className="flex h-full flex-col bg-r-neutral-bg-2">
-      <PageHeader forceShowBack onBack={() => history.goBack()}>
+      <PageHeader forceShowBack onBack={() => navigate(-1)}>
         Privacy & Data Sources
       </PageHeader>
       <div className="min-h-0 flex-1 overflow-auto">

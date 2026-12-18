@@ -1,5 +1,10 @@
 import React, { useCallback, useState } from 'react';
-import { useHistory, useLocation } from 'react-router-dom';
+import {
+  Location,
+  NavigateFunction,
+  useNavigate,
+  useLocation,
+} from 'react-router';
 import { Trans, useTranslation } from 'react-i18next';
 import { Input, Form, Spin, Button, Drawer } from 'antd';
 import { useWallet, useWalletRequest } from 'ui/utils';
@@ -15,8 +20,10 @@ import { useMount } from 'ahooks';
 const MINIMUM_PASSWORD_LENGTH = 8;
 
 const CreatePassword = () => {
-  const history = useHistory();
-  const location = useLocation<{ handle: (h: typeof history) => void }>();
+  const navigate = useNavigate();
+  const location = useLocation() as Location<{
+    handle: (h: NavigateFunction) => void;
+  }>;
   const wallet = useWallet();
   const { t } = useTranslation();
   const [form] = Form.useForm();
@@ -32,7 +39,7 @@ const CreatePassword = () => {
   const [run, loading] = useWalletRequest(bootWithPrivacyAgreement, {
     onSuccess() {
       const { handle } = location.state;
-      handle?.(history);
+      handle?.(navigate);
     },
     onError(err) {
       form.setFields([
@@ -46,13 +53,13 @@ const CreatePassword = () => {
 
   const init = async () => {
     if ((await wallet.isBooted()) && !(await wallet.isUnlocked())) {
-      history.replace('/unlock');
+      navigate('/unlock', { replace: true });
       return;
     }
 
     const currentAccount = await wallet.getCurrentAccount();
     if ((await wallet.isBooted()) && !currentAccount) {
-      history.replace('/no-address');
+      navigate('/no-address', { replace: true });
       return;
     }
   };
@@ -87,7 +94,7 @@ const CreatePassword = () => {
   });
 
   return (
-    <Spin spinning={loading} wrapperClassName={styles.spin} size="large">
+    <Spin spinning={loading} classNames={{ root: styles.spin }} size="large">
       <div className="rabby-container h-full bg-r-neutral-card2">
         <Form
           className="h-full"
@@ -220,9 +227,9 @@ const CreatePassword = () => {
       <Drawer
         placement="bottom"
         width={'100%'}
-        visible={visible}
+        open={visible}
         onClose={toggleVisible}
-        className={clsx(styles.touDrawer, 'is-support-darkmode')}
+        rootClassName={clsx(styles.touDrawer, 'is-support-darkmode')}
         contentWrapperStyle={{
           boxShadow: '0px -12px 20px rgba(82, 86, 115, 0.1)',
           borderRadius: '16px 16px 0px 0',

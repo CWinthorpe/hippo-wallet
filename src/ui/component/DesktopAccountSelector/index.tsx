@@ -1,5 +1,5 @@
 import { Account } from '@/background/service/preference';
-import { KEYRING_CLASS, KEYRING_TYPE } from '@/constant';
+import { KEYRING_TYPE } from '@/constant';
 import { ReactComponent as RcArrowDownSVG } from '@/ui/assets/dashboard/arrow-down-cc.svg';
 import { RcIconCopyCC } from '@/ui/assets/desktop/common';
 import { RcIconAddWalletCC } from '@/ui/assets/desktop/profile';
@@ -7,8 +7,8 @@ import { useAccounts } from '@/ui/hooks/useAccounts';
 import { useBrandIcon } from '@/ui/hooks/useBrandIcon';
 import { IDisplayedAccountWithBalance } from '@/ui/state/accountToDisplay';
 import { useDesktopProfileStore } from '@/ui/state/desktopProfile';
-import { useRabbyDispatch, useRabbySelector } from '@/ui/store';
-import { formatUsdValue, splitNumberByStep, useAlias } from '@/ui/utils';
+import { useRabbyDispatch } from '@/ui/store';
+import { splitNumberByStep, useAlias } from '@/ui/utils';
 import { isSameAccount, isSupportSmallSwapAccount } from '@/utils/account';
 import { useMemoizedFn, useMount } from 'ahooks';
 import { Popover, Tooltip } from 'antd';
@@ -20,7 +20,7 @@ import { useTranslation } from 'react-i18next';
 import { Virtuoso, VirtuosoHandle } from 'react-virtuoso';
 import { AddressViewer } from 'ui/component';
 import { CopyChecked } from '../CopyChecked';
-import './styles.less';
+import './styles.css';
 
 interface DesktopAccountSelectorProps {
   value?: Account | null;
@@ -65,8 +65,13 @@ export const DesktopAccountSelector: React.FC<DesktopAccountSelectorProps> = ({
     <>
       <Popover
         placement="bottomRight"
+        arrow={false}
         trigger={['hover']}
-        overlayClassName={'desktop-account-selector-popover'}
+        classNames={{
+          root: 'desktop-account-selector-popover',
+          container: 'desktop-account-selector-popover-container',
+          content: 'p-0',
+        }}
         content={
           <AccountList
             scene={scene}
@@ -77,14 +82,14 @@ export const DesktopAccountSelector: React.FC<DesktopAccountSelectorProps> = ({
             }}
           />
         }
-        visible={disabled ? false : isOpen}
-        onVisibleChange={(visible) => {
+        open={disabled ? false : isOpen}
+        onOpenChange={(visible) => {
           if (disabled) {
             return;
           }
           setIsOpen(visible);
         }}
-        destroyTooltipOnHide
+        destroyOnHidden
       >
         <div
           aria-disabled={disabled}
@@ -294,7 +299,7 @@ const AccountItem: React.FC<{
   });
 
   return (
-    <Tooltip title={tips} overlayClassName="rectangle">
+    <Tooltip title={tips}>
       <div className={clsx(!isLast ? 'pb-[12px]' : '', 'group min-h-[1px]')}>
         <div
           className={cn(

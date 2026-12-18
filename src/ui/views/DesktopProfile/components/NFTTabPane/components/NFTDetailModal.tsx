@@ -23,7 +23,7 @@ export const NFTDetailModal: React.FC<NFTDetailModalProps> = ({
       title={nft?.name || 'NFT'}
       footer={null}
       width={520}
-      destroyOnClose
+      destroyOnHidden
     >
       <div className="flex gap-[16px]">
         <NFTAvatar

@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Input, Form, message } from 'antd';
-import { useHistory } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router';
 import { Trans, useTranslation } from 'react-i18next';
 import styles from './ImportPrivateKey.module.css';
 import { KEYRING_CLASS, KEYRING_TYPE } from 'consts';
@@ -13,7 +13,6 @@ import clsx from 'clsx';
 import { useRepeatImportConfirm } from '../utils/useRepeatImportConfirm';
 import { safeJSONParse } from '@/utils';
 import { UI_TYPE } from '@/constant/ui';
-import qs from 'qs';
 import { useDesktopProfileStore } from '@/ui/state/desktopProfile';
 
 const ImportPrivateKey: React.FC<{
@@ -21,7 +20,8 @@ const ImportPrivateKey: React.FC<{
   onBack?(): void;
   onNavigate?(type: string, state?: Record<string, any>): void;
 }> = ({ isInModal, onBack, onNavigate }) => {
-  const history = useHistory();
+  const navigate = useNavigate();
+  const location = useLocation();
   const wallet = useWallet();
   const [form] = Form.useForm();
   const { t } = useTranslation();
@@ -47,8 +47,8 @@ const ImportPrivateKey: React.FC<{
           importedLength: importedAccountsLength,
         });
       } else {
-        history.replace({
-          pathname: '/popup/import/success',
+        navigate('/popup/import/success', {
+          replace: true,
           state: {
             accounts: successShowAccounts,
             title: t('page.newAddress.addressImported'),
@@ -88,7 +88,7 @@ const ImportPrivateKey: React.FC<{
       setImportedAccountsLength(importedAccounts.length);
       if (await wallet.hasPageStateCache()) {
         const cache = await wallet.getPageStateCache();
-        if (cache && cache.path === history.location.pathname) {
+        if (cache && cache.path === location.pathname) {
           form.setFieldsValue(cache.states);
         }
       }
@@ -127,10 +127,10 @@ const ImportPrivateKey: React.FC<{
             onBack();
             return;
           }
-          if (history.length > 1) {
-            history.goBack();
+          if (window.history.length > 1) {
+            navigate(-1);
           } else {
-            history.replace('/');
+            navigate('/', { replace: true });
           }
         }}
         backDisabled={false}
@@ -139,10 +139,10 @@ const ImportPrivateKey: React.FC<{
           onBack={() => {
             if (isInModal) {
               setAddAddress({ visible: false, importType: '' });
-            } else if (history.length > 1) {
-              history.goBack();
+            } else if (window.history.length > 1) {
+              navigate(-1);
             } else {
-              history.replace('/');
+              navigate('/', { replace: true });
             }
           }}
         >
@@ -216,7 +216,7 @@ const ImportPrivateKey: React.FC<{
                         if (UI_TYPE.isDesktop) {
                           onNavigate?.('json');
                         } else {
-                          history.push('/import/json');
+                          navigate('/import/json');
                         }
                       }}
                     >

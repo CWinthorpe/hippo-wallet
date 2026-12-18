@@ -1,4 +1,4 @@
-import { Spin, message } from 'antd';
+import { message } from 'antd';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -11,13 +11,13 @@ import { copyTextToClipboard } from '@/ui/utils/clipboard';
 import { findChainByEnum } from '@/utils/chain';
 import clsx from 'clsx';
 import { cn } from '@/ui/utils/cn';
-import { EIP7702Delegated } from '../../DesktopProfile/components/ApprovalsTabPane/useEIP7702Approvals';
+import { EIP7702Delegated } from '@/ui/utils/approvals/eip7702';
 import { CheckboxV2 } from '@/ui/component/CheckboxV2';
 import { EIP7702SupportedChainsPopup } from './EIP7702SupportedChainsPopup';
 import { EmptyState } from './EmptyState';
 import { ReactComponent as RcIconWarningCC } from '@/ui/assets/warning-cc.svg';
 import { useCurrentAccount } from '@/ui/hooks/backgroundState/useAccount';
-import { KEYRING_CLASS, KEYRING_TYPE } from '@/constant';
+import { KEYRING_TYPE } from '@/constant';
 import { SkeletonLoading } from './SkeletonLoading';
 
 type EIP7702PanelProps = {
@@ -25,7 +25,6 @@ type EIP7702PanelProps = {
   rows: EIP7702Delegated[];
   selectedRows: EIP7702Delegated[];
   setSelectedRows: React.Dispatch<React.SetStateAction<EIP7702Delegated[]>>;
-  searchKw: string;
   onOpenAddress: (chainServerId: string | undefined, address: string) => void;
 };
 
@@ -34,7 +33,6 @@ export const EIP7702Panel: React.FC<EIP7702PanelProps> = ({
   rows,
   selectedRows,
   setSelectedRows,
-  searchKw,
   onOpenAddress,
 }) => {
   const { t } = useTranslation();
@@ -128,7 +126,7 @@ export const EIP7702Panel: React.FC<EIP7702PanelProps> = ({
                       chain={chain}
                       key={chain}
                       tooltipProps={{
-                        visible: false,
+                        open: false,
                       }}
                       innerClassName="w-[18px] h-[18px]"
                     />
@@ -217,11 +215,7 @@ export const EIP7702Panel: React.FC<EIP7702PanelProps> = ({
             })
           ) : (
             <EmptyState
-              text={
-                searchKw
-                  ? t('page.manageApprovals.EIP7702Panel.notMatched')
-                  : t('page.manageApprovals.EIP7702Panel.noApprovals')
-              }
+              text={t('page.manageApprovals.EIP7702Panel.noApprovals')}
             />
           )}
         </div>

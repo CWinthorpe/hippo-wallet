@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Input, Form } from 'antd';
-import { useHistory } from 'react-router-dom';
+import { useNavigate } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { Navbar, StrayPageWithButton } from 'ui/component';
 import { ReactComponent as RcUploader } from '@/ui/assets/uploader.svg';
@@ -46,7 +46,7 @@ const ImportJson: React.FC<{
   onBack?(): void;
   onNavigate?(type: string, state?: Record<string, any>): void;
 }> = ({ isInModal, onNavigate, onBack }) => {
-  const history = useHistory();
+  const navigate = useNavigate();
   const [form] = Form.useForm();
   const wallet = useWallet();
   const [isUpload, setUpload] = useState(false);
@@ -64,8 +64,8 @@ const ImportJson: React.FC<{
         });
         return;
       }
-      history.replace({
-        pathname: '/popup/import/success',
+      navigate('/popup/import/success', {
+        replace: true,
         state: {
           accounts,
           title: t('page.newAddress.addressImported'),
@@ -106,10 +106,10 @@ const ImportJson: React.FC<{
             onBack();
             return;
           }
-          if (history.length > 1) {
-            history.goBack();
+          if (window.history.length > 1) {
+            navigate(-1);
           } else {
-            history.replace('/');
+            navigate('/', { replace: true });
           }
         }}
         desc={t('page.newAddress.keystore.description')}

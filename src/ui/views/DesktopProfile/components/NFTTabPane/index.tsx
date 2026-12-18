@@ -2,12 +2,11 @@ import { useCurrentAccount } from '@/ui/hooks/backgroundState/useAccount';
 import { useNFTCollections } from '@/ui/hooks/useNFTCollections';
 import { CollectionList, NFTItem } from '@rabby-wallet/rabby-api/dist/types';
 import { Skeleton, Switch } from 'antd';
-import clsx from 'clsx';
 import { omit, range } from 'lodash';
 import React from 'react';
 import { NFTCardItem } from './components/NFTCardItem';
 import { NFTDetailModal } from './components/NFTDetailModal';
-import { useHistory } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router';
 import { useListenTxReload } from '../../hooks/useListenTxReload';
 import { useTranslation } from 'react-i18next';
 import { EmptyIcon } from '../TokensTabPane/TokenListEmpty';
@@ -16,7 +15,8 @@ export const NFTTabPane: React.FC<{ selectChainId?: string }> = ({
   selectChainId,
 }) => {
   const { t } = useTranslation();
-  const history = useHistory();
+  const navigate = useNavigate();
+  const location = useLocation();
   const currentAccount = useCurrentAccount();
   const [isAll, setIsAll] = React.useState(false);
   const [current, setCurrent] = React.useState<{
@@ -52,8 +52,20 @@ export const NFTTabPane: React.FC<{ selectChainId?: string }> = ({
     <div className="py-[16px] px-[20px]">
       {loading ? (
         <div className="flex items-center justify-between mb-[16px]">
-          <Skeleton.Input className="w-[100px] h-[30px] rounded-[4px]" active />
-          <Skeleton.Input className="w-[198px] h-[30px] rounded-[4px]" active />
+          <Skeleton.Input
+            classNames={{
+              root: 'w-[100px] h-[30px] rounded-[4px]',
+              content: 'w-[100px] h-[30px] rounded-[4px]',
+            }}
+            active
+          />
+          <Skeleton.Input
+            classNames={{
+              root: 'w-[198px] h-[30px] rounded-[4px]',
+              content: 'w-[198px] h-[30px] rounded-[4px]',
+            }}
+            active
+          />
         </div>
       ) : (
         <header className="flex items-center justify-between mb-[16px]">
@@ -77,7 +89,10 @@ export const NFTTabPane: React.FC<{ selectChainId?: string }> = ({
             range(10).map((item) => (
               <Skeleton.Input
                 key={item}
-                className="w-[198px] h-[220px] rounded-[4px]"
+                classNames={{
+                  root: 'w-[198px] h-[220px] rounded-[4px]',
+                  content: 'w-[198px] h-[220px] rounded-[4px]',
+                }}
                 active
               />
             ))
@@ -101,7 +116,7 @@ export const NFTTabPane: React.FC<{ selectChainId?: string }> = ({
       </main>
 
       <NFTDetailModal
-        visible={!!current}
+        open={!!current}
         nft={current?.nft}
         collection={current?.collection}
         onCancel={() => setCurrent(undefined)}
@@ -111,7 +126,9 @@ export const NFTTabPane: React.FC<{ selectChainId?: string }> = ({
           query.set('nftItem', encodeURIComponent(JSON.stringify(current.nft)));
           query.set('action', 'send');
           query.set('sendPageType', 'sendNft');
-          history.replace(`${history.location.pathname}?${query.toString()}`);
+          navigate(`${location.pathname}?${query.toString()}`, {
+            replace: true,
+          });
           setCurrent(undefined);
         }}
       />
