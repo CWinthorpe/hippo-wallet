@@ -763,7 +763,7 @@ exports[`popup page: lists, detail, selection and revoke hand-off 1`] = `
     "Protocol matic 43 approvalsRisk alert 4",
     "Protocol eth 45 approvalsRisk alert 4",
   ],
-  "eip7702": "Supported Chains+45Delegated Address0xababab...ababab0xababab...ababab",
+  "eip7702": "Supported Chains+51Delegated Address0xababab...ababab0xababab...ababab",
   "eip7702Tab": "EIP-7702 (2)",
   "partialDetail": "Protocol matic 4Risk alert 4All Approvals3Contract Address0x8e56af...abe098Approved Assets Amount & BalanceSelect AllT2Unlimited916.69T6Unlimited482.34T20Unlimited9.72Confirm",
   "revokeButton": "Revoke (19)",
