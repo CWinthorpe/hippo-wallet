@@ -213,7 +213,7 @@ describe('private-build privacy invariants', () => {
       expect(fs.existsSync(path.join(root, removedPath))).toBe(false);
     }
 
-    const routes = read('src/ui/views/MainRoute.tsx');
+    const routes = read('src/ui/router/routes.tsx');
     const walletController = read('src/background/controller/wallet.ts');
     for (const removedRoute of [
       '/bridge',
@@ -256,7 +256,7 @@ describe('private-build privacy invariants', () => {
   });
 
   test('ships the consent gate and one-destination replacement paths', () => {
-    const app = read('src/ui/views/index.tsx');
+    const app = read('src/ui/router/index.tsx');
     const policy = read('src/background/service/remoteDataPolicy.ts');
     const rpc = read('src/background/service/rpc.ts');
     const cowSwap = read('src/background/service/cowSwap.ts');

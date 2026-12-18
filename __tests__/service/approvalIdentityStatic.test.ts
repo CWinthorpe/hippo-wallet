@@ -302,7 +302,7 @@ describe('approval identity static constraints', () => {
     const wc = read(path.join(SRC_ROOT, 'ui/views/WalletConnect/index.tsx'));
 
     // 1. The menu item forwards approvalId (desktop onNavigate + popup route state).
-    const mobileItem = /connect-mobile-wallet[\s\S]*?onNavigate\?\.\('mobile-wallets', \{ approvalId \}\)[\s\S]*?pathname: '\/add-address\/mobile-wallets',\s*state: \{ approvalId \}/.test(
+    const mobileItem = /connect-mobile-wallet[\s\S]*?onNavigate\?\.\('mobile-wallets', \{ approvalId \}\)[\s\S]*?navigate\('\/add-address\/mobile-wallets', \{\s*state: \{ approvalId \}/.test(
       options
     );
     expect(mobileItem).toBe(true);
@@ -329,10 +329,10 @@ describe('approval identity static constraints', () => {
     // ported; their scoped CSS must stay out even when upstream keeps editing
     // the same global stylesheets.
     const settingsStyle = read(
-      path.join(SRC_ROOT, 'ui/views/Dashboard/components/Settings/style.less')
+      path.join(SRC_ROOT, 'ui/views/Dashboard/components/Settings/style.css')
     );
     const antdOverwrite = read(
-      path.join(SRC_ROOT, 'ui/style/antd-overwrite.less')
+      path.join(SRC_ROOT, 'ui/style/antd-overwrite.css')
     );
     expect(settingsStyle).not.toMatch(
       /extension-update-card|extension-update-dialog/

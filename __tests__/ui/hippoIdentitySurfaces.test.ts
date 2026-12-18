@@ -30,9 +30,9 @@ describe('Rabby mobile/social identity surfaces removed', () => {
     expect(exists('src/ui/assets/sync-to-mobile')).toBe(false);
     expect(exists('src/constant/download.ts')).toBe(false);
 
-    const mainRoute = readSource('src/ui/views/MainRoute.tsx');
+    const mainRoute = readSource('src/ui/router/routes.tsx');
     expect(mainRoute).not.toContain('SyncToMobile');
-    expect(mainRoute).not.toContain('path="/sync"');
+    expect(mainRoute).not.toContain("path: '/sync'");
   });
 
   test('Settings and Dashboard no longer expose the mobile-sync entry', () => {
@@ -58,7 +58,7 @@ describe('Rabby mobile/social identity surfaces removed', () => {
 
   test('no Rabby app-store or social destination remains in UI sources', () => {
     for (const relative of [
-      'src/ui/views/MainRoute.tsx',
+      'src/ui/router/routes.tsx',
       'src/ui/views/Dashboard/components/Settings/index.tsx',
       'src/ui/views/Dashboard/components/DashboardPanel/index.tsx',
     ]) {

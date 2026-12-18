@@ -18,6 +18,20 @@ jest.mock('@/ui/utils/sendTransaction', () => ({
   sendTransaction: jest.fn(),
 }));
 
+// Hippo ships no Gas Account store; keep the upstream signing-request shape
+// (sig/accountId) deterministic for the queue assertions.
+jest.mock('@/ui/views/GasAccount/hooks', () => ({
+  ...jest.requireActual('@/ui/views/GasAccount/hooks'),
+  useGasAccountSign: () => ({
+    sig: 'gas-sig',
+    accountId: 'gas-id',
+    account: undefined,
+    pendingHardwareAccount: undefined,
+    autoLoginAccount: undefined,
+    accountsWithGasAccountBalance: [],
+  }),
+}));
+
 /* eslint-disable @typescript-eslint/no-var-requires */
 const { FailedCode, sendTransaction } = require('@/ui/utils/sendTransaction');
 const { markParentForAssetItemSpender } = require('@/utils/approval');
@@ -300,10 +314,6 @@ beforeEach(() => {
     removeEventListener() {},
   };
 
-  /* eslint-disable @typescript-eslint/no-var-requires */
-  const { useGasAccountStore } = require('@/ui/state/gasAccount');
-  /* eslint-enable @typescript-eslint/no-var-requires */
-  useGasAccountStore.setState({ sig: 'gas-sig', accountId: 'gas-id' });
 });
 
 afterEach(() => {

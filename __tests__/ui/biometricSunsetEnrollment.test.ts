@@ -65,8 +65,9 @@ jest.mock('react-i18next', () => ({
   useTranslation: () => ({ t: (key: string) => key }),
 }));
 
-jest.mock('react-router-dom', () => ({
+jest.mock('react-router', () => ({
   useLocation: () => ({ search: '' }),
+  useSearchParams: () => [new URLSearchParams(), () => undefined],
 }));
 
 jest.mock('@/ui/assets/unlock/background.svg', () => ({

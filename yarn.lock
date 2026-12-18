@@ -4508,16 +4508,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@opensea/seaport-js@npm:4.0.5":
-  version: 4.0.5
-  resolution: "@opensea/seaport-js@npm:4.0.5"
-  dependencies:
-    ethers: "npm:^6.9.0"
-    merkletreejs: "npm:^0.5.0"
-  checksum: 10c0/c88e4bbb518bfaa9010c4eb74255b8a5b641dc865bb09608ee7eb924d7c471ddcb9f09ded10f4ac7cf676714894f4eac6f1279ce3082031a36ef4e30a018c360
-  languageName: node
-  linkType: hard
-
 "@peculiar/asn1-schema@npm:^2.3.13":
   version: 2.6.0
   resolution: "@peculiar/asn1-schema@npm:2.6.0"
@@ -10568,13 +10558,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"buffer-reverse@npm:^1.0.1":
-  version: 1.0.1
-  resolution: "buffer-reverse@npm:1.0.1"
-  checksum: 10c0/72f05072a72dc1ec0574693b8358e6d3882abe8d0a7daa875ed145b360d68ea3b95eb1b5fd435bf1f38a80d85021ecdf670bbb57694926cc1a02ea56cbbf4468
-  languageName: node
-  linkType: hard
-
 "buffer-xor@npm:^1.0.3":
   version: 1.0.3
   resolution: "buffer-xor@npm:1.0.3"
@@ -13236,7 +13219,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"ethers@npm:^6.13.4, ethers@npm:^6.9.0":
+"ethers@npm:^6.13.4":
   version: 6.16.0
   resolution: "ethers@npm:6.16.0"
   dependencies:
@@ -14351,7 +14334,6 @@ __metadata:
     "@onekeyfe/hd-core": "npm:1.2.7"
     "@onekeyfe/hd-shared": "npm:1.2.7"
     "@onekeyfe/hd-web-sdk": "npm:1.2.7"
-    "@opensea/seaport-js": "npm:4.0.5"
     "@pmmmwh/react-refresh-webpack-plugin": "npm:0.6.2"
     "@rabby-wallet/eth-coinbase-keyring": "npm:0.0.0-beta.8"
     "@rabby-wallet/eth-hd-keyring": "npm:4.3.7"
@@ -16916,17 +16898,6 @@ __metadata:
   version: 1.4.1
   resolution: "merge2@npm:1.4.1"
   checksum: 10c0/254a8a4605b58f450308fc474c82ac9a094848081bf4c06778200207820e5193726dc563a0d2c16468810516a5c97d9d3ea0ca6585d23c58ccfff2403e8dbbeb
-  languageName: node
-  linkType: hard
-
-"merkletreejs@npm:^0.5.0":
-  version: 0.5.2
-  resolution: "merkletreejs@npm:0.5.2"
-  dependencies:
-    buffer-reverse: "npm:^1.0.1"
-    crypto-js: "npm:^4.2.0"
-    treeify: "npm:^1.1.0"
-  checksum: 10c0/c698a7e91965ca73e61077c03d65dd71f798a6ca822135d1f02e28a59f12e5f126f3b2b60c3a2003390c785282c91b6f71ad0e59c9f35346c2203283fc853088
   languageName: node
   linkType: hard
 
@@ -21190,13 +21161,6 @@ __metadata:
   peerDependencies:
     tslib: 2
   checksum: 10c0/079f0f0163b68ee2eedc65cab1de6fb121487eba9ae135c106a8bc5e4ab7906ae0b57d86016e4a7da8c0ee906da1eae8c6a1490cd6e2a5e5ccbca321e1f959ca
-  languageName: node
-  linkType: hard
-
-"treeify@npm:^1.1.0":
-  version: 1.1.0
-  resolution: "treeify@npm:1.1.0"
-  checksum: 10c0/2f0dea9e89328b8a42296a3963d341ab19897a05b723d6b0bced6b28701a340d2a7b03241aef807844198e46009aaf3755139274eb082cfce6fdc1935cbd69dd
   languageName: node
   linkType: hard
 
