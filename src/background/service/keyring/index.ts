@@ -1,6 +1,10 @@
 /// fork from https://github.com/MetaMask/KeyringController/blob/master/index.js
 
 import { EventEmitter } from 'events';
+import {
+  HIPPO_WALLET_ICON_DATA_URI,
+  HIPPO_WALLET_NAME,
+} from '@/constant/hippo-brand';
 import { stripHexPrefix } from '@ethereumjs/util';
 import * as bip39 from '@scure/bip39';
 import { wordlist } from '@scure/bip39/wordlists/english';
@@ -1316,6 +1320,8 @@ export class KeyringService extends EventEmitter {
           }
           const uri = coinbaseKeyring.connect({
             address,
+            appName: HIPPO_WALLET_NAME,
+            appIcon: HIPPO_WALLET_ICON_DATA_URI,
           });
 
           eventBus.emit(EVENTS.broadcastToUI, {

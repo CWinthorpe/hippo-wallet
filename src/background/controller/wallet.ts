@@ -7,6 +7,10 @@ import {
 import { ethErrors } from 'eth-rpc-errors';
 import { SignTypedDataVersion, TypedDataUtils } from '@metamask/eth-sig-util';
 import { KEYRING_IMPORT_EXPIRED } from '@/constant/message';
+import {
+  HIPPO_WALLET_ICON_DATA_URI,
+  HIPPO_WALLET_NAME,
+} from '@/constant/hippo-brand';
 import { ethers, Contract } from 'ethers';
 import { groupBy, isEqual, last, omit, pick, sortBy, uniq } from 'lodash';
 import abiCoder, { AbiCoder } from 'web3-eth-abi';
@@ -5177,6 +5181,8 @@ export class WalletController extends BaseController {
           }
           const uri = keyring.connect({
             address,
+            appName: HIPPO_WALLET_NAME,
+            appIcon: HIPPO_WALLET_ICON_DATA_URI,
           });
 
           eventBus.emit(EVENTS.broadcastToUI, {
@@ -5208,7 +5214,10 @@ export class WalletController extends BaseController {
       });
     }
 
-    const uri = await keyring.connect();
+    const uri = await keyring.connect({
+      appName: HIPPO_WALLET_NAME,
+      appIcon: HIPPO_WALLET_ICON_DATA_URI,
+    });
 
     this._currentCoinbaseStashId = stashId;
     return { uri };
