@@ -1,7 +1,13 @@
 {
-  "$$onekeyAppStorage": ["^@onekeyfe/hd-web-sdk$"],
-  "$onekey": ["^@onekeyfe/hd-web-sdk$"],
-  "ASYNC_VALIDATOR_NO_WARNING": ["^@rc-component/async-validator$"],
+  "$$onekeyAppStorage": [
+    "^@onekeyfe/hd-web-sdk$"
+  ],
+  "$onekey": [
+    "^@onekeyfe/hd-web-sdk$"
+  ],
+  "ASYNC_VALIDATOR_NO_WARNING": [
+    "^@rc-component/async-validator$"
+  ],
   "AbortController": [
     "^@ledgerhq/device-management-kit$",
     "^@ledgerhq/device-transport-kit-web-hid$",
@@ -23,7 +29,10 @@
     "^viem$",
     "^xstate$"
   ],
-  "AnimationEvent": ["^@rc-component/motion$", "^react-dom$"],
+  "AnimationEvent": [
+    "^@rc-component/motion$",
+    "^react-dom$"
+  ],
   "AsyncIterator": [
     "^@opensea/seaport-js > tslib$",
     "^gridplus-sdk > tslib$",
@@ -46,8 +55,14 @@
     "^react-idle-timer$",
     "^stream-http$"
   ],
-  "BlobBuilder": ["^@onekeyfe/hd-web-sdk$", "^jszip$"],
-  "BroadcastChannel": ["^dexie$", "^react-idle-timer$"],
+  "BlobBuilder": [
+    "^@onekeyfe/hd-web-sdk$",
+    "^jszip$"
+  ],
+  "BroadcastChannel": [
+    "^dexie$",
+    "^react-idle-timer$"
+  ],
   "Buffer": [
     "^@chainsafe/ssz$",
     "^@coinbase/wallet-sdk > bn\\.js$",
@@ -171,21 +186,42 @@
     "^web3-utils > bn\\.js$",
     "^web3-utils$"
   ],
-  "CSS": ["^@zumer/snapdom$"],
-  "CSSINJS_STATISTIC": ["^@ant-design/cssinjs-utils$"],
-  "CSSRule": ["^@zumer/snapdom$"],
-  "Calldata": ["^gridplus-sdk$"],
-  "ClipboardItem": ["^antd$"],
-  "CompositionEvent": ["^react-dom$"],
-  "Constants": ["^gridplus-sdk$"],
-  "CryptoKey": ["^@metamask/browser-passworder$", "^dexie$"],
+  "CSS": [
+    "^@zumer/snapdom$"
+  ],
+  "CSSINJS_STATISTIC": [
+    "^@ant-design/cssinjs-utils$"
+  ],
+  "CSSRule": [
+    "^@zumer/snapdom$"
+  ],
+  "Calldata": [
+    "^gridplus-sdk$"
+  ],
+  "ClipboardItem": [
+    "^antd$"
+  ],
+  "CompositionEvent": [
+    "^react-dom$"
+  ],
+  "Constants": [
+    "^gridplus-sdk$"
+  ],
+  "CryptoKey": [
+    "^@metamask/browser-passworder$",
+    "^dexie$"
+  ],
   "CustomEvent": [
     "^@rabby-wallet/page-provider$",
     "^@sentry/utils$",
     "^dexie$"
   ],
-  "DEBUG_LOGGER_STORAGE_KEY": ["^@onekeyfe/hd-web-sdk$"],
-  "DOMError": ["^@sentry/core$"],
+  "DEBUG_LOGGER_STORAGE_KEY": [
+    "^@onekeyfe/hd-web-sdk$"
+  ],
+  "DOMError": [
+    "^@sentry/core$"
+  ],
   "DOMException": [
     "^@imkey/web3-provider$",
     "^@ledgerhq/device-transport-kit-web-hid$",
@@ -195,10 +231,19 @@
     "^p-timeout$",
     "^react-router$"
   ],
-  "DOMMatrix": ["^@zumer/snapdom$"],
-  "DOMRectReadOnly": ["^resize-observer-polyfill$"],
-  "DO_NOT_EXPORT_CRC": ["^crc-32$"],
-  "Deno": ["^@bufbuild/protobuf$", "^@tanstack/query-core$"],
+  "DOMMatrix": [
+    "^@zumer/snapdom$"
+  ],
+  "DOMRectReadOnly": [
+    "^resize-observer-polyfill$"
+  ],
+  "DO_NOT_EXPORT_CRC": [
+    "^crc-32$"
+  ],
+  "Deno": [
+    "^@bufbuild/protobuf$",
+    "^@tanstack/query-core$"
+  ],
   "Document": [
     "^@dnd-kit/core > @dnd-kit/utilities$",
     "^@dnd-kit/sortable > @dnd-kit/utilities$",
@@ -206,7 +251,9 @@
     "^@zumer/snapdom$",
     "^antd$"
   ],
-  "EdgeRuntime": ["^@sentry/core$"],
+  "EdgeRuntime": [
+    "^@sentry/core$"
+  ],
   "Element": [
     "^@rc-component/table$",
     "^@rc-component/util$",
@@ -218,7 +265,9 @@
     "^react-resize-detector$",
     "^resize-observer-polyfill$"
   ],
-  "ErrorEvent": ["^@sentry/core$"],
+  "ErrorEvent": [
+    "^@sentry/core$"
+  ],
   "Event": [
     "^@opensea/seaport-js > ethers$",
     "^@rabby-wallet/page-provider$",
@@ -226,13 +275,31 @@
     "^@sentry/utils$",
     "^gridplus-sdk > ethers$"
   ],
-  "File": ["^@zumer/snapdom$", "^dexie$", "^zod$"],
-  "FileList": ["^dexie$"],
-  "FileReader": ["^@onekeyfe/hd-web-sdk$", "^@zumer/snapdom$", "^jszip$"],
-  "FileSystemDirectoryHandle": ["^dexie$"],
-  "FileSystemFileHandle": ["^dexie$"],
-  "Float8Array": ["^dexie$"],
-  "FontFace": ["^@zumer/snapdom$"],
+  "File": [
+    "^@zumer/snapdom$",
+    "^dexie$",
+    "^zod$"
+  ],
+  "FileList": [
+    "^dexie$"
+  ],
+  "FileReader": [
+    "^@onekeyfe/hd-web-sdk$",
+    "^@zumer/snapdom$",
+    "^jszip$"
+  ],
+  "FileSystemDirectoryHandle": [
+    "^dexie$"
+  ],
+  "FileSystemFileHandle": [
+    "^dexie$"
+  ],
+  "Float8Array": [
+    "^dexie$"
+  ],
+  "FontFace": [
+    "^@zumer/snapdom$"
+  ],
   "FormData": [
     "^@ledgerhq/device-management-kit$",
     "^@onekeyfe/hd-core > axios$",
@@ -242,9 +309,15 @@
     "^form-data$",
     "^react-router$"
   ],
-  "HTMLBodyElement": ["^@rc-component/trigger$"],
-  "HTMLCanvasElement": ["^@zumer/snapdom$"],
-  "HTMLDocument": ["^react-resize-detector$"],
+  "HTMLBodyElement": [
+    "^@rc-component/trigger$"
+  ],
+  "HTMLCanvasElement": [
+    "^@zumer/snapdom$"
+  ],
+  "HTMLDocument": [
+    "^react-resize-detector$"
+  ],
   "HTMLElement": [
     "^@dnd-kit/core > @dnd-kit/utilities$",
     "^@dnd-kit/sortable > @dnd-kit/utilities$",
@@ -259,19 +332,40 @@
     "^object-inspect$",
     "^react-router$"
   ],
-  "HTMLEmbedElement": ["^@zumer/snapdom$"],
-  "HTMLHtmlElement": ["^@rc-component/trigger$"],
-  "HTMLIFrameElement": ["^@zumer/snapdom$", "^react-dom$", "^style-loader$"],
-  "HTMLImageElement": ["^@zumer/snapdom$", "^@zxing/browser$"],
-  "HTMLInputElement": ["^@rc-component/util$", "^@zumer/snapdom$"],
-  "HTMLObjectElement": ["^@zumer/snapdom$"],
-  "HTMLSelectElement": ["^@zumer/snapdom$"],
+  "HTMLEmbedElement": [
+    "^@zumer/snapdom$"
+  ],
+  "HTMLHtmlElement": [
+    "^@rc-component/trigger$"
+  ],
+  "HTMLIFrameElement": [
+    "^@zumer/snapdom$",
+    "^react-dom$",
+    "^style-loader$"
+  ],
+  "HTMLImageElement": [
+    "^@zumer/snapdom$",
+    "^@zxing/browser$"
+  ],
+  "HTMLInputElement": [
+    "^@rc-component/util$",
+    "^@zumer/snapdom$"
+  ],
+  "HTMLObjectElement": [
+    "^@zumer/snapdom$"
+  ],
+  "HTMLSelectElement": [
+    "^@zumer/snapdom$"
+  ],
   "HTMLTextAreaElement": [
     "^@rc-component/select$",
     "^@rc-component/util$",
     "^@zumer/snapdom$"
   ],
-  "HTMLVideoElement": ["^@zumer/snapdom$", "^@zxing/browser$"],
+  "HTMLVideoElement": [
+    "^@zumer/snapdom$",
+    "^@zxing/browser$"
+  ],
   "Headers": [
     "^@opensea/seaport-js > ethers$",
     "^@sentry/core$",
@@ -280,17 +374,27 @@
     "^node-fetch$",
     "^react-router$"
   ],
-  "Howl": ["^lottie-web$"],
-  "IDBKeyRange": ["^dexie$"],
+  "Howl": [
+    "^lottie-web$"
+  ],
+  "IDBKeyRange": [
+    "^dexie$"
+  ],
   "Image": [
     "^@zumer/snapdom$",
     "^lightweight-charts$",
     "^lottie-web$",
     "^viem$"
   ],
-  "ImageBitmap": ["^dexie$"],
-  "ImageData": ["^dexie$"],
-  "Int64Array": ["^dexie$"],
+  "ImageBitmap": [
+    "^dexie$"
+  ],
+  "ImageData": [
+    "^dexie$"
+  ],
+  "Int64Array": [
+    "^dexie$"
+  ],
   "IntersectionObserver": [
     "^ahooks$",
     "^antd$",
@@ -298,12 +402,24 @@
     "^intersection-observer$",
     "^react-router$"
   ],
-  "IntersectionObserverEntry": ["^intersection-observer$"],
-  "JS_MD5_NO_ARRAY_BUFFER": ["^js-md5$"],
-  "JS_MD5_NO_ARRAY_BUFFER_IS_VIEW": ["^js-md5$"],
-  "JS_MD5_NO_COMMON_JS": ["^js-md5$"],
-  "JS_MD5_NO_NODE_JS": ["^js-md5$"],
-  "JS_MD5_NO_WINDOW": ["^js-md5$"],
+  "IntersectionObserverEntry": [
+    "^intersection-observer$"
+  ],
+  "JS_MD5_NO_ARRAY_BUFFER": [
+    "^js-md5$"
+  ],
+  "JS_MD5_NO_ARRAY_BUFFER_IS_VIEW": [
+    "^js-md5$"
+  ],
+  "JS_MD5_NO_COMMON_JS": [
+    "^js-md5$"
+  ],
+  "JS_MD5_NO_NODE_JS": [
+    "^js-md5$"
+  ],
+  "JS_MD5_NO_WINDOW": [
+    "^js-md5$"
+  ],
   "JS_SHA3_NO_ARRAY_BUFFER": [
     "^@imkey/web3-provider$",
     "^gridplus-sdk > js-sha3$",
@@ -334,8 +450,13 @@
     "^@trezor/protobuf > protobufjs$",
     "^protobufjs$"
   ],
-  "MSApp": ["^react-dom$"],
-  "MSBlobBuilder": ["^@onekeyfe/hd-web-sdk$", "^jszip$"],
+  "MSApp": [
+    "^react-dom$"
+  ],
+  "MSBlobBuilder": [
+    "^@onekeyfe/hd-web-sdk$",
+    "^jszip$"
+  ],
   "MessageChannel": [
     "^@onekeyfe/hd-web-sdk$",
     "^@rc-component/form$",
@@ -345,9 +466,16 @@
     "^react-idle-timer$",
     "^scheduler$"
   ],
-  "MessageEvent": ["^@metamask/post-message-stream$"],
-  "MozBlobBuilder": ["^@onekeyfe/hd-web-sdk$", "^jszip$"],
-  "MozWebSocket": ["^isomorphic-ws$"],
+  "MessageEvent": [
+    "^@metamask/post-message-stream$"
+  ],
+  "MozBlobBuilder": [
+    "^@onekeyfe/hd-web-sdk$",
+    "^jszip$"
+  ],
+  "MozWebSocket": [
+    "^isomorphic-ws$"
+  ],
   "MutationObserver": [
     "^@onekeyfe/hd-web-sdk$",
     "^@zumer/snapdom$",
@@ -360,11 +488,22 @@
     "^@zumer/snapdom$",
     "^antd$"
   ],
-  "NodeFilter": ["^@zumer/snapdom$"],
-  "ONEKEY_CONNECT_SRC": ["^@onekeyfe/hd-core$", "^@onekeyfe/hd-web-sdk$"],
-  "OffscreenCanvas": ["^lottie-web$"],
-  "Path2D": ["^qrcode\\.react$"],
-  "Promise": ["^dexie$"],
+  "NodeFilter": [
+    "^@zumer/snapdom$"
+  ],
+  "ONEKEY_CONNECT_SRC": [
+    "^@onekeyfe/hd-core$",
+    "^@onekeyfe/hd-web-sdk$"
+  ],
+  "OffscreenCanvas": [
+    "^lottie-web$"
+  ],
+  "Path2D": [
+    "^qrcode\\.react$"
+  ],
+  "Promise": [
+    "^dexie$"
+  ],
   "ReadableStream": [
     "^@imkey/web3-provider$",
     "^@ledgerhq/device-management-kit$",
@@ -389,9 +528,17 @@
     "^react-virtuoso$",
     "^resize-observer-polyfill$"
   ],
-  "Response": ["^@sentry/core$", "^node-fetch$", "^react-router$"],
-  "SENTRY_RELEASE": ["^@sentry/core$"],
-  "SENTRY_SDK_SOURCE": ["^@sentry/core$"],
+  "Response": [
+    "^@sentry/core$",
+    "^node-fetch$",
+    "^react-router$"
+  ],
+  "SENTRY_RELEASE": [
+    "^@sentry/core$"
+  ],
+  "SENTRY_SDK_SOURCE": [
+    "^@sentry/core$"
+  ],
   "SVGElement": [
     "^@dnd-kit/core > @dnd-kit/utilities$",
     "^@dnd-kit/sortable > @dnd-kit/utilities$",
@@ -399,8 +546,12 @@
     "^@rc-component/util$",
     "^@zumer/snapdom$"
   ],
-  "SVGGraphicsElement": ["^resize-observer-polyfill$"],
-  "SVGSVGElement": ["^@zumer/snapdom$"],
+  "SVGGraphicsElement": [
+    "^resize-observer-polyfill$"
+  ],
+  "SVGSVGElement": [
+    "^@zumer/snapdom$"
+  ],
   "ShadowRoot": [
     "^@ant-design/icons$",
     "^@rc-component/util$",
@@ -408,10 +559,18 @@
     "^ahooks$",
     "^scroll-into-view-if-needed$"
   ],
-  "TYPED_ARRAY_SUPPORT": ["^@imkey/web3-provider$"],
-  "Telegram": ["^@walletconnect/utils$"],
-  "TelegramWebviewProxy": ["^@walletconnect/utils$"],
-  "TelegramWebviewProxyProto": ["^@walletconnect/utils$"],
+  "TYPED_ARRAY_SUPPORT": [
+    "^@imkey/web3-provider$"
+  ],
+  "Telegram": [
+    "^@walletconnect/utils$"
+  ],
+  "TelegramWebviewProxy": [
+    "^@walletconnect/utils$"
+  ],
+  "TelegramWebviewProxyProto": [
+    "^@walletconnect/utils$"
+  ],
   "TextDecoder": [
     "^@bitboxswiss/bitbox-api$",
     "^@bufbuild/protobuf$",
@@ -534,9 +693,16 @@
     "^viem$",
     "^web3-utils > @ethereumjs/rlp$"
   ],
-  "TextEvent": ["^react-dom$"],
-  "TransformStream": ["^react-router$"],
-  "TransitionEvent": ["^@rc-component/motion$", "^react-dom$"],
+  "TextEvent": [
+    "^react-dom$"
+  ],
+  "TransformStream": [
+    "^react-router$"
+  ],
+  "TransitionEvent": [
+    "^@rc-component/motion$",
+    "^react-dom$"
+  ],
   "URL": [
     "^@coinbase/wallet-sdk$",
     "^@ledgerhq/device-management-kit$",
@@ -575,12 +741,24 @@
     "^axios$",
     "^react-router$"
   ],
-  "Uint64Array": ["^dexie$"],
-  "Utils": ["^gridplus-sdk$"],
-  "VBArray": ["^@imkey/web3-provider$"],
-  "VIRTUOSO_LOG_LEVEL": ["^react-virtuoso$"],
-  "WALLET_INFO_LOACAL_KEY_V5": ["^@onekeyfe/hd-web-sdk$"],
-  "Web3RpcError": ["^@onekeyfe/hd-web-sdk$"],
+  "Uint64Array": [
+    "^dexie$"
+  ],
+  "Utils": [
+    "^gridplus-sdk$"
+  ],
+  "VBArray": [
+    "^@imkey/web3-provider$"
+  ],
+  "VIRTUOSO_LOG_LEVEL": [
+    "^react-virtuoso$"
+  ],
+  "WALLET_INFO_LOACAL_KEY_V5": [
+    "^@onekeyfe/hd-web-sdk$"
+  ],
+  "Web3RpcError": [
+    "^@onekeyfe/hd-web-sdk$"
+  ],
   "WebAssembly": [
     "^@chainsafe/as-sha256$",
     "^@onekeyfe/hd-web-sdk$",
@@ -589,9 +767,16 @@
     "^@trezor/protobuf > long$",
     "^long$"
   ],
-  "WebKitBlobBuilder": ["^@onekeyfe/hd-web-sdk$", "^jszip$"],
-  "WebKitCSSMatrix": ["^@zumer/snapdom$"],
-  "WebKitMutationObserver": ["^@onekeyfe/hd-web-sdk$"],
+  "WebKitBlobBuilder": [
+    "^@onekeyfe/hd-web-sdk$",
+    "^jszip$"
+  ],
+  "WebKitCSSMatrix": [
+    "^@zumer/snapdom$"
+  ],
+  "WebKitMutationObserver": [
+    "^@onekeyfe/hd-web-sdk$"
+  ],
   "WebSocket": [
     "^@bitboxswiss/bitbox-api$",
     "^@coinbase/wallet-sdk$",
@@ -603,13 +788,19 @@
     "^isomorphic-ws$",
     "^viem > isows$"
   ],
-  "Worker": ["^fflate$", "^lottie-web$", "^react-idle-timer$"],
+  "Worker": [
+    "^fflate$",
+    "^lottie-web$",
+    "^react-idle-timer$"
+  ],
   "WorkerGlobalScope": [
     "^@metamask/post-message-stream$",
     "^@onekeyfe/hd-core > axios$",
     "^@onekeyfe/hd-web-sdk$"
   ],
-  "WritableStream": ["^stream-http$"],
+  "WritableStream": [
+    "^stream-http$"
+  ],
   "XMLHttpRequest": [
     "^@imkey/web3-provider$",
     "^@onekeyfe/hd-core > axios$",
@@ -623,13 +814,29 @@
     "^jpeg-js$",
     "^lottie-web$"
   ],
-  "XMLSerializer": ["^@zumer/snapdom$"],
-  "Zepto": ["^ua-parser-js$"],
-  "_": ["^@onekeyfe/hd-web-sdk$", "^lodash$"],
-  "__FLIGHT_DATA": ["^react-router$"],
-  "__REACT_DEVTOOLS_GLOBAL_HOOK__": ["^react-dom$"],
-  "__REDUX_DEVTOOLS_EXTENSION__": ["^zustand$"],
-  "__SENTRY_BROWSER_BUNDLE__": ["^@sentry/core$", "^@sentry/utils$"],
+  "XMLSerializer": [
+    "^@zumer/snapdom$"
+  ],
+  "Zepto": [
+    "^ua-parser-js$"
+  ],
+  "_": [
+    "^@onekeyfe/hd-web-sdk$",
+    "^lodash$"
+  ],
+  "__FLIGHT_DATA": [
+    "^react-router$"
+  ],
+  "__REACT_DEVTOOLS_GLOBAL_HOOK__": [
+    "^react-dom$"
+  ],
+  "__REDUX_DEVTOOLS_EXTENSION__": [
+    "^zustand$"
+  ],
+  "__SENTRY_BROWSER_BUNDLE__": [
+    "^@sentry/core$",
+    "^@sentry/utils$"
+  ],
   "__SENTRY_DEBUG__": [
     "^@sentry/browser$",
     "^@sentry/browser-utils$",
@@ -638,37 +845,101 @@
     "^@sentry/react$",
     "^@sentry/utils$"
   ],
-  "__SENTRY_RELEASE__": ["^@sentry/browser$"],
-  "__SENTRY_TRACING__": ["^@sentry/core$"],
-  "__SENTRY__": ["^@sentry/core$", "^@sentry/utils$"],
-  "__SNAPDOM_ICON_FONTS__": ["^@zumer/snapdom$"],
-  "__TREZOR_CONNECT_SRC": ["^@trezor/connect-web$"],
-  "__assign": ["^@imkey/web3-provider$"],
-  "__awaiter": ["^@imkey/web3-provider$"],
-  "__core-js_shared__": ["^@onekeyfe/hd-web-sdk$", "^lodash$"],
-  "__createBinding": ["^@imkey/web3-provider$"],
-  "__dbk_hNHD": ["^@rabby-wallet/rabby-sign$"],
-  "__exportStar": ["^@imkey/web3-provider$"],
-  "__extends": ["^@imkey/web3-provider$"],
-  "__generator": ["^@imkey/web3-provider$"],
-  "__importDefault": ["^@imkey/web3-provider$"],
-  "__importStar": ["^@imkey/web3-provider$"],
-  "__reactRouterContext": ["^react-router$"],
-  "__reactRouterDataRouter": ["^react-router$"],
-  "__reactRouterHdrActive": ["^react-router$"],
-  "__reactRouterManifest": ["^react-router$"],
-  "__reactRouterRouteModules": ["^react-router$"],
-  "__reactRouterVersion": ["^react-router$"],
-  "__read": ["^@imkey/web3-provider$"],
-  "__setModuleDefault": ["^@imkey/web3-provider$"],
-  "__webpack_nonce__": ["^style-loader$"],
-  "__zod_globalConfig": ["^zod$"],
-  "__zod_globalRegistry": ["^zod$"],
-  "_debugIds": ["^@sentry/core$"],
-  "_ethers": ["^ethers$"],
-  "_sentryDebugIds": ["^@sentry/core$"],
-  "_sentryModuleMetadata": ["^@sentry/core$"],
-  "_sentryWrappedDepth": ["^@sentry/core$"],
+  "__SENTRY_RELEASE__": [
+    "^@sentry/browser$"
+  ],
+  "__SENTRY_TRACING__": [
+    "^@sentry/core$"
+  ],
+  "__SENTRY__": [
+    "^@sentry/core$",
+    "^@sentry/utils$"
+  ],
+  "__SNAPDOM_ICON_FONTS__": [
+    "^@zumer/snapdom$"
+  ],
+  "__TREZOR_CONNECT_SRC": [
+    "^@trezor/connect-web$"
+  ],
+  "__assign": [
+    "^@imkey/web3-provider$"
+  ],
+  "__awaiter": [
+    "^@imkey/web3-provider$"
+  ],
+  "__core-js_shared__": [
+    "^@onekeyfe/hd-web-sdk$",
+    "^lodash$"
+  ],
+  "__createBinding": [
+    "^@imkey/web3-provider$"
+  ],
+  "__dbk_hNHD": [
+    "^@rabby-wallet/rabby-sign$"
+  ],
+  "__exportStar": [
+    "^@imkey/web3-provider$"
+  ],
+  "__extends": [
+    "^@imkey/web3-provider$"
+  ],
+  "__generator": [
+    "^@imkey/web3-provider$"
+  ],
+  "__importDefault": [
+    "^@imkey/web3-provider$"
+  ],
+  "__importStar": [
+    "^@imkey/web3-provider$"
+  ],
+  "__reactRouterContext": [
+    "^react-router$"
+  ],
+  "__reactRouterDataRouter": [
+    "^react-router$"
+  ],
+  "__reactRouterHdrActive": [
+    "^react-router$"
+  ],
+  "__reactRouterManifest": [
+    "^react-router$"
+  ],
+  "__reactRouterRouteModules": [
+    "^react-router$"
+  ],
+  "__reactRouterVersion": [
+    "^react-router$"
+  ],
+  "__read": [
+    "^@imkey/web3-provider$"
+  ],
+  "__setModuleDefault": [
+    "^@imkey/web3-provider$"
+  ],
+  "__webpack_nonce__": [
+    "^style-loader$"
+  ],
+  "__zod_globalConfig": [
+    "^zod$"
+  ],
+  "__zod_globalRegistry": [
+    "^zod$"
+  ],
+  "_debugIds": [
+    "^@sentry/core$"
+  ],
+  "_ethers": [
+    "^ethers$"
+  ],
+  "_sentryDebugIds": [
+    "^@sentry/core$"
+  ],
+  "_sentryModuleMetadata": [
+    "^@sentry/core$"
+  ],
+  "_sentryWrappedDepth": [
+    "^@sentry/core$"
+  ],
   "addEventListener": [
     "^@dnd-kit/core$",
     "^@metamask/post-message-stream$",
@@ -698,7 +969,9 @@
     "^recharts$",
     "^resize-observer-polyfill$"
   ],
-  "assert": ["^reduce-css-calc$"],
+  "assert": [
+    "^reduce-css-calc$"
+  ],
   "atob": [
     "^@ethersproject/base64$",
     "^@opensea/seaport-js > ethers$",
@@ -714,7 +987,9 @@
     "^viem$",
     "^zod$"
   ],
-  "bodymovin": ["^lottie-web$"],
+  "bodymovin": [
+    "^lottie-web$"
+  ],
   "browser": [
     "^@metamask/post-message-stream$",
     "^@rabby-wallet/eth-lattice-keyring$",
@@ -742,7 +1017,9 @@
     "^viem$",
     "^zod$"
   ],
-  "caches": ["^gridplus-sdk$"],
+  "caches": [
+    "^gridplus-sdk$"
+  ],
   "cancelAnimationFrame": [
     "^@rc-component/util$",
     "^ahooks$",
@@ -761,8 +1038,13 @@
     "^lightweight-charts$",
     "^webextension-polyfill$"
   ],
-  "classNames": ["^classnames$"],
-  "clearImmediate": ["^jszip$", "^recharts$"],
+  "classNames": [
+    "^classnames$"
+  ],
+  "clearImmediate": [
+    "^jszip$",
+    "^recharts$"
+  ],
   "clearInterval": [
     "^@coinbase/wallet-sdk > rxjs$",
     "^@dnd-kit/core > @dnd-kit/utilities$",
@@ -854,9 +1136,15 @@
     "^viem$",
     "^xstate$"
   ],
-  "clipboardData": ["^react-dom$"],
-  "commonLogger": ["^@onekeyfe/hd-web-sdk$"],
-  "confirm": ["^react-router$"],
+  "clipboardData": [
+    "^react-dom$"
+  ],
+  "commonLogger": [
+    "^@onekeyfe/hd-web-sdk$"
+  ],
+  "confirm": [
+    "^react-router$"
+  ],
   "console": [
     "^@ant-design/icons$",
     "^@coinbase/wallet-sdk > rxjs$",
@@ -984,7 +1272,9 @@
     "^xstate$",
     "^zustand$"
   ],
-  "consoleErrorInDev": ["^@onekeyfe/hd-web-sdk$"],
+  "consoleErrorInDev": [
+    "^@onekeyfe/hd-web-sdk$"
+  ],
   "crypto": [
     "^@bitboxswiss/bitbox-api$",
     "^@coinbase/wallet-sdk$",
@@ -1112,7 +1402,10 @@
     "^lottie-web$",
     "^qrcode\\.react$"
   ],
-  "dispatchEvent": ["^@rabby-wallet/page-provider$", "^dexie$"],
+  "dispatchEvent": [
+    "^@rabby-wallet/page-provider$",
+    "^dexie$"
+  ],
   "document": [
     "^@ant-design/cssinjs$",
     "^@ant-design/icons$",
@@ -1179,10 +1472,18 @@
     "^use-sync-external-store$",
     "^viem > ox$"
   ],
-  "downloadLogsBlobInBrowser": ["^@walletconnect/core$"],
-  "enqueueNativeMicroTask": ["^dexie$"],
-  "errorValues": ["^@onekeyfe/hd-web-sdk$"],
-  "ethereum": ["^@rabby-wallet/page-provider$"],
+  "downloadLogsBlobInBrowser": [
+    "^@walletconnect/core$"
+  ],
+  "enqueueNativeMicroTask": [
+    "^dexie$"
+  ],
+  "errorValues": [
+    "^@onekeyfe/hd-web-sdk$"
+  ],
+  "ethereum": [
+    "^@rabby-wallet/page-provider$"
+  ],
   "eval": [
     "^@ledgerhq/context-module > reflect-metadata$",
     "^@ledgerhq/device-management-kit > reflect-metadata$",
@@ -1192,7 +1493,10 @@
     "^get-intrinsic$",
     "^lottie-web$"
   ],
-  "event": ["^@ledgerhq/device-transport-kit-web-hid$", "^react-dom$"],
+  "event": [
+    "^@ledgerhq/device-transport-kit-web-hid$",
+    "^react-dom$"
+  ],
   "fetch": [
     "^@bitboxswiss/bitbox-api$",
     "^@coinbase/wallet-sdk$",
@@ -1220,8 +1524,12 @@
     "^react-router$",
     "^viem$"
   ],
-  "frameElement": ["^@coinbase/wallet-sdk$"],
-  "frames": ["^@zumer/snapdom$"],
+  "frameElement": [
+    "^@coinbase/wallet-sdk$"
+  ],
+  "frames": [
+    "^@zumer/snapdom$"
+  ],
   "getComputedStyle": [
     "^@ant-design/cssinjs$",
     "^@rc-component/dialog$",
@@ -1290,9 +1598,21 @@
     "^which-typed-array$",
     "^xstate$"
   ],
-  "history": ["^@sentry/core$", "^react-router$"],
-  "importScripts": ["^@onekeyfe/hd-core > axios$", "^@onekeyfe/hd-web-sdk$"],
-  "indexedDB": ["^dexie$", "^idb-keyval$"],
+  "hippo": [
+    "^@rabby-wallet/page-provider$"
+  ],
+  "history": [
+    "^@sentry/core$",
+    "^react-router$"
+  ],
+  "importScripts": [
+    "^@onekeyfe/hd-core > axios$",
+    "^@onekeyfe/hd-web-sdk$"
+  ],
+  "indexedDB": [
+    "^dexie$",
+    "^idb-keyval$"
+  ],
   "innerHeight": [
     "^@rc-component/image$",
     "^@rc-component/portal$",
@@ -1307,10 +1627,18 @@
     "^@trezor/env-utils$",
     "^compute-scroll-into-view$"
   ],
-  "intToBuffer": ["^@coinbase/wallet-sdk$"],
-  "jQuery": ["^ua-parser-js$"],
-  "jpeg-js": ["^jpeg-js$"],
-  "length": ["^@zumer/snapdom$"],
+  "intToBuffer": [
+    "^@coinbase/wallet-sdk$"
+  ],
+  "jQuery": [
+    "^ua-parser-js$"
+  ],
+  "jpeg-js": [
+    "^jpeg-js$"
+  ],
+  "length": [
+    "^@zumer/snapdom$"
+  ],
   "localStorage": [
     "^@bitboxswiss/bitbox-api$",
     "^@onekeyfe/hd-web-sdk$",
@@ -1346,7 +1674,11 @@
     "^react-router$",
     "^viem > ox$"
   ],
-  "matchMedia": ["^@zumer/snapdom$", "^antd$", "^react-router$"],
+  "matchMedia": [
+    "^@zumer/snapdom$",
+    "^antd$",
+    "^react-router$"
+  ],
   "msCrypto": [
     "^@imkey/web3-provider$",
     "^@keystonehq/base-eth-keyring > uuid$",
@@ -1362,7 +1694,9 @@
     "^reflect-metadata$",
     "^tweetnacl$"
   ],
-  "nacl": ["^tweetnacl$"],
+  "nacl": [
+    "^tweetnacl$"
+  ],
   "navigator": [
     "^@bitboxswiss/bitbox-api$",
     "^@coinbase/wallet-sdk$",
@@ -1409,16 +1743,27 @@
     "^viem > ox$",
     "^zod$"
   ],
-  "nodeName": ["^react-dom$"],
-  "onerror": ["^@sentry/core$"],
-  "onmessage": ["^fflate$"],
-  "onunhandledrejection": ["^@sentry/core$"],
+  "nodeName": [
+    "^react-dom$"
+  ],
+  "onerror": [
+    "^@sentry/core$"
+  ],
+  "onmessage": [
+    "^fflate$"
+  ],
+  "onunhandledrejection": [
+    "^@sentry/core$"
+  ],
   "open": [
     "^@rabby-wallet/eth-lattice-keyring$",
     "^@trezor/connect-web$",
     "^@walletconnect/utils$"
   ],
-  "origin": ["^@trezor/connect-web$", "^react-router$"],
+  "origin": [
+    "^@trezor/connect-web$",
+    "^react-router$"
+  ],
   "pageXOffset": [
     "^@rc-component/color-picker$",
     "^@rc-component/table$",
@@ -1443,7 +1788,10 @@
     "^react-idle-timer$",
     "^scheduler$"
   ],
-  "postMessage": ["^@metamask/post-message-stream$", "^fflate$"],
+  "postMessage": [
+    "^@metamask/post-message-stream$",
+    "^fflate$"
+  ],
   "process": [
     "^@ant-design/cssinjs$",
     "^@ant-design/cssinjs-utils$",
@@ -1565,9 +1913,15 @@
     "^react-dom$",
     "^viem$"
   ],
-  "rabby": ["^@rabby-wallet/page-provider$"],
-  "rabbyWalletRouter": ["^@rabby-wallet/page-provider$"],
-  "regeneratorRuntime": ["^regenerator-runtime$"],
+  "rabby": [
+    "^@rabby-wallet/page-provider$"
+  ],
+  "rabbyWalletRouter": [
+    "^@rabby-wallet/page-provider$"
+  ],
+  "regeneratorRuntime": [
+    "^regenerator-runtime$"
+  ],
   "removeEventListener": [
     "^@dnd-kit/core$",
     "^@metamask/post-message-stream$",
@@ -1592,7 +1946,9 @@
     "^recharts$",
     "^resize-observer-polyfill$"
   ],
-  "reportError": ["^react-dom$"],
+  "reportError": [
+    "^react-dom$"
+  ],
   "requestAnimationFrame": [
     "^@dnd-kit/core$",
     "^@dnd-kit/sortable$",
@@ -1607,9 +1963,15 @@
     "^recharts$",
     "^resize-observer-polyfill$"
   ],
-  "requestIdleCallback": ["^@zumer/snapdom$"],
-  "screen": ["^@trezor/env-utils$"],
-  "scrollTo": ["^react-router$"],
+  "requestIdleCallback": [
+    "^@zumer/snapdom$"
+  ],
+  "screen": [
+    "^@trezor/env-utils$"
+  ],
+  "scrollTo": [
+    "^react-router$"
+  ],
   "scrollX": [
     "^@dnd-kit/core$",
     "^@rc-component/virtual-list$",
@@ -1621,7 +1983,9 @@
     "^compute-scroll-into-view$",
     "^react-router$"
   ],
-  "sessionStorage": ["^react-router$"],
+  "sessionStorage": [
+    "^react-router$"
+  ],
   "setImmediate": [
     "^@onekeyfe/hd-core > axios$",
     "^@onekeyfe/hd-web-sdk$",
@@ -1763,15 +2127,25 @@
     "^web3-utils$",
     "^xstate$"
   ],
-  "snapdom": ["^@zumer/snapdom$"],
-  "structuredClone": ["^viem$"],
+  "snapdom": [
+    "^@zumer/snapdom$"
+  ],
+  "structuredClone": [
+    "^viem$"
+  ],
   "top": [
     "^@coinbase/wallet-sdk$",
     "^@rabby-wallet/page-provider$",
     "^@rc-component/image$",
     "^@walletconnect/utils$"
   ],
-  "vi": ["^@ledgerhq/device-management-kit$"],
-  "visualViewport": ["^compute-scroll-into-view$"],
-  "web3": ["^@rabby-wallet/page-provider$"]
+  "vi": [
+    "^@ledgerhq/device-management-kit$"
+  ],
+  "visualViewport": [
+    "^compute-scroll-into-view$"
+  ],
+  "web3": [
+    "^@rabby-wallet/page-provider$"
+  ]
 }

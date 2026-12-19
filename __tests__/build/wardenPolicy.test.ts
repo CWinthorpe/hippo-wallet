@@ -83,6 +83,9 @@ describe('Warden production policy', () => {
       '@onekeyfe/hd-web-sdk': ['$onekey', '_'],
       '@rabby-wallet/page-provider': [
         'ethereum',
+        // Hippo's patch-page-provider-brand.js exposes window.hippo next to
+        // window.rabby; both are written by the injected provider.
+        'hippo',
         'rabby',
         'rabbyWalletRouter',
         'web3',

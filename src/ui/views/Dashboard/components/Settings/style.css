@@ -61,7 +61,7 @@
       margin-left: -4px;
     }
   }
-  // Background, padding, radius and hover colour are on the Field's classes.
+  /* Background, padding, radius and hover colour are on the Field's classes. */
   .field {
     margin-bottom: 8px;
     font-size: 14px;
@@ -296,8 +296,8 @@
   }
 }
 
-// Backend Service URL panel. These rules used to ship with the removed
-// /settings/advanced page and also styled this panel.
+/* Backend Service URL panel. These rules used to ship with the removed
+   /settings/advanced page and also styled this panel. */
 .openapi-modal {
   .ant-form-item {
     margin-bottom: 8px;
