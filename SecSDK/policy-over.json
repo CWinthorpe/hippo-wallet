@@ -66,7 +66,10 @@
         "location": "r",
         "performance": "r"
       },
-      "disallow": ["document", "localStorage"]
+      "disallow": [
+        "document",
+        "localStorage"
+      ]
     }
   },
   "@ledgerhq/device-signer-kit-ethereum > ethers": {
@@ -74,7 +77,9 @@
       "allow": {
         "crypto": "r"
       },
-      "disallow": ["msCrypto"]
+      "disallow": [
+        "msCrypto"
+      ]
     }
   },
   "@metamask/post-message-stream": {
@@ -90,33 +95,11 @@
       }
     }
   },
-  "@opensea/seaport-js > ethers": {
-    "global": {
-      "allow": {
-        "crypto": "r"
-      },
-      "disallow": ["WebSocket"]
-    }
-  },
-  "@rabby-wallet/hyperliquid-sdk": {
-    "global": {
-      "allow": {
-        "addEventListener": "r",
-        "atob": "r",
-        "removeEventListener": "r"
-      }
-    }
-  },
   "@rabby-wallet/page-provider": {
     "global": {
       "allow": {
         "rabbyWalletRouter": "rw"
       }
-    }
-  },
-  "@rabby-wallet/rabby-swap": {
-    "global": {
-      "disallow": ["navigator"]
     }
   },
   "@rabby-wallet/wc-socket-transport": {
@@ -233,7 +216,9 @@
       "allow": {
         "crypto": "r"
       },
-      "disallow": ["WebSocket"]
+      "disallow": [
+        "WebSocket"
+      ]
     }
   },
   "gridplus-sdk > js-sha3": {
@@ -360,7 +345,9 @@
   },
   "readable-stream": {
     "global": {
-      "disallow": ["localStorage"]
+      "disallow": [
+        "localStorage"
+      ]
     }
   },
   "resize-observer-polyfill": {
@@ -381,7 +368,9 @@
   },
   "util-deprecate": {
     "global": {
-      "disallow": ["localStorage"]
+      "disallow": [
+        "localStorage"
+      ]
     }
   },
   "zod": {

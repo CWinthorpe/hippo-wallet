@@ -102,7 +102,6 @@ describe('Warden production policy', () => {
       classnames: ['classNames'],
       dexie: ['Promise'],
       ethers: ['_ethers'],
-      fflate: ['onmessage'],
       'intersection-observer': [
         'IntersectionObserver',
         'IntersectionObserverEntry',
@@ -110,7 +109,6 @@ describe('Warden production policy', () => {
       'jpeg-js': ['jpeg-js'],
       jszip: ['clearImmediate', 'setImmediate'],
       lodash: ['_'],
-      'lottie-web': ['bodymovin'],
       'regenerator-runtime': ['regeneratorRuntime'],
       tweetnacl: ['nacl'],
       zod: ['__zod_globalConfig', '__zod_globalRegistry'],

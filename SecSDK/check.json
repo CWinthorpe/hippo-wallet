@@ -15,8 +15,6 @@
     "^@onekeyfe/hd-core$",
     "^@onekeyfe/hd-transport$",
     "^@onekeyfe/hd-web-sdk$",
-    "^@opensea/seaport-js > ethers$",
-    "^@rabby-wallet/hyperliquid-sdk$",
     "^@tanstack/query-core$",
     "^@trezor/utils$",
     "^@walletconnect/core$",
@@ -34,7 +32,6 @@
     "^react-dom$"
   ],
   "AsyncIterator": [
-    "^@opensea/seaport-js > tslib$",
     "^gridplus-sdk > tslib$",
     "^tslib$"
   ],
@@ -49,9 +46,7 @@
     "^antd$",
     "^axios$",
     "^dexie$",
-    "^fflate$",
     "^jszip$",
-    "^lottie-web$",
     "^react-idle-timer$",
     "^stream-http$"
   ],
@@ -125,14 +120,7 @@
     "^@rabby-wallet/gnosis-sdk > ethereumjs-util$",
     "^@rabby-wallet/gnosis-sdk > ethers > @ethersproject/address > bn\\.js$",
     "^@rabby-wallet/gnosis-sdk$",
-    "^@rabby-wallet/hyperliquid-sdk > @metamask/eth-sig-util > @ethereumjs/util$",
-    "^@rabby-wallet/hyperliquid-sdk > @metamask/eth-sig-util$",
-    "^@rabby-wallet/hyperliquid-sdk$",
     "^@rabby-wallet/rabby-sign$",
-    "^@rabby-wallet/rabby-swap > @ethereumjs/util$",
-    "^@rabby-wallet/rabby-swap > bn\\.js$",
-    "^@rabby-wallet/rabby-swap > web3-eth-abi > web3-utils$",
-    "^@rabby-wallet/rabby-swap > web3-utils$",
     "^@trezor/protobuf$",
     "^@trezor/schema-utils$",
     "^@trezor/utils$",
@@ -219,15 +207,10 @@
   "DEBUG_LOGGER_STORAGE_KEY": [
     "^@onekeyfe/hd-web-sdk$"
   ],
-  "DOMError": [
-    "^@sentry/core$"
-  ],
   "DOMException": [
     "^@imkey/web3-provider$",
     "^@ledgerhq/device-transport-kit-web-hid$",
     "^@rabby-wallet/rabby-api$",
-    "^@sentry/core$",
-    "^p-retry$",
     "^p-timeout$",
     "^react-router$"
   ],
@@ -251,25 +234,15 @@
     "^@zumer/snapdom$",
     "^antd$"
   ],
-  "EdgeRuntime": [
-    "^@sentry/core$"
-  ],
   "Element": [
     "^@rc-component/table$",
     "^@rc-component/util$",
-    "^@sentry/browser-utils$",
     "^@sentry/core$",
     "^@sentry/utils$",
     "^@zumer/snapdom$",
-    "^react-countup$",
-    "^react-resize-detector$",
     "^resize-observer-polyfill$"
   ],
-  "ErrorEvent": [
-    "^@sentry/core$"
-  ],
   "Event": [
-    "^@opensea/seaport-js > ethers$",
     "^@rabby-wallet/page-provider$",
     "^@sentry/core$",
     "^@sentry/utils$",
@@ -315,17 +288,12 @@
   "HTMLCanvasElement": [
     "^@zumer/snapdom$"
   ],
-  "HTMLDocument": [
-    "^react-resize-detector$"
-  ],
   "HTMLElement": [
     "^@dnd-kit/core > @dnd-kit/utilities$",
     "^@dnd-kit/sortable > @dnd-kit/utilities$",
     "^@dnd-kit/utilities$",
     "^@rc-component/table$",
     "^@rc-component/util$",
-    "^@sentry/browser-utils$",
-    "^@sentry/core$",
     "^@zumer/snapdom$",
     "^@zxing/browser$",
     "^antd$",
@@ -367,23 +335,16 @@
     "^@zxing/browser$"
   ],
   "Headers": [
-    "^@opensea/seaport-js > ethers$",
-    "^@sentry/core$",
     "^gridplus-sdk > ethers$",
     "^micro-ftch$",
     "^node-fetch$",
     "^react-router$"
-  ],
-  "Howl": [
-    "^lottie-web$"
   ],
   "IDBKeyRange": [
     "^dexie$"
   ],
   "Image": [
     "^@zumer/snapdom$",
-    "^lightweight-charts$",
-    "^lottie-web$",
     "^viem$"
   ],
   "ImageBitmap": [
@@ -398,7 +359,6 @@
   "IntersectionObserver": [
     "^ahooks$",
     "^antd$",
-    "^countup\\.js$",
     "^intersection-observer$",
     "^react-router$"
   ],
@@ -484,7 +444,6 @@
   ],
   "Node": [
     "^@rc-component/input-number$",
-    "^@sentry/browser-utils$",
     "^@zumer/snapdom$",
     "^antd$"
   ],
@@ -494,9 +453,6 @@
   "ONEKEY_CONNECT_SRC": [
     "^@onekeyfe/hd-core$",
     "^@onekeyfe/hd-web-sdk$"
-  ],
-  "OffscreenCanvas": [
-    "^lottie-web$"
   ],
   "Path2D": [
     "^qrcode\\.react$"
@@ -522,14 +478,10 @@
     "^@dnd-kit/core$",
     "^@rc-component/resize-observer$",
     "^antd$",
-    "^fancy-canvas$",
-    "^lightweight-charts$",
-    "^react-resize-detector$",
     "^react-virtuoso$",
     "^resize-observer-polyfill$"
   ],
   "Response": [
-    "^@sentry/core$",
     "^node-fetch$",
     "^react-router$"
   ],
@@ -592,12 +544,10 @@
     "^@rabby-wallet/eth-simple-keyring > @metamask/eth-sig-util > @scure/base$",
     "^@rabby-wallet/eth-trezor-keyring > @ethereumjs/util > ethereum-cryptography$",
     "^@rabby-wallet/eth-trezor-keyring > @scure/base$",
-    "^@rabby-wallet/hyperliquid-sdk > @msgpack/msgpack$",
     "^@rabby-wallet/rabby-sign$",
     "^@safe-global/protocol-kit$",
     "^@scure/base$",
     "^@scure/bip39 > @scure/base$",
-    "^@sentry/core$",
     "^@walletconnect/relay-auth$",
     "^@walletconnect/utils > ox$",
     "^@walletconnect/utils$",
@@ -606,7 +556,6 @@
     "^eth-block-tracker > @metamask/utils$",
     "^ethereum-cryptography > @scure/base$",
     "^ethereum-cryptography$",
-    "^fflate$",
     "^gridplus-sdk > @scure/base$",
     "^micro-ftch$",
     "^multiformats$",
@@ -644,8 +593,6 @@
     "^@noble/hashes$",
     "^@onekeyfe/hd-core$",
     "^@onekeyfe/hd-web-sdk$",
-    "^@opensea/seaport-js > @noble/curves$",
-    "^@opensea/seaport-js > @noble/hashes$",
     "^@rabby-wallet/eth-coinbase-keyring > @metamask/utils$",
     "^@rabby-wallet/eth-lattice-keyring > @ethereumjs/rlp$",
     "^@rabby-wallet/eth-lattice-keyring > @noble/hashes$",
@@ -657,14 +604,10 @@
     "^@rabby-wallet/eth-trezor-keyring > @ethereumjs/rlp$",
     "^@rabby-wallet/eth-trezor-keyring > @noble/hashes$",
     "^@rabby-wallet/eth-trezor-keyring > @scure/base$",
-    "^@rabby-wallet/hyperliquid-sdk > @metamask/eth-sig-util > @ethereumjs/rlp$",
-    "^@rabby-wallet/hyperliquid-sdk > @msgpack/msgpack$",
     "^@rabby-wallet/rabby-sign$",
-    "^@rabby-wallet/rabby-swap > @ethereumjs/rlp$",
     "^@scure/base$",
     "^@scure/bip39 > @noble/hashes$",
     "^@scure/bip39 > @scure/base$",
-    "^@sentry/core$",
     "^@trezor/utils$",
     "^@walletconnect/logger$",
     "^@walletconnect/relay-auth$",
@@ -677,7 +620,6 @@
     "^ethereum-cryptography > @noble/curves$",
     "^ethereum-cryptography > @noble/hashes$",
     "^ethereum-cryptography > @scure/base$",
-    "^fflate$",
     "^gridplus-sdk > @ethereumjs/util > @ethereumjs/rlp$",
     "^gridplus-sdk > @metamask/eth-sig-util > @ethereumjs/rlp$",
     "^gridplus-sdk > @noble/curves > @noble/hashes$",
@@ -711,18 +653,13 @@
     "^@onekeyfe/hd-web-sdk$",
     "^@rabby-wallet/page-provider$",
     "^@safe-global/api-kit$",
-    "^@sentry/browser-utils$",
-    "^@sentry/core$",
     "^@walletconnect/logger$",
     "^@walletconnect/sign-client$",
     "^@walletconnect/utils$",
     "^@zumer/snapdom$",
     "^@zxing/browser$",
     "^cbor$",
-    "^fflate$",
     "^gridplus-sdk$",
-    "^lightweight-charts$",
-    "^lottie-web$",
     "^micro-ftch$",
     "^react-idle-timer$",
     "^react-router$",
@@ -763,7 +700,6 @@
     "^@chainsafe/as-sha256$",
     "^@onekeyfe/hd-web-sdk$",
     "^@rabby-wallet/rabby-sign$",
-    "^@sentry/browser$",
     "^@trezor/protobuf > long$",
     "^long$"
   ],
@@ -781,7 +717,6 @@
     "^@bitboxswiss/bitbox-api$",
     "^@coinbase/wallet-sdk$",
     "^@ethersproject/providers$",
-    "^@rabby-wallet/hyperliquid-sdk$",
     "^@rabby-wallet/wc-socket-transport$",
     "^@trezor/websocket-client$",
     "^@walletconnect/jsonrpc-ws-connection$",
@@ -789,8 +724,6 @@
     "^viem > isows$"
   ],
   "Worker": [
-    "^fflate$",
-    "^lottie-web$",
     "^react-idle-timer$"
   ],
   "WorkerGlobalScope": [
@@ -807,12 +740,9 @@
     "^@onekeyfe/hd-web-sdk$",
     "^@protobufjs/fetch$",
     "^@rabby-wallet/gnosis-sdk > axios$",
-    "^@sentry/browser$",
-    "^@sentry/browser-utils$",
     "^@sentry/core$",
     "^axios$",
-    "^jpeg-js$",
-    "^lottie-web$"
+    "^jpeg-js$"
   ],
   "XMLSerializer": [
     "^@zumer/snapdom$"
@@ -834,22 +764,14 @@
     "^zustand$"
   ],
   "__SENTRY_BROWSER_BUNDLE__": [
-    "^@sentry/core$",
     "^@sentry/utils$"
   ],
   "__SENTRY_DEBUG__": [
     "^@sentry/browser$",
-    "^@sentry/browser-utils$",
     "^@sentry/core$",
     "^@sentry/hub$",
     "^@sentry/react$",
     "^@sentry/utils$"
-  ],
-  "__SENTRY_RELEASE__": [
-    "^@sentry/browser$"
-  ],
-  "__SENTRY_TRACING__": [
-    "^@sentry/core$"
   ],
   "__SENTRY__": [
     "^@sentry/core$",
@@ -945,7 +867,6 @@
     "^@metamask/post-message-stream$",
     "^@onekeyfe/hd-web-sdk$",
     "^@rabby-wallet/eth-lattice-keyring$",
-    "^@rabby-wallet/hyperliquid-sdk$",
     "^@rabby-wallet/page-provider$",
     "^@rabby-wallet/wc-socket-transport$",
     "^@rc-component/dropdown$",
@@ -974,8 +895,6 @@
   ],
   "atob": [
     "^@ethersproject/base64$",
-    "^@opensea/seaport-js > ethers$",
-    "^@rabby-wallet/hyperliquid-sdk$",
     "^@rabby-wallet/rabby-sign$",
     "^@walletconnect/utils$",
     "^@zumer/snapdom$",
@@ -986,9 +905,6 @@
     "^unstorage$",
     "^viem$",
     "^zod$"
-  ],
-  "bodymovin": [
-    "^lottie-web$"
   ],
   "browser": [
     "^@metamask/post-message-stream$",
@@ -1002,7 +918,6 @@
     "^@metamask/browser-passworder$",
     "^@onekeyfe/hd-core > axios$",
     "^@onekeyfe/hd-web-sdk$",
-    "^@opensea/seaport-js > ethers$",
     "^@rabby-wallet/gnosis-sdk > axios$",
     "^@trezor/connect-web$",
     "^@walletconnect/utils$",
@@ -1023,8 +938,6 @@
   "cancelAnimationFrame": [
     "^@rc-component/util$",
     "^ahooks$",
-    "^countup\\.js$",
-    "^lightweight-charts$",
     "^react-smooth$",
     "^recharts$"
   ],
@@ -1035,7 +948,6 @@
     "^@rabby-wallet/rabby-api$",
     "^@rabby-wallet/rabby-sign$",
     "^@trezor/connect-web$",
-    "^lightweight-charts$",
     "^webextension-polyfill$"
   ],
   "classNames": [
@@ -1054,7 +966,6 @@
     "^@onekeyfe/hd-core$",
     "^@onekeyfe/hd-web-sdk$",
     "^@rabby-wallet/eth-lattice-keyring$",
-    "^@rabby-wallet/hyperliquid-sdk$",
     "^@rc-component/tabs$",
     "^@rc-component/virtual-list$",
     "^@tanstack/query-core$",
@@ -1066,7 +977,6 @@
     "^ahooks$",
     "^antd$",
     "^dexie$",
-    "^lottie-web$",
     "^p-queue$",
     "^react-idle-timer$",
     "^rxjs$",
@@ -1088,8 +998,6 @@
     "^@onekeyfe/hd-core$",
     "^@onekeyfe/hd-transport$",
     "^@onekeyfe/hd-web-sdk$",
-    "^@opensea/seaport-js > ethers$",
-    "^@rabby-wallet/hyperliquid-sdk$",
     "^@rabby-wallet/page-provider$",
     "^@rabby-wallet/rabby-api$",
     "^@rc-component/input-number$",
@@ -1101,8 +1009,6 @@
     "^@rc-component/trigger$",
     "^@rc-component/util$",
     "^@rc-component/virtual-list$",
-    "^@sentry/browser-utils$",
-    "^@sentry/core$",
     "^@tanstack/query-core$",
     "^@trezor/connect-web$",
     "^@trezor/utils$",
@@ -1114,22 +1020,18 @@
     "^@zxing/library$",
     "^ahooks$",
     "^antd$",
-    "^countup\\.js$",
     "^dexie$",
     "^eth-block-tracker$",
     "^gridplus-sdk > ethers$",
     "^gridplus-sdk$",
-    "^lightweight-charts$",
     "^lodash$",
     "^p-timeout$",
     "^process$",
-    "^react-countup$",
     "^react-dom$",
     "^react-idle-timer$",
     "^react-router$",
     "^react-virtuoso$",
     "^recharts$",
-    "^retry$",
     "^rxjs$",
     "^scheduler$",
     "^throttle-debounce$",
@@ -1176,7 +1078,6 @@
     "^@onekeyfe/hd-core > semver$",
     "^@onekeyfe/hd-core$",
     "^@onekeyfe/hd-web-sdk$",
-    "^@opensea/seaport-js > ethers$",
     "^@protobufjs/codegen$",
     "^@rabby-wallet/eth-coinbase-keyring > semver$",
     "^@rabby-wallet/eth-coinbase-keyring$",
@@ -1197,13 +1098,9 @@
     "^@rabby-wallet/gnosis-sdk > ethers > @ethersproject/address > @ethersproject/logger$",
     "^@rabby-wallet/gnosis-sdk > semver$",
     "^@rabby-wallet/gnosis-sdk$",
-    "^@rabby-wallet/hyperliquid-sdk > @ethereumjs/util$",
-    "^@rabby-wallet/hyperliquid-sdk > @metamask/eth-sig-util > @ethereumjs/util$",
-    "^@rabby-wallet/hyperliquid-sdk$",
     "^@rabby-wallet/page-provider$",
     "^@rabby-wallet/rabby-action$",
     "^@rabby-wallet/rabby-sign$",
-    "^@rabby-wallet/rabby-swap > @ethereumjs/util$",
     "^@rabby-wallet/wc-utils$",
     "^@rc-component/async-validator$",
     "^@rc-component/form$",
@@ -1212,7 +1109,6 @@
     "^@safe-global/api-kit > semver$",
     "^@safe-global/protocol-kit > semver$",
     "^@safe-global/safe-deployments > semver$",
-    "^@sentry/browser$",
     "^@sentry/core$",
     "^@tanstack/query-core$",
     "^@tanstack/react-query$",
@@ -1233,7 +1129,6 @@
     "^blakejs$",
     "^buffer$",
     "^bytebuffer$",
-    "^countup\\.js$",
     "^crc > buffer$",
     "^debug$",
     "^destr$",
@@ -1247,8 +1142,6 @@
     "^gridplus-sdk > ethers$",
     "^gridplus-sdk$",
     "^i18next$",
-    "^lottie-web$",
-    "^react-countup$",
     "^react-dom$",
     "^react-i18next$",
     "^react-idle-timer$",
@@ -1258,7 +1151,6 @@
     "^react-use$",
     "^react-virtuoso$",
     "^recharts$",
-    "^retry$",
     "^scheduler$",
     "^semver$",
     "^uint8arrays > multiformats$",
@@ -1302,8 +1194,6 @@
     "^@noble/secp256k1$",
     "^@onekeyfe/hd-core > bignumber\\.js$",
     "^@onekeyfe/hd-web-sdk$",
-    "^@opensea/seaport-js > @noble/hashes$",
-    "^@opensea/seaport-js > ethers$",
     "^@rabby-wallet/eth-coinbase-keyring > uuid$",
     "^@rabby-wallet/eth-lattice-keyring > @ethereumjs/util > ethereum-cryptography$",
     "^@rabby-wallet/eth-lattice-keyring > @noble/hashes$",
@@ -1313,7 +1203,6 @@
     "^@rabby-wallet/gnosis-sdk > @safe-global/protocol-kit$",
     "^@rabby-wallet/page-provider > nanoid$",
     "^@rabby-wallet/page-provider$",
-    "^@rabby-wallet/rabby-swap > bignumber\\.js$",
     "^@safe-global/api-kit > @safe-global/protocol-kit$",
     "^@safe-global/protocol-kit$",
     "^@scure/bip39 > @noble/hashes$",
@@ -1321,7 +1210,6 @@
     "^@sentry/utils$",
     "^@trezor/utils > bignumber\\.js$",
     "^@trezor/utils$",
-    "^@uniswap/universal-router-sdk > bignumber\\.js$",
     "^@walletconnect/relay-auth$",
     "^@walletconnect/utils > ox$",
     "^@walletconnect/utils$",
@@ -1366,13 +1254,11 @@
     "^@rabby-wallet/rabby-sign$",
     "^@trezor/protobuf > long$",
     "^@trezor/utils > bignumber\\.js$",
-    "^big\\.js$",
     "^bignumber\\.js$",
     "^bytebuffer > long$",
     "^bytebuffer$",
     "^cbor-sync$",
     "^classnames$",
-    "^countup\\.js$",
     "^crc-32$",
     "^crypto-js$",
     "^dayjs$",
@@ -1387,8 +1273,6 @@
     "^jsbi$",
     "^jszip$",
     "^lodash$",
-    "^lottie-react$",
-    "^lottie-web$",
     "^react-idle-timer$",
     "^scrypt-js$",
     "^ts-custom-error$",
@@ -1398,8 +1282,6 @@
   ],
   "devicePixelRatio": [
     "^@zumer/snapdom$",
-    "^lightweight-charts$",
-    "^lottie-web$",
     "^qrcode\\.react$"
   ],
   "dispatchEvent": [
@@ -1430,11 +1312,9 @@
     "^@rc-component/notification$",
     "^@rc-component/portal$",
     "^@rc-component/select$",
-    "^@rc-component/slider$",
     "^@rc-component/table$",
     "^@rc-component/tabs$",
     "^@rc-component/util$",
-    "^@sentry/browser$",
     "^@sentry/core$",
     "^@tanstack/query-core$",
     "^@trezor/connect-web$",
@@ -1448,21 +1328,14 @@
     "^antd$",
     "^axios$",
     "^compute-scroll-into-view$",
-    "^countup\\.js$",
     "^debug$",
     "^decode-named-character-reference$",
     "^detect-browser$",
-    "^fancy-canvas$",
     "^intersection-observer$",
     "^is-callable$",
     "^jpeg-js$",
-    "^lightweight-charts$",
-    "^lottie-react$",
-    "^lottie-web$",
-    "^react-countup$",
     "^react-dom$",
     "^react-idle-timer$",
-    "^react-resize-detector$",
     "^react-router$",
     "^react-virtuoso$",
     "^recharts$",
@@ -1490,8 +1363,7 @@
     "^@ledgerhq/device-signer-kit-ethereum > reflect-metadata$",
     "^@onekeyfe/hd-web-sdk$",
     "^@protobufjs/inquire$",
-    "^get-intrinsic$",
-    "^lottie-web$"
+    "^get-intrinsic$"
   ],
   "event": [
     "^@ledgerhq/device-transport-kit-web-hid$",
@@ -1507,10 +1379,7 @@
     "^@ledgerhq/device-management-kit$",
     "^@onekeyfe/hd-core > axios$",
     "^@onekeyfe/hd-web-sdk$",
-    "^@opensea/seaport-js > ethers$",
     "^@rabby-wallet/eth-lattice-keyring$",
-    "^@rabby-wallet/hyperliquid-sdk > @ethereumjs/util$",
-    "^@rabby-wallet/hyperliquid-sdk$",
     "^@rabby-wallet/wc-core$",
     "^@safe-global/api-kit$",
     "^@sentry/core$",
@@ -1541,7 +1410,6 @@
     "^antd$",
     "^compute-scroll-into-view$",
     "^intersection-observer$",
-    "^lightweight-charts$",
     "^react-virtuoso$",
     "^recharts$",
     "^scroll-into-view-if-needed$"
@@ -1557,9 +1425,7 @@
     "^@onekeyfe/hd-core > axios$",
     "^@onekeyfe/hd-core$",
     "^@onekeyfe/hd-web-sdk$",
-    "^@opensea/seaport-js > ethers$",
     "^@rabby-wallet/wc-socket-transport$",
-    "^@sentry/core$",
     "^@sentry/utils$",
     "^@trezor/connect-common$",
     "^@trezor/connect-web$",
@@ -1618,8 +1484,7 @@
     "^@rc-component/portal$",
     "^@rc-component/table$",
     "^@trezor/env-utils$",
-    "^compute-scroll-into-view$",
-    "^lottie-react$"
+    "^compute-scroll-into-view$"
   ],
   "innerWidth": [
     "^@rc-component/image$",
@@ -1646,7 +1511,6 @@
     "^@trezor/connect-common$",
     "^@walletconnect/keyvaluestorage$",
     "^@walletconnect/utils$",
-    "^ahooks$",
     "^debug$",
     "^react-idle-timer$",
     "^zustand$"
@@ -1669,8 +1533,6 @@
     "^@zumer/snapdom$",
     "^axios$",
     "^dexie$",
-    "^lightweight-charts$",
-    "^lottie-web$",
     "^react-router$",
     "^viem > ox$"
   ],
@@ -1734,8 +1596,6 @@
     "^detect-browser$",
     "^dexie$",
     "^is-mobile$",
-    "^lightweight-charts$",
-    "^lottie-web$",
     "^react-router$",
     "^react-virtuoso$",
     "^scheduler$",
@@ -1748,9 +1608,6 @@
   ],
   "onerror": [
     "^@sentry/core$"
-  ],
-  "onmessage": [
-    "^fflate$"
   ],
   "onunhandledrejection": [
     "^@sentry/core$"
@@ -1784,13 +1641,11 @@
     "^@sentry/utils$",
     "^@zumer/snapdom$",
     "^intersection-observer$",
-    "^lightweight-charts$",
     "^react-idle-timer$",
     "^scheduler$"
   ],
   "postMessage": [
-    "^@metamask/post-message-stream$",
-    "^fflate$"
+    "^@metamask/post-message-stream$"
   ],
   "process": [
     "^@ant-design/cssinjs$",
@@ -1838,7 +1693,6 @@
     "^@rc-component/portal$",
     "^@rc-component/resize-observer$",
     "^@rc-component/select$",
-    "^@rc-component/slider$",
     "^@rc-component/table$",
     "^@rc-component/tabs$",
     "^@rc-component/tree$",
@@ -1850,7 +1704,6 @@
     "^@safe-global/protocol-kit > semver$",
     "^@safe-global/protocol-kit$",
     "^@safe-global/safe-deployments > semver$",
-    "^@sentry/core$",
     "^@sentry/utils$",
     "^@tanstack/query-core$",
     "^@tanstack/react-query$",
@@ -1900,7 +1753,6 @@
     "^stream-http$",
     "^through2 > readable-stream$",
     "^through2$",
-    "^tiny-invariant$",
     "^use-sync-external-store$",
     "^util$"
   ],
@@ -1908,8 +1760,6 @@
     "^@onekeyfe/hd-core > axios$",
     "^@onekeyfe/hd-web-sdk$",
     "^dexie$",
-    "^fflate$",
-    "^lightweight-charts$",
     "^react-dom$",
     "^viem$"
   ],
@@ -1926,7 +1776,6 @@
     "^@dnd-kit/core$",
     "^@metamask/post-message-stream$",
     "^@onekeyfe/hd-web-sdk$",
-    "^@rabby-wallet/hyperliquid-sdk$",
     "^@rc-component/dropdown$",
     "^@rc-component/image$",
     "^@rc-component/portal$",
@@ -1955,9 +1804,6 @@
     "^@rc-component/util$",
     "^@zumer/snapdom$",
     "^ahooks$",
-    "^countup\\.js$",
-    "^lightweight-charts$",
-    "^lottie-web$",
     "^react-smooth$",
     "^react-virtuoso$",
     "^recharts$",
@@ -2007,7 +1853,6 @@
     "^@onekeyfe/hd-core$",
     "^@onekeyfe/hd-web-sdk$",
     "^@rabby-wallet/eth-lattice-keyring$",
-    "^@rabby-wallet/hyperliquid-sdk$",
     "^@rabby-wallet/wc-socket-transport$",
     "^@rc-component/tabs$",
     "^@rc-component/virtual-list$",
@@ -2019,7 +1864,6 @@
     "^ahooks$",
     "^antd$",
     "^dexie$",
-    "^lottie-web$",
     "^p-queue$",
     "^react-idle-timer$",
     "^rxjs$",
@@ -2051,14 +1895,10 @@
     "^@onekeyfe/hd-shared$",
     "^@onekeyfe/hd-transport$",
     "^@onekeyfe/hd-web-sdk$",
-    "^@opensea/seaport-js > ethers$",
     "^@rabby-wallet/eth-walletconnect-keyring$",
     "^@rabby-wallet/gnosis-sdk > axios$",
-    "^@rabby-wallet/hyperliquid-sdk$",
     "^@rabby-wallet/page-provider$",
     "^@rabby-wallet/rabby-api$",
-    "^@rabby-wallet/rabby-swap > web3-eth-abi > web3-utils$",
-    "^@rabby-wallet/rabby-swap > web3-utils$",
     "^@rabby-wallet/wc-socket-transport$",
     "^@rc-component/async-validator$",
     "^@rc-component/form$",
@@ -2072,7 +1912,6 @@
     "^@rc-component/util$",
     "^@rc-component/virtual-list$",
     "^@sentry/browser$",
-    "^@sentry/core$",
     "^@tanstack/query-core$",
     "^@trezor/connect-common$",
     "^@trezor/connect-web$",
@@ -2091,24 +1930,19 @@
     "^async-mutex$",
     "^axios$",
     "^axios-rate-limit$",
-    "^countup\\.js$",
     "^dexie$",
     "^eth-block-tracker$",
     "^ethers > @ethersproject/contracts$",
-    "^fflate$",
     "^gridplus-sdk > ethers$",
     "^gridplus-sdk$",
     "^i18next$",
     "^intersection-observer$",
     "^jszip$",
-    "^lightweight-charts$",
     "^lodash$",
-    "^lottie-web$",
     "^p-queue$",
     "^p-timeout$",
     "^process$",
     "^protobufjs$",
-    "^react-countup$",
     "^react-dom$",
     "^react-i18next$",
     "^react-idle-timer$",
@@ -2117,7 +1951,6 @@
     "^react-virtuoso$",
     "^recharts$",
     "^resize-observer-polyfill$",
-    "^retry$",
     "^rxjs$",
     "^scheduler$",
     "^scrypt-js$",
