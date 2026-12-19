@@ -560,17 +560,6 @@
       "Buffer": "r"
     }
   },
-  "@ethersproject/solidity": {
-    "enable": true,
-    "require": [
-      "@ethersproject/bignumber",
-      "@ethersproject/bytes",
-      "@ethersproject/keccak256",
-      "@ethersproject/logger",
-      "@ethersproject/sha2",
-      "@ethersproject/strings"
-    ]
-  },
   "@ethersproject/strings": {
     "enable": true,
     "require": [
@@ -1891,60 +1880,6 @@
       "setTimeout": "r"
     }
   },
-  "@opensea/seaport-js": {
-    "enable": true,
-    "require": [
-      "@opensea/seaport-js > ethers"
-    ]
-  },
-  "@opensea/seaport-js > @noble/curves": {
-    "enable": true,
-    "require": [
-      "@opensea/seaport-js > @noble/hashes"
-    ],
-    "global": {
-      "TextEncoder": "r"
-    }
-  },
-  "@opensea/seaport-js > @noble/hashes": {
-    "enable": true,
-    "global": {
-      "TextEncoder": "r",
-      "crypto": "r"
-    }
-  },
-  "@opensea/seaport-js > ethers": {
-    "enable": true,
-    "require": [
-      "@opensea/seaport-js > @adraffy/ens-normalize",
-      "@opensea/seaport-js > @noble/curves",
-      "@opensea/seaport-js > @noble/hashes",
-      "@opensea/seaport-js > tslib",
-      "aes-js"
-    ],
-    "global": {
-      "AbortController": "r",
-      "Event": "r",
-      "Headers": "r",
-      "atob": "r",
-      "btoa": "r",
-      "clearTimeout": "r",
-      "console": "r",
-      "crypto": "r",
-      "fetch": "r",
-      "global": "r",
-      "setTimeout": "r"
-    },
-    "disallow": [
-      "WebSocket"
-    ]
-  },
-  "@opensea/seaport-js > tslib": {
-    "enable": true,
-    "global": {
-      "AsyncIterator": "r"
-    }
-  },
   "@peculiar/asn1-schema": {
     "enable": true,
     "require": [
@@ -2629,85 +2564,6 @@
       "process": "r"
     }
   },
-  "@rabby-wallet/hyperliquid-sdk": {
-    "enable": true,
-    "require": [
-      "@rabby-wallet/hyperliquid-sdk > @ethereumjs/util",
-      "@rabby-wallet/hyperliquid-sdk > @metamask/eth-sig-util",
-      "@rabby-wallet/hyperliquid-sdk > @msgpack/msgpack",
-      "buffer",
-      "ethereum-cryptography",
-      "fflate"
-    ],
-    "global": {
-      "AbortController": "r",
-      "Buffer": "r",
-      "WebSocket": "r",
-      "addEventListener": "r",
-      "atob": "r",
-      "clearInterval": "r",
-      "clearTimeout": "r",
-      "console": "r",
-      "fetch": "r",
-      "removeEventListener": "r",
-      "setInterval": "r",
-      "setTimeout": "r"
-    }
-  },
-  "@rabby-wallet/hyperliquid-sdk > @ethereumjs/util": {
-    "enable": true,
-    "require": [
-      "@ethereumjs/rlp",
-      "ethereum-cryptography",
-      "events"
-    ],
-    "global": {
-      "console": "r",
-      "fetch": "r"
-    }
-  },
-  "@rabby-wallet/hyperliquid-sdk > @metamask/eth-sig-util": {
-    "enable": true,
-    "require": [
-      "@rabby-wallet/hyperliquid-sdk > @metamask/eth-sig-util > @ethereumjs/util",
-      "bn.js",
-      "buffer",
-      "ethereum-cryptography",
-      "ethjs-util",
-      "tweetnacl",
-      "tweetnacl-util"
-    ],
-    "global": {
-      "Buffer": "r"
-    }
-  },
-  "@rabby-wallet/hyperliquid-sdk > @metamask/eth-sig-util > @ethereumjs/rlp": {
-    "enable": true,
-    "global": {
-      "TextEncoder": "r"
-    }
-  },
-  "@rabby-wallet/hyperliquid-sdk > @metamask/eth-sig-util > @ethereumjs/util": {
-    "enable": true,
-    "require": [
-      "@rabby-wallet/hyperliquid-sdk > @metamask/eth-sig-util > @ethereumjs/rlp",
-      "buffer",
-      "ethereum-cryptography",
-      "events",
-      "micro-ftch"
-    ],
-    "global": {
-      "Buffer": "r",
-      "console": "r"
-    }
-  },
-  "@rabby-wallet/hyperliquid-sdk > @msgpack/msgpack": {
-    "enable": true,
-    "global": {
-      "TextDecoder": "r",
-      "TextEncoder": "r"
-    }
-  },
   "@rabby-wallet/page-provider": {
     "enable": true,
     "require": [
@@ -2727,6 +2583,7 @@
       "dispatchEvent": "r",
       "document": "r",
       "ethereum": "rw",
+      "hippo": "rw",
       "location": "r",
       "navigator": "r",
       "process": "r",
@@ -2773,13 +2630,6 @@
       "setTimeout": "r"
     }
   },
-  "@rabby-wallet/rabby-bridge": {
-    "enable": true,
-    "require": [
-      "@ethersproject/hash",
-      "@ethersproject/strings"
-    ]
-  },
   "@rabby-wallet/rabby-sign": {
     "enable": true,
     "global": {
@@ -2796,100 +2646,6 @@
       "location": "r",
       "navigator": "r"
     }
-  },
-  "@rabby-wallet/rabby-swap": {
-    "enable": true,
-    "require": [
-      "@ethersproject/abi",
-      "@rabby-wallet/rabby-swap > bignumber.js",
-      "@rabby-wallet/rabby-swap > web3-eth-abi",
-      "@rabby-wallet/rabby-swap > web3-utils",
-      "@uniswap/universal-router-sdk"
-    ],
-    "disallow": [
-      "navigator"
-    ]
-  },
-  "@rabby-wallet/rabby-swap > @ethereumjs/rlp": {
-    "enable": true,
-    "global": {
-      "TextEncoder": "r"
-    }
-  },
-  "@rabby-wallet/rabby-swap > @ethereumjs/util": {
-    "enable": true,
-    "require": [
-      "@rabby-wallet/rabby-swap > @ethereumjs/rlp",
-      "buffer",
-      "ethereum-cryptography",
-      "events",
-      "micro-ftch"
-    ],
-    "global": {
-      "Buffer": "r",
-      "console": "r"
-    }
-  },
-  "@rabby-wallet/rabby-swap > bignumber.js": {
-    "enable": true,
-    "global": {
-      "crypto": "r"
-    }
-  },
-  "@rabby-wallet/rabby-swap > bn.js": {
-    "enable": true,
-    "global": {
-      "Buffer": "r"
-    }
-  },
-  "@rabby-wallet/rabby-swap > web3-eth-abi": {
-    "enable": true,
-    "require": [
-      "@ethersproject/abi",
-      "@rabby-wallet/rabby-swap > web3-eth-abi > web3-utils",
-      "buffer"
-    ]
-  },
-  "@rabby-wallet/rabby-swap > web3-eth-abi > web3-utils": {
-    "enable": true,
-    "require": [
-      "@rabby-wallet/rabby-swap > @ethereumjs/util",
-      "@rabby-wallet/rabby-swap > bn.js",
-      "buffer",
-      "ethereum-bloom-filters",
-      "ethereum-cryptography",
-      "ethjs-unit",
-      "number-to-bn",
-      "randombytes",
-      "utf8"
-    ],
-    "global": {
-      "Buffer": "r",
-      "setTimeout": "r"
-    }
-  },
-  "@rabby-wallet/rabby-swap > web3-utils": {
-    "enable": true,
-    "require": [
-      "@rabby-wallet/rabby-swap > bn.js",
-      "buffer",
-      "ethereum-bloom-filters",
-      "ethereumjs-util",
-      "ethjs-unit",
-      "number-to-bn",
-      "randombytes",
-      "utf8"
-    ],
-    "global": {
-      "Buffer": "r",
-      "setTimeout": "r"
-    }
-  },
-  "@rabby-wallet/staking-sdk": {
-    "enable": true,
-    "require": [
-      "viem"
-    ]
   },
   "@rabby-wallet/wc-browser-utils": {
     "enable": true,
@@ -3234,19 +2990,6 @@
       "setTimeout": "r"
     }
   },
-  "@rc-component/slider": {
-    "enable": true,
-    "require": [
-      "@rc-component/slider > clsx",
-      "@rc-component/util",
-      "react",
-      "react-dom"
-    ],
-    "global": {
-      "document": "r",
-      "process": "r"
-    }
-  },
   "@rc-component/switch": {
     "enable": true,
     "require": [
@@ -3538,72 +3281,34 @@
   "@sentry/browser": {
     "enable": true,
     "require": [
-      "@sentry/browser-utils",
       "@sentry/core"
     ],
     "global": {
-      "WebAssembly": "r",
-      "XMLHttpRequest": "r",
       "__SENTRY_DEBUG__": "r",
-      "__SENTRY_RELEASE__": "r",
-      "console": "r",
-      "document": "r",
       "setTimeout": "r"
-    }
-  },
-  "@sentry/browser-utils": {
-    "enable": true,
-    "require": [
-      "@sentry/core"
-    ],
-    "global": {
-      "Element": "r",
-      "HTMLElement": "r",
-      "Node": "r",
-      "URL": "r",
-      "XMLHttpRequest": "r",
-      "__SENTRY_DEBUG__": "r",
-      "clearTimeout": "r"
     }
   },
   "@sentry/core": {
     "enable": false,
-    "require": [
-      "process"
-    ],
     "global": {
-      "DOMError": "r",
-      "DOMException": "r",
-      "EdgeRuntime": "r",
       "Element": "r",
-      "ErrorEvent": "r",
       "Event": "r",
-      "HTMLElement": "r",
-      "Headers": "r",
       "Request": "r",
-      "Response": "r",
       "SENTRY_RELEASE": "r",
       "SENTRY_SDK_SOURCE": "r",
-      "TextDecoder": "r",
-      "TextEncoder": "r",
-      "URL": "r",
       "URLSearchParams": "r",
       "XMLHttpRequest": "r",
-      "__SENTRY_BROWSER_BUNDLE__": "r",
       "__SENTRY_DEBUG__": "r",
-      "__SENTRY_TRACING__": "r",
       "__SENTRY__": "rw",
       "_debugIds": "r",
       "_sentryDebugIds": "r",
       "_sentryModuleMetadata": "r",
       "_sentryWrappedDepth": "rw",
       "addEventListener": "r",
-      "clearTimeout": "r",
       "console": "r",
       "crypto": "r",
       "document": "r",
       "fetch": "rw",
-      "global": "r",
       "history": "r",
       "location": "r",
       "msCrypto": "r",
@@ -3611,9 +3316,7 @@
       "onerror": "rw",
       "onunhandledrejection": "rw",
       "performance": "r",
-      "process": "r",
-      "removeEventListener": "r",
-      "setTimeout": "r"
+      "removeEventListener": "r"
     }
   },
   "@sentry/hub": {
@@ -3868,110 +3571,6 @@
       "clearTimeout": "r",
       "setTimeout": "r"
     }
-  },
-  "@uniswap/router-sdk": {
-    "enable": true,
-    "require": [
-      "@ethersproject/solidity",
-      "@uniswap/sdk-core",
-      "@uniswap/v2-sdk",
-      "@uniswap/v3-sdk",
-      "@uniswap/v4-sdk",
-      "jsbi",
-      "tiny-invariant"
-    ]
-  },
-  "@uniswap/sdk-core": {
-    "enable": true,
-    "require": [
-      "@ethersproject/address",
-      "@ethersproject/bignumber",
-      "@ethersproject/bytes",
-      "@uniswap/sdk-core > @ethersproject/keccak256",
-      "@uniswap/sdk-core > @ethersproject/strings",
-      "big.js",
-      "decimal.js-light",
-      "jsbi",
-      "tiny-invariant",
-      "toformat"
-    ]
-  },
-  "@uniswap/sdk-core > @ethersproject/keccak256": {
-    "enable": true,
-    "require": [
-      "@ethersproject/bytes",
-      "js-sha3"
-    ]
-  },
-  "@uniswap/sdk-core > @ethersproject/strings": {
-    "enable": true,
-    "require": [
-      "@ethersproject/bytes",
-      "@ethersproject/logger"
-    ]
-  },
-  "@uniswap/universal-router-sdk": {
-    "enable": true,
-    "require": [
-      "@ethersproject/abi",
-      "@ethersproject/address",
-      "@ethersproject/bignumber",
-      "@ethersproject/bytes",
-      "@ethersproject/random",
-      "@uniswap/router-sdk",
-      "@uniswap/sdk-core",
-      "@uniswap/universal-router",
-      "@uniswap/universal-router-sdk > bignumber.js",
-      "@uniswap/v2-sdk",
-      "@uniswap/v3-sdk",
-      "@uniswap/v4-sdk",
-      "ethers",
-      "jsbi",
-      "tiny-invariant"
-    ]
-  },
-  "@uniswap/universal-router-sdk > bignumber.js": {
-    "enable": true,
-    "global": {
-      "crypto": "r"
-    }
-  },
-  "@uniswap/v2-sdk": {
-    "enable": true,
-    "require": [
-      "@ethersproject/address",
-      "@ethersproject/bignumber",
-      "@ethersproject/solidity",
-      "@uniswap/sdk-core",
-      "jsbi",
-      "tiny-invariant"
-    ]
-  },
-  "@uniswap/v3-sdk": {
-    "enable": true,
-    "require": [
-      "@ethersproject/abi",
-      "@ethersproject/address",
-      "@ethersproject/solidity",
-      "@uniswap/sdk-core",
-      "@uniswap/v3-periphery",
-      "jsbi",
-      "tiny-invariant"
-    ]
-  },
-  "@uniswap/v4-sdk": {
-    "enable": true,
-    "require": [
-      "@ethersproject/abi",
-      "@ethersproject/constants",
-      "@ethersproject/solidity",
-      "@uniswap/sdk-core",
-      "@uniswap/v3-periphery",
-      "@uniswap/v3-sdk",
-      "ethers",
-      "jsbi",
-      "tiny-invariant"
-    ]
   },
   "@walletconnect/core": {
     "enable": true,
@@ -4345,7 +3944,6 @@
       "clearTimeout": "r",
       "console": "r",
       "document": "r",
-      "localStorage": "r",
       "navigator": "r",
       "pageXOffset": "r",
       "pageYOffset": "r",
@@ -4379,7 +3977,6 @@
       "@rc-component/pagination",
       "@rc-component/resize-observer",
       "@rc-component/select",
-      "@rc-component/slider",
       "@rc-component/switch",
       "@rc-component/table",
       "@rc-component/tabs",
@@ -4499,12 +4096,6 @@
     "require": [
       "safe-buffer"
     ]
-  },
-  "big.js": {
-    "enable": true,
-    "global": {
-      "define": "r"
-    }
   },
   "bignumber.js": {
     "enable": true,
@@ -4795,19 +4386,6 @@
     "require": [
       "buffer"
     ]
-  },
-  "countup.js": {
-    "enable": true,
-    "global": {
-      "IntersectionObserver": "r",
-      "cancelAnimationFrame": "r",
-      "clearTimeout": "r",
-      "console": "r",
-      "define": "r",
-      "document": "r",
-      "requestAnimationFrame": "r",
-      "setTimeout": "r"
-    }
   },
   "crc": {
     "enable": true,
@@ -5340,14 +4918,14 @@
       "@ethersproject/rlp",
       "@ethersproject/sha2",
       "@ethersproject/signing-key",
-      "@ethersproject/solidity",
       "@ethersproject/strings",
       "@ethersproject/transactions",
       "@ethersproject/units",
       "@ethersproject/wallet",
       "@ethersproject/web",
       "@ethersproject/wordlists",
-      "ethers > @ethersproject/contracts"
+      "ethers > @ethersproject/contracts",
+      "ethers > @ethersproject/solidity"
     ],
     "global": {
       "_ethers": "rw"
@@ -5369,6 +4947,17 @@
     "global": {
       "setTimeout": "r"
     }
+  },
+  "ethers > @ethersproject/solidity": {
+    "enable": true,
+    "require": [
+      "@ethersproject/bignumber",
+      "@ethersproject/bytes",
+      "@ethersproject/keccak256",
+      "@ethersproject/logger",
+      "@ethersproject/sha2",
+      "@ethersproject/strings"
+    ]
   },
   "ethjs-unit": {
     "enable": true,
@@ -5406,27 +4995,6 @@
       "md5.js",
       "safe-buffer"
     ]
-  },
-  "fancy-canvas": {
-    "enable": true,
-    "global": {
-      "ResizeObserver": "r",
-      "document": "r"
-    }
-  },
-  "fflate": {
-    "enable": true,
-    "global": {
-      "Blob": "r",
-      "TextDecoder": "r",
-      "TextEncoder": "r",
-      "URL": "r",
-      "Worker": "r",
-      "onmessage": "rw",
-      "postMessage": "r",
-      "queueMicrotask": "r",
-      "setTimeout": "r"
-    }
   },
   "for-each": {
     "enable": true,
@@ -6022,29 +5590,6 @@
       "Buffer": "r"
     }
   },
-  "lightweight-charts": {
-    "enable": true,
-    "require": [
-      "fancy-canvas"
-    ],
-    "global": {
-      "Image": "r",
-      "ResizeObserver": "r",
-      "URL": "r",
-      "cancelAnimationFrame": "r",
-      "chrome": "r",
-      "clearTimeout": "r",
-      "devicePixelRatio": "r",
-      "document": "r",
-      "getComputedStyle": "r",
-      "location": "r",
-      "navigator": "r",
-      "performance": "r",
-      "queueMicrotask": "r",
-      "requestAnimationFrame": "r",
-      "setTimeout": "r"
-    }
-  },
   "lodash": {
     "enable": true,
     "global": {
@@ -6062,42 +5607,6 @@
     "enable": true,
     "global": {
       "WebAssembly": "r"
-    }
-  },
-  "lottie-react": {
-    "enable": true,
-    "require": [
-      "lottie-web",
-      "react"
-    ],
-    "global": {
-      "define": "r",
-      "document": "r",
-      "innerHeight": "r"
-    }
-  },
-  "lottie-web": {
-    "enable": true,
-    "global": {
-      "Blob": "r",
-      "Howl": "r",
-      "Image": "r",
-      "OffscreenCanvas": "r",
-      "URL": "r",
-      "Worker": "r",
-      "XMLHttpRequest": "r",
-      "bodymovin": "rw",
-      "clearInterval": "r",
-      "console": "r",
-      "define": "r",
-      "devicePixelRatio": "r",
-      "document": "r",
-      "eval": "r",
-      "location": "r",
-      "navigator": "r",
-      "requestAnimationFrame": "r",
-      "setInterval": "r",
-      "setTimeout": "r"
     }
   },
   "lru-cache": {
@@ -6339,15 +5848,6 @@
       "setTimeout": "r"
     }
   },
-  "p-retry": {
-    "enable": true,
-    "require": [
-      "retry"
-    ],
-    "global": {
-      "DOMException": "r"
-    }
-  },
   "p-timeout": {
     "enable": true,
     "global": {
@@ -6503,20 +6003,6 @@
       "process": "r"
     }
   },
-  "react-countup": {
-    "enable": true,
-    "require": [
-      "countup.js",
-      "react"
-    ],
-    "global": {
-      "Element": "r",
-      "clearTimeout": "r",
-      "console": "r",
-      "document": "r",
-      "setTimeout": "r"
-    }
-  },
   "react-dom": {
     "enable": true,
     "require": [
@@ -6605,20 +6091,6 @@
     ],
     "global": {
       "console": "r"
-    }
-  },
-  "react-resize-detector": {
-    "enable": true,
-    "require": [
-      "lodash",
-      "react",
-      "react-dom"
-    ],
-    "global": {
-      "Element": "r",
-      "HTMLDocument": "r",
-      "ResizeObserver": "r",
-      "document": "r"
     }
   },
   "react-router": {
@@ -6753,7 +6225,6 @@
       "d3-shape",
       "lodash",
       "react",
-      "react-resize-detector",
       "react-smooth",
       "recharts > eventemitter3",
       "recharts > react-is",
@@ -6843,14 +6314,6 @@
       "global": "r",
       "removeEventListener": "r",
       "requestAnimationFrame": "r",
-      "setTimeout": "r"
-    }
-  },
-  "retry": {
-    "enable": true,
-    "global": {
-      "clearTimeout": "r",
-      "console": "r",
       "setTimeout": "r"
     }
   },
@@ -7112,12 +6575,6 @@
     "require": [
       "through2 > safe-buffer"
     ]
-  },
-  "tiny-invariant": {
-    "enable": true,
-    "global": {
-      "process": "r"
-    }
   },
   "to-buffer": {
     "enable": true,
