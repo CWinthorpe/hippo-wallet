@@ -2,7 +2,7 @@
   "manifest_version": 2,
   "name": "__MSG_appName__",
   "short_name": "__MSG_appName__",
-  "version": "0.94.21",
+  "version": "0.94.22",
   "default_locale": "en",
   "description": "__MSG_appDescription__",
   "icons": {
@@ -34,8 +34,15 @@
   "content_scripts": [
     {
       "all_frames": true,
-      "js": ["webextension-polyfill.js", "content-script.js"],
-      "matches": ["file://*/*", "http://*/*", "https://*/*"],
+      "js": [
+        "webextension-polyfill.js",
+        "content-script.js"
+      ],
+      "matches": [
+        "file://*/*",
+        "http://*/*",
+        "https://*/*"
+      ],
       "run_at": "document_start"
     },
     {
@@ -65,6 +72,8 @@
     "notifications",
     "contextMenus"
   ],
-  "web_accessible_resources": ["pageProvider.js"],
+  "web_accessible_resources": [
+    "pageProvider.js"
+  ],
   "homepage_url": "https://github.com/CWinthorpe/hippo-wallet"
 }

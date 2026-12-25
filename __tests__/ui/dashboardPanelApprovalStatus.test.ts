@@ -37,23 +37,7 @@ jest.mock('@/ui/store', () => ({
 jest.mock('@/ui/hooks/usePreference', () => ({
   useThemeMode: () => ({ isDarkTheme: false }),
 }));
-jest.mock('@/ui/views/Perps/hooks/usePerpsHomePnl', () => ({
-  usePerpsHomePnl: () => ({}),
-}));
-jest.mock('@/ui/views/Perps/hooks/usePerpsDefaultAccount', () => ({
-  usePerpsDefaultAccount: jest.fn(),
-}));
-jest.mock(
-  '@/ui/views/Dashboard/components/DashboardPanel/PerpsHomeBalance',
-  () => ({ PerpsHomeBalance: () => null })
-);
 jest.mock('@/ui/component/RateModal/RateModal', () => () => null);
-jest.mock('@/ui/views/Dashboard/components/EcologyPopup', () => ({
-  EcologyPopup: () => null,
-}));
-jest.mock('@/ui/views/Dashboard/components/RabbyPointsPopup', () => ({
-  RabbyPointsPopup: () => null,
-}));
 jest.mock('@/ui/views/Dashboard/components/RecentConnections', () => ({
   RecentConnectionsPopup: () => null,
 }));

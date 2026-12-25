@@ -297,7 +297,7 @@ describe('ethSendTransaction blocked address check', () => {
         serializedTransaction: '0x76ff',
       } as any);
       jest
-        .mocked(RPCService.defaultRPCSubmitTxWithFallback)
+        .mocked(RPCService.submitRawTransaction)
         .mockRejectedValueOnce({ code: -32000, message: nodeMessage });
       jest
         .mocked(transactionOpenapi.submitTxV2)
@@ -356,7 +356,7 @@ describe('ethSendTransaction blocked address check', () => {
       'The transaction signing request is no longer active.'
     );
     expect(isUserCancelledSigningError(error)).toBe(true);
-    expect(RPCService.defaultRPCSubmitTxWithFallback).not.toHaveBeenCalled();
+    expect(RPCService.submitRawTransaction).not.toHaveBeenCalled();
     expect(transactionOpenapi.submitTxV2).not.toHaveBeenCalled();
   });
 });
