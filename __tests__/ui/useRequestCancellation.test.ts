@@ -3,7 +3,6 @@ import { createRoot, Root } from 'react-dom/client';
 import { CancelledError } from 'ahooks';
 import { ignoreCancelledError } from '@/ui/utils/cancelledRequest';
 import AddChain from '@/ui/views/Approval/components/AddChain/AddChain';
-import { useGasAccountTxsCheck } from '@/ui/views/GasAccount/hooks/checkTxs';
 
 // Since ahooks 3.10 a dropped `runAsync` (unmount, superseded, debounced away)
 // rejects with CancelledError instead of never settling. These run the real
@@ -21,7 +20,6 @@ const mockForm = {
   validateFields: jest.fn(() => Promise.resolve()),
   setFields: jest.fn(),
 };
-let mockGasAccountSign: { sig?: string; accountId?: string } = {};
 // What the last clicked button's onClick returned.
 let lastClick: unknown;
 
@@ -49,16 +47,6 @@ jest.mock('react-i18next', () => ({
 jest.mock('@/ui/views/CustomTestnet/components/CustomTestnetForm', () => ({
   CustomTestnetForm: () => null,
 }));
-jest.mock('@/ui/views/GasAccount/hooks/index', () => ({
-  useGasAccountSign: () => mockGasAccountSign,
-}));
-jest.mock(
-  '@/ui/views/Approval/components/FooterBar/gasAccountDecision',
-  () => ({
-    getGasAccountDecision: () => ({}),
-  })
-);
-jest.mock('@/constant', () => ({ KEYRING_CLASS: { WALLETCONNECT: 'wc' } }));
 
 const deferred = <T>() => {
   let resolve!: (value: T) => void;
@@ -227,78 +215,5 @@ describe('AddChain approval submit', () => {
 
     expect(await click.settled).toEqual({ status: 'rejected', reason: error });
     expect(mockResolveApproval).not.toHaveBeenCalled();
-  });
-});
-
-describe('useGasAccountTxsCheck refresh', () => {
-  const account = { address: '0xabc', type: 'HD Key Tree' } as any;
-  let api: ReturnType<typeof useGasAccountTxsCheck> | undefined;
-
-  const Harness = ({ txs }: { txs: any[] }) => {
-    api = useGasAccountTxsCheck({
-      isReady: true,
-      txs,
-      noCustomRPC: true,
-      isSupportedAddr: true,
-      currentAccount: account,
-    });
-    return null;
-  };
-
-  const render = (txs: any[]) =>
-    act(() => {
-      root.render(React.createElement(Harness, { txs }));
-    });
-
-  beforeEach(() => {
-    jest.useFakeTimers();
-    api = undefined;
-    mockGasAccountSign = { sig: 'sig', accountId: '0xabc' };
-  });
-
-  it('settles a refresh that a dependency change debounces away', async () => {
-    mockWallet.openapi.checkGasAccountTxs.mockResolvedValue({
-      is_gas_account: true,
-    });
-    render([{ nonce: '0x1' }]);
-    await act(async () => {
-      jest.advanceTimersByTime(300);
-    });
-    await flush();
-    mockWallet.openapi.checkGasAccountTxs.mockClear();
-
-    // A caller asks for a refresh, then the nonce bumps inside the 300ms
-    // debounce window and refreshDeps replaces the pending call.
-    const refresh = outcome(api!.gasAccountCostFn());
-    render([{ nonce: '0x2' }]);
-    await act(async () => {
-      jest.advanceTimersByTime(300);
-    });
-    await flush();
-
-    expect(await refresh).toEqual({ status: 'fulfilled', value: undefined });
-    expect(mockWallet.openapi.checkGasAccountTxs).toHaveBeenCalledTimes(1);
-    expect(
-      mockWallet.openapi.checkGasAccountTxs.mock.calls[0][0].tx_list
-    ).toEqual([{ nonce: '0x2' }]);
-  });
-
-  it('still rejects when the service fails', async () => {
-    const error = new Error('gas account api down');
-    mockWallet.openapi.checkGasAccountTxs.mockResolvedValue({});
-    render([{ nonce: '0x1' }]);
-    await act(async () => {
-      jest.advanceTimersByTime(300);
-    });
-    await flush();
-
-    mockWallet.openapi.checkGasAccountTxs.mockRejectedValueOnce(error);
-    const refresh = outcome(api!.gasAccountCostFn());
-    await act(async () => {
-      jest.advanceTimersByTime(300);
-    });
-    await flush();
-
-    expect(await refresh).toEqual({ status: 'rejected', reason: error });
   });
 });

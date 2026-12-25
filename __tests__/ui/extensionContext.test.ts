@@ -120,7 +120,7 @@ describe('bootstrap fallback copy', () => {
         )
       );
       expect(messages.global.reopenRabbyAfterContextLoss).toEqual(
-        expect.stringContaining('Rabby')
+        expect.stringContaining('Hippo')
       );
     });
   });
