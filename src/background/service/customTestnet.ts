@@ -16,7 +16,6 @@ import {
   withTimeout,
 } from 'background/utils';
 import { BigNumber } from 'bignumber.js';
-import { isZeroAddress } from 'ethereumjs-util';
 import { omitBy, sortBy } from 'lodash';
 import { nanoid } from 'nanoid';
 import {
@@ -29,6 +28,7 @@ import {
   getContract,
   http,
   isAddress,
+  zeroAddress,
 } from 'viem';
 import {
   estimateGas,
@@ -1365,7 +1365,7 @@ class CustomTestnetService {
 
           return {
             action: {
-              type: isZeroAddress(_to) ? 'revoke_nft' : 'approve_nft',
+              type: _to === zeroAddress ? 'revoke_nft' : 'approve_nft',
               data: {
                 spender: _to,
                 nft: {

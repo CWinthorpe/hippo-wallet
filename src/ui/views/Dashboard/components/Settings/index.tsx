@@ -60,7 +60,6 @@ import { TooltipV6 } from '@/ui/component/Tooltip/TooltipV6';
 
 import IconIntro from 'ui/assets/dashboard/dapp-account-intro.png';
 
-import { useAsync } from 'react-use';
 import Contacts from '../Contacts';
 import { RecentConnectionsPopup } from '../RecentConnections';
 import SwitchThemeModal from './components/SwitchThemeModal';
@@ -871,13 +870,26 @@ const SettingsInner = ({
     });
   };
 
-  const { value: hasNewVersion = false } = useAsync(async () => {
-    const data = await wallet.openapi.getLatestVersion();
-
-    return (
-      compareVersions(process.env.release || '0.0.0', data.version_tag) === -1
-    );
-  });
+  const [hasNewVersion, setHasNewVersion] = useState(false);
+  useEffect(() => {
+    let mounted = true;
+    wallet.openapi
+      .getLatestVersion()
+      .then((data) => {
+        if (mounted) {
+          setHasNewVersion(
+            compareVersions(
+              process.env.release || '0.0.0',
+              data.version_tag
+            ) === -1
+          );
+        }
+      })
+      .catch(() => undefined);
+    return () => {
+      mounted = false;
+    };
+  }, [wallet]);
 
   const [biometricSupported, setBiometricSupported] = useState(false);
 
@@ -1459,7 +1471,7 @@ const SettingsInner = ({
                         // One rounded group; a hovered row is rounded on its own.
                         'rounded-none first:rounded-t-[6px] last:rounded-b-[6px] hover:rounded-[6px]',
                         data.className,
-                        data.description &&
+                        !!data.description &&
                           'has-desc pt-12 items-start [&>.field-slot]:overflow-visible'
                       )}
                     >

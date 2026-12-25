@@ -37,23 +37,22 @@ function useIsDarkMode() {
 const uiTypes = getUiType();
 
 function isFinalDarkMode(themeMode: DARK_MODE_TYPE, isDarkOnSystem: boolean) {
-  const userSelectedDark = themeMode === DARK_MODE_TYPE.dark;
-  const useSystemAndOnDark =
-    themeMode === DARK_MODE_TYPE.system && isDarkOnSystem;
+  const isDark =
+    themeMode === DARK_MODE_TYPE.dark ||
+    (themeMode === DARK_MODE_TYPE.system && isDarkOnSystem);
 
   if (process.env.DEBUG) {
-    return userSelectedDark || useSystemAndOnDark;
+    return isDark;
   }
 
   if (uiTypes.isTab) {
     const hashValue = window.location.hash?.split('?')?.[0];
 
     return (
-      userSelectedDark &&
+      isDark &&
       (hashValue?.startsWith('#/new-user/') ||
         [
           '#/import/mnemonics',
-
           '#/import/select-address',
 
           '#/pending-detail',
@@ -73,7 +72,7 @@ function isFinalDarkMode(themeMode: DARK_MODE_TYPE, isDarkOnSystem: boolean) {
     );
   }
 
-  return userSelectedDark;
+  return isDark;
 }
 
 export function useThemeModeOnMain() {

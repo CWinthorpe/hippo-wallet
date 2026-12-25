@@ -15,6 +15,7 @@
     "^@onekeyfe/hd-core$",
     "^@onekeyfe/hd-transport$",
     "^@onekeyfe/hd-web-sdk$",
+    "^@reduxjs/toolkit$",
     "^@tanstack/query-core$",
     "^@trezor/utils$",
     "^@walletconnect/core$",
@@ -22,10 +23,15 @@
     "^dexie$",
     "^gridplus-sdk > ethers$",
     "^gridplus-sdk$",
+    "^react-dom$",
     "^react-router$",
+    "^recharts$",
     "^stream-http$",
     "^viem$",
     "^xstate$"
+  ],
+  "AbortSignal": [
+    "^react-dom$"
   ],
   "AnimationEvent": [
     "^@rc-component/motion$",
@@ -48,6 +54,7 @@
     "^dexie$",
     "^jszip$",
     "^react-idle-timer$",
+    "^recharts > es-toolkit$",
     "^stream-http$"
   ],
   "BlobBuilder": [
@@ -175,7 +182,8 @@
     "^web3-utils$"
   ],
   "CSS": [
-    "^@zumer/snapdom$"
+    "^@zumer/snapdom$",
+    "^react-dom$"
   ],
   "CSSINJS_STATISTIC": [
     "^@ant-design/cssinjs-utils$"
@@ -217,6 +225,9 @@
   "DOMMatrix": [
     "^@zumer/snapdom$"
   ],
+  "DOMRect": [
+    "^react-dom$"
+  ],
   "DOMRectReadOnly": [
     "^resize-observer-polyfill$"
   ],
@@ -240,7 +251,12 @@
     "^@sentry/core$",
     "^@sentry/utils$",
     "^@zumer/snapdom$",
+    "^recharts$",
     "^resize-observer-polyfill$"
+  ],
+  "ErrorEvent": [
+    "^react$",
+    "^react-dom$"
   ],
   "Event": [
     "^@rabby-wallet/page-provider$",
@@ -251,6 +267,7 @@
   "File": [
     "^@zumer/snapdom$",
     "^dexie$",
+    "^recharts > es-toolkit$",
     "^zod$"
   ],
   "FileList": [
@@ -280,6 +297,7 @@
     "^@rabby-wallet/gnosis-sdk > axios$",
     "^axios$",
     "^form-data$",
+    "^react-dom$",
     "^react-router$"
   ],
   "HTMLBodyElement": [
@@ -298,7 +316,9 @@
     "^@zxing/browser$",
     "^antd$",
     "^object-inspect$",
-    "^react-router$"
+    "^react-dom$",
+    "^react-router$",
+    "^recharts$"
   ],
   "HTMLEmbedElement": [
     "^@zumer/snapdom$"
@@ -359,11 +379,7 @@
   "IntersectionObserver": [
     "^ahooks$",
     "^antd$",
-    "^intersection-observer$",
     "^react-router$"
-  ],
-  "IntersectionObserverEntry": [
-    "^intersection-observer$"
   ],
   "JS_MD5_NO_ARRAY_BUFFER": [
     "^js-md5$"
@@ -410,9 +426,6 @@
     "^@trezor/protobuf > protobufjs$",
     "^protobufjs$"
   ],
-  "MSApp": [
-    "^react-dom$"
-  ],
   "MSBlobBuilder": [
     "^@onekeyfe/hd-web-sdk$",
     "^jszip$"
@@ -445,7 +458,8 @@
   "Node": [
     "^@rc-component/input-number$",
     "^@zumer/snapdom$",
-    "^antd$"
+    "^antd$",
+    "^react-dom$"
   ],
   "NodeFilter": [
     "^@zumer/snapdom$"
@@ -479,6 +493,7 @@
     "^@rc-component/resize-observer$",
     "^antd$",
     "^react-virtuoso$",
+    "^recharts$",
     "^resize-observer-polyfill$"
   ],
   "Response": [
@@ -558,12 +573,14 @@
     "^ethereum-cryptography$",
     "^gridplus-sdk > @scure/base$",
     "^micro-ftch$",
+    "^micromark$",
     "^multiformats$",
     "^nofilter$",
+    "^ox$",
     "^react-router$",
     "^uint8arrays > multiformats$",
     "^uint8arrays$",
-    "^viem > ox$",
+    "^vfile$",
     "^viem$"
   ],
   "TextEncoder": [
@@ -627,11 +644,12 @@
     "^gridplus-sdk > @scure/base$",
     "^gridplus-sdk > ethers > @noble/hashes$",
     "^multiformats$",
+    "^ox > @noble/curves$",
+    "^ox$",
     "^react-router$",
     "^uint8arrays > multiformats$",
     "^uint8arrays$",
     "^viem > @noble/curves$",
-    "^viem > ox$",
     "^viem$",
     "^web3-utils > @ethereumjs/rlp$"
   ],
@@ -716,7 +734,6 @@
   "WebSocket": [
     "^@bitboxswiss/bitbox-api$",
     "^@coinbase/wallet-sdk$",
-    "^@ethersproject/providers$",
     "^@rabby-wallet/wc-socket-transport$",
     "^@trezor/websocket-client$",
     "^@walletconnect/jsonrpc-ws-connection$",
@@ -760,7 +777,11 @@
   "__REACT_DEVTOOLS_GLOBAL_HOOK__": [
     "^react-dom$"
   ],
+  "__REDUX_DEVTOOLS_EXTENSION_COMPOSE__": [
+    "^@reduxjs/toolkit$"
+  ],
   "__REDUX_DEVTOOLS_EXTENSION__": [
+    "^@reduxjs/toolkit$",
     "^zustand$"
   ],
   "__SENTRY_BROWSER_BUNDLE__": [
@@ -887,11 +908,7 @@
     "^react-dom$",
     "^react-idle-timer$",
     "^react-router$",
-    "^recharts$",
     "^resize-observer-polyfill$"
-  ],
-  "assert": [
-    "^reduce-css-calc$"
   ],
   "atob": [
     "^@ethersproject/base64$",
@@ -926,6 +943,7 @@
     "^gridplus-sdk > ethers$",
     "^micro-ftch$",
     "^pvtsutils$",
+    "^react-dom$",
     "^style-loader$",
     "^tweetnacl-util$",
     "^unstorage$",
@@ -937,8 +955,8 @@
   ],
   "cancelAnimationFrame": [
     "^@rc-component/util$",
+    "^@reduxjs/toolkit$",
     "^ahooks$",
-    "^react-smooth$",
     "^recharts$"
   ],
   "chrome": [
@@ -950,12 +968,8 @@
     "^@trezor/connect-web$",
     "^webextension-polyfill$"
   ],
-  "classNames": [
-    "^classnames$"
-  ],
   "clearImmediate": [
-    "^jszip$",
-    "^recharts$"
+    "^jszip$"
   ],
   "clearInterval": [
     "^@coinbase/wallet-sdk > rxjs$",
@@ -1009,6 +1023,7 @@
     "^@rc-component/trigger$",
     "^@rc-component/util$",
     "^@rc-component/virtual-list$",
+    "^@reduxjs/toolkit$",
     "^@tanstack/query-core$",
     "^@trezor/connect-web$",
     "^@trezor/utils$",
@@ -1031,6 +1046,7 @@
     "^react-idle-timer$",
     "^react-router$",
     "^react-virtuoso$",
+    "^recharts > es-toolkit$",
     "^recharts$",
     "^rxjs$",
     "^scheduler$",
@@ -1106,6 +1122,7 @@
     "^@rc-component/form$",
     "^@rc-component/table$",
     "^@rc-component/util$",
+    "^@reduxjs/toolkit$",
     "^@safe-global/api-kit > semver$",
     "^@safe-global/protocol-kit > semver$",
     "^@safe-global/safe-deployments > semver$",
@@ -1142,15 +1159,15 @@
     "^gridplus-sdk > ethers$",
     "^gridplus-sdk$",
     "^i18next$",
+    "^react$",
     "^react-dom$",
     "^react-i18next$",
     "^react-idle-timer$",
-    "^react-markdown$",
+    "^react-redux$",
     "^react-router$",
-    "^react-smooth$",
-    "^react-use$",
     "^react-virtuoso$",
-    "^recharts$",
+    "^recharts > reselect$",
+    "^redux$",
     "^scheduler$",
     "^semver$",
     "^uint8arrays > multiformats$",
@@ -1225,14 +1242,14 @@
     "^gridplus-sdk > ethers$",
     "^gridplus-sdk > uuid$",
     "^nanoid$",
+    "^ox$",
     "^pbkdf2$",
     "^randombytes$",
     "^randomfill$",
     "^reflect-metadata$",
     "^tweetnacl$",
     "^uint8arrays > multiformats$",
-    "^uuid$",
-    "^viem > ox$"
+    "^uuid$"
   ],
   "dcodeIO": [
     "^@onekeyfe/hd-web-sdk$",
@@ -1258,7 +1275,6 @@
     "^bytebuffer > long$",
     "^bytebuffer$",
     "^cbor-sync$",
-    "^classnames$",
     "^crc-32$",
     "^crypto-js$",
     "^dayjs$",
@@ -1282,11 +1298,14 @@
   ],
   "devicePixelRatio": [
     "^@zumer/snapdom$",
-    "^qrcode\\.react$"
+    "^qrcode\\.react$",
+    "^react-dom$"
   ],
   "dispatchEvent": [
     "^@rabby-wallet/page-provider$",
-    "^dexie$"
+    "^dexie$",
+    "^react$",
+    "^react-dom$"
   ],
   "document": [
     "^@ant-design/cssinjs$",
@@ -1331,19 +1350,20 @@
     "^debug$",
     "^decode-named-character-reference$",
     "^detect-browser$",
-    "^intersection-observer$",
     "^is-callable$",
     "^jpeg-js$",
+    "^ox$",
     "^react-dom$",
     "^react-idle-timer$",
+    "^react-redux$",
     "^react-router$",
     "^react-virtuoso$",
+    "^recharts > use-sync-external-store$",
     "^recharts$",
     "^resize-observer-polyfill$",
     "^scroll-into-view-if-needed$",
     "^style-loader$",
-    "^use-sync-external-store$",
-    "^viem > ox$"
+    "^use-sync-external-store$"
   ],
   "downloadLogsBlobInBrowser": [
     "^@walletconnect/core$"
@@ -1409,7 +1429,7 @@
     "^@zumer/snapdom$",
     "^antd$",
     "^compute-scroll-into-view$",
-    "^intersection-observer$",
+    "^react-dom$",
     "^react-virtuoso$",
     "^recharts$",
     "^scroll-into-view-if-needed$"
@@ -1454,6 +1474,7 @@
     "^randombytes$",
     "^randomfill$",
     "^readable-stream$",
+    "^recharts > es-toolkit$",
     "^reflect-metadata$",
     "^resize-observer-polyfill$",
     "^stream-http$",
@@ -1484,7 +1505,8 @@
     "^@rc-component/portal$",
     "^@rc-component/table$",
     "^@trezor/env-utils$",
-    "^compute-scroll-into-view$"
+    "^compute-scroll-into-view$",
+    "^react-dom$"
   ],
   "innerWidth": [
     "^@rc-component/image$",
@@ -1533,13 +1555,15 @@
     "^@zumer/snapdom$",
     "^axios$",
     "^dexie$",
-    "^react-router$",
-    "^viem > ox$"
+    "^ox$",
+    "^react-router$"
   ],
   "matchMedia": [
     "^@zumer/snapdom$",
     "^antd$",
-    "^react-router$"
+    "^react-dom$",
+    "^react-router$",
+    "^recharts$"
   ],
   "msCrypto": [
     "^@imkey/web3-provider$",
@@ -1558,6 +1582,9 @@
   ],
   "nacl": [
     "^tweetnacl$"
+  ],
+  "navigation": [
+    "^react-dom$"
   ],
   "navigator": [
     "^@bitboxswiss/bitbox-api$",
@@ -1596,11 +1623,12 @@
     "^detect-browser$",
     "^dexie$",
     "^is-mobile$",
+    "^ox$",
+    "^react-dom$",
+    "^react-redux$",
     "^react-router$",
     "^react-virtuoso$",
-    "^scheduler$",
     "^ua-parser-js$",
-    "^viem > ox$",
     "^zod$"
   ],
   "nodeName": [
@@ -1625,14 +1653,12 @@
     "^@rc-component/color-picker$",
     "^@rc-component/table$",
     "^ahooks$",
-    "^antd$",
-    "^recharts$"
+    "^antd$"
   ],
   "pageYOffset": [
     "^@rc-component/color-picker$",
     "^@rc-component/table$",
-    "^ahooks$",
-    "^recharts$"
+    "^ahooks$"
   ],
   "performance": [
     "^@imkey/web3-provider$",
@@ -1640,8 +1666,9 @@
     "^@sentry/core$",
     "^@sentry/utils$",
     "^@zumer/snapdom$",
-    "^intersection-observer$",
+    "^react-dom$",
     "^react-idle-timer$",
+    "^recharts$",
     "^scheduler$"
   ],
   "postMessage": [
@@ -1699,6 +1726,8 @@
     "^@rc-component/trigger$",
     "^@rc-component/util$",
     "^@rc-component/virtual-list$",
+    "^@reduxjs/toolkit > immer$",
+    "^@reduxjs/toolkit$",
     "^@safe-global/api-kit > @safe-global/protocol-kit$",
     "^@safe-global/api-kit > semver$",
     "^@safe-global/protocol-kit > semver$",
@@ -1713,7 +1742,6 @@
     "^@walletconnect/environment$",
     "^@walletconnect/utils > detect-browser$",
     "^@walletconnect/utils$",
-    "^ahooks$",
     "^antd$",
     "^assert$",
     "^axios$",
@@ -1733,20 +1761,19 @@
     "^micro-ftch$",
     "^pbkdf2$",
     "^process-nextick-args$",
-    "^prop-types$",
     "^protobufjs$",
     "^randombytes$",
     "^randomfill$",
     "^react$",
     "^react-dom$",
-    "^react-is$",
+    "^react-redux > use-sync-external-store$",
+    "^react-redux$",
     "^react-router$",
-    "^react-smooth$",
-    "^react-transition-group$",
-    "^react-use$",
     "^readable-stream$",
-    "^recharts > react-is$",
-    "^recharts$",
+    "^recharts > immer$",
+    "^recharts > reselect$",
+    "^recharts > use-sync-external-store$",
+    "^redux$",
     "^reflect-metadata$",
     "^scheduler$",
     "^semver$",
@@ -1759,6 +1786,7 @@
   "queueMicrotask": [
     "^@onekeyfe/hd-core > axios$",
     "^@onekeyfe/hd-web-sdk$",
+    "^@reduxjs/toolkit$",
     "^dexie$",
     "^react-dom$",
     "^viem$"
@@ -1792,19 +1820,20 @@
     "^react-dom$",
     "^react-idle-timer$",
     "^react-router$",
-    "^recharts$",
     "^resize-observer-polyfill$"
   ],
   "reportError": [
+    "^react$",
     "^react-dom$"
   ],
   "requestAnimationFrame": [
     "^@dnd-kit/core$",
     "^@dnd-kit/sortable$",
     "^@rc-component/util$",
+    "^@reduxjs/toolkit$",
     "^@zumer/snapdom$",
     "^ahooks$",
-    "^react-smooth$",
+    "^react-dom$",
     "^react-virtuoso$",
     "^recharts$",
     "^resize-observer-polyfill$"
@@ -1816,17 +1845,20 @@
     "^@trezor/env-utils$"
   ],
   "scrollTo": [
+    "^react-dom$",
     "^react-router$"
   ],
   "scrollX": [
     "^@dnd-kit/core$",
     "^@rc-component/virtual-list$",
-    "^compute-scroll-into-view$"
+    "^compute-scroll-into-view$",
+    "^react-dom$"
   ],
   "scrollY": [
     "^@dnd-kit/core$",
     "^@rc-component/virtual-list$",
     "^compute-scroll-into-view$",
+    "^react-dom$",
     "^react-router$"
   ],
   "sessionStorage": [
@@ -1839,7 +1871,6 @@
     "^dexie$",
     "^hash-base > readable-stream$",
     "^jszip$",
-    "^recharts$",
     "^scheduler$",
     "^scrypt-js$",
     "^through2 > readable-stream$"
@@ -1911,6 +1942,7 @@
     "^@rc-component/trigger$",
     "^@rc-component/util$",
     "^@rc-component/virtual-list$",
+    "^@reduxjs/toolkit$",
     "^@sentry/browser$",
     "^@tanstack/query-core$",
     "^@trezor/connect-common$",
@@ -1936,7 +1968,6 @@
     "^gridplus-sdk > ethers$",
     "^gridplus-sdk$",
     "^i18next$",
-    "^intersection-observer$",
     "^jszip$",
     "^lodash$",
     "^p-queue$",
@@ -1947,8 +1978,8 @@
     "^react-i18next$",
     "^react-idle-timer$",
     "^react-router$",
-    "^react-transition-group$",
     "^react-virtuoso$",
+    "^recharts > es-toolkit$",
     "^recharts$",
     "^resize-observer-polyfill$",
     "^rxjs$",
@@ -1964,6 +1995,7 @@
     "^@zumer/snapdom$"
   ],
   "structuredClone": [
+    "^mdast-util-to-hast > @ungap/structured-clone$",
     "^viem$"
   ],
   "top": [

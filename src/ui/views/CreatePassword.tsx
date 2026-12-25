@@ -240,12 +240,12 @@ const CreatePassword = () => {
           Hippo Wallet Software Notice
         </header>
         <div
-          className="overflow-scroll"
+          className="overflow-scroll markdown-body"
           style={{
             maxHeight: 496,
           }}
         >
-          <ReactMarkdown className="markdown-body" children={TermOfUse} />
+          <ReactMarkdown>{TermOfUse}</ReactMarkdown>
         </div>
       </Drawer>
     </Spin>
