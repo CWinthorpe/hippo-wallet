@@ -137,6 +137,29 @@ describe('RPC read failover and broadcast routing', () => {
     });
     expect(mockHttpPost.mock.calls[0][0]).toBe('https://default.example');
     expect(mockHttpPost.mock.calls[0][2]).toMatchObject({ redirect: 'error' });
+
+    // Sync broadcast method is covered by the same signed-broadcast policy.
+    service.store.customRPC[CHAINS_ENUM.ETH].enable = true;
+    mockHttpPost.mockReset().mockResolvedValue({ data: { result: '0xsync' } });
+    await service.requestCustomRPC(
+      CHAINS_ENUM.ETH,
+      'eth_sendRawTransactionSync',
+      ['0x01']
+    );
+    expect(mockHttpPost.mock.calls[0][0]).toBe(
+      'https://custom-broadcast.example'
+    );
+    expect(mockHttpPost.mock.calls[0][2]).toMatchObject({ redirect: 'error' });
+
+    service.store.customRPC[CHAINS_ENUM.ETH].enable = false;
+    mockHttpPost.mockReset().mockResolvedValue({ data: { result: '0xsync' } });
+    await service.defaultRPCRequest(
+      'https://default.example',
+      'eth_sendRawTransactionSync',
+      ['0x01']
+    );
+    expect(mockHttpPost.mock.calls[0][0]).toBe('https://default.example');
+    expect(mockHttpPost.mock.calls[0][2]).toMatchObject({ redirect: 'error' });
   });
 
   test('falls back when a read endpoint returns a malformed result', async () => {

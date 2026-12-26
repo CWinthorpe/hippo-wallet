@@ -98,6 +98,28 @@ describe('remote-data revocation dispatch gate', () => {
     expect(captured.redirect).toBe('error');
   });
 
+  test('ordinary consent-gated requests default to redirect rejection (no unconsented destination)', async () => {
+    let captured: any;
+    (globalThis as any).fetch = jest.fn().mockImplementation((request: any) => {
+      captured = request;
+      return Promise.resolve(
+        new Response('{}', {
+          status: 200,
+          headers: { 'content-type': 'application/json' },
+        })
+      );
+    });
+
+    const result = (await fetchAdapter({
+      url: 'https://api.rabby.io/v1/user/total_balance',
+      method: 'get',
+      headers: {},
+    } as any)) as any;
+
+    expect(result.status).toBe(200);
+    expect(captured.redirect).toBe('error');
+  });
+
   test('dispatches when consent stays allowed', async () => {
     const result = (await fetchAdapter({
       url: 'https://api.rabby.io/v1/feedback',

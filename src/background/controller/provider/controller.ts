@@ -73,6 +73,7 @@ import { add0x } from '@/ui/utils/address';
 import { removeLeadingZeroes } from '@/background/utils/7702';
 import {
   getTxMatchData,
+  isTempoSponsoredRawTransaction,
   shouldUseTempoTransaction,
   TempoTxCall,
   TxWithTempoExtras,
@@ -341,6 +342,17 @@ class ProviderController extends BaseController {
       !SAFE_RPC_METHODS.includes(method)
     ) {
       throw ethErrors.provider.unauthorized();
+    }
+
+    if (
+      (method === 'eth_sendRawTransaction' ||
+        method === 'eth_sendRawTransactionSync') &&
+      Array.isArray(params) &&
+      isTempoSponsoredRawTransaction(params[0])
+    ) {
+      throw new Error(
+        'Gasless, sponsored, and Gas Account transactions are not supported by Hippo Wallet.'
+      );
     }
 
     const site = permissionService.getSite(origin);

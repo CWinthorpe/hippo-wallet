@@ -15,6 +15,7 @@ import {
   isAddress,
   toHex,
 } from 'viem';
+import { Transaction as TempoTransaction } from 'viem/tempo';
 import BigNumber from 'bignumber.js';
 
 const FEE_MANAGER_READ_METHODS = [
@@ -281,6 +282,28 @@ export const hasValidTempoCalls = (calls: unknown) => {
         typeof typedCall.value === 'bigint')
     );
   });
+};
+
+/**
+ * Raw-broadcast admission guard: reject Tempo fee-payer sponsored envelopes.
+ * Self-paid Tempo transactions serialize to type 0x76 with no feePayerSignature;
+ * type 0x78 or any deserialized feePayerSignature (including null placeholder)
+ * is a sponsored/fee-payer envelope and is not supported by Hippo Wallet.
+ */
+export const isTempoSponsoredRawTransaction = (rawTx: unknown): boolean => {
+  if (typeof rawTx !== 'string') return false;
+  const normalized = rawTx.toLowerCase();
+  if (!normalized.startsWith('0x')) return false;
+  if (normalized.startsWith('0x78')) return true;
+  if (!normalized.startsWith('0x76')) return false;
+  try {
+    const tx = TempoTransaction.deserialize(normalized as `0x76${string}`);
+    return (
+      (tx as { feePayerSignature?: unknown }).feePayerSignature !== undefined
+    );
+  } catch {
+    return true;
+  }
 };
 
 export const isTempoSpecialTransaction = <T extends Record<string, unknown>>(

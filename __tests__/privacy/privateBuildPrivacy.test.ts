@@ -59,6 +59,18 @@ describe('private-build privacy invariants', () => {
     );
   });
 
+  test('uses Hippo icon for popup/desktop favicon and ships no upstream favicon asset', () => {
+    const htmlEntrypoints = ['src/ui/index.html', 'src/ui/desktop.html']
+      .map(read)
+      .join('\n');
+
+    expect(htmlEntrypoints).toContain('/images/icon-128.png');
+    expect(htmlEntrypoints).not.toContain('favicon-latest');
+    expect(fs.existsSync(path.join(root, '_raw/images/favicon-latest.png'))).toBe(
+      false
+    );
+  });
+
   test('blocks known upstream tracking hosts for every MV3 resource type', () => {
     const rules = JSON.parse(read('_raw/rules/privacy.json')) as Array<{
       action: { type: string };

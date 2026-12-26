@@ -81,6 +81,9 @@ for (const { relative } of files) {
   if (extension === '.mp4' || relative.startsWith('videos/')) {
     fail(`forbidden video artifact: ${relative}`);
   }
+  if (path.basename(relative) === 'favicon-latest.png') {
+    fail(`forbidden upstream favicon artifact: ${relative}`);
+  }
   if (
     extension === '.map' ||
     ['.pem', '.key'].includes(extension) ||
@@ -109,6 +112,7 @@ const requiredMarkers = [
   '0xba3cb449bd2b4adddbc894d8697f5170800eadec',
   'Gnosis Protocol',
   '1.15.0',
+  '/images/icon-128.png',
 ];
 const requiredFound = Object.fromEntries(
   requiredMarkers.map((item) => [item, false])
@@ -137,6 +141,7 @@ const forbiddenMarkers = [
   'rabby-wallet-crypto-evm',
   'twitter.com/rabby_io',
   'discord.com/invite/seFBCWmUre',
+  'favicon-latest.png',
 ];
 for (const { absolute, relative } of runtimeFiles) {
   const text = fs.readFileSync(absolute, 'utf8');

@@ -73,7 +73,13 @@ const runFetchAdapter = async (
     }
 
     const requestConfig = controller
-      ? { ...config, signal: controller.signal }
+      ? ({
+          ...config,
+          signal: controller.signal,
+          // Consent-gated calls must not follow a redirect to an endpoint
+          // whose capability was never checked.
+          redirect: (config as AdapterExtras).redirect ?? 'error',
+        } as AxiosRequestConfig)
       : config;
     const request = createRequest(requestConfig);
     const executors: Array<Promise<FetchResult>> = [

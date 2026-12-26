@@ -28,6 +28,11 @@ export type RPCServiceStore = {
 
 export type CustomRPCServiceStore = Pick<RPCServiceStore, 'customRPC'>;
 
+const SIGNED_BROADCAST_METHODS = new Set([
+  'eth_sendRawTransaction',
+  'eth_sendRawTransactionSync',
+]);
+
 const READ_FALLBACK_METHODS = new Set([
   'eth_blockNumber',
   'eth_call',
@@ -330,7 +335,7 @@ export class RPCService {
       },
       {
         timeout,
-        ...(method === 'eth_sendRawTransaction'
+        ...(SIGNED_BROADCAST_METHODS.has(method)
           ? { redirect: 'error' as const }
           : {}),
       }
@@ -624,7 +629,7 @@ export class RPCService {
       return validateRPCResult(method, result, host);
     };
 
-    if (method === 'eth_sendRawTransaction') {
+    if (SIGNED_BROADCAST_METHODS.has(method)) {
       const broadcastHost = item.broadcastUrl || item.url;
       return requestHost(broadcastHost);
     }
@@ -654,7 +659,7 @@ export class RPCService {
       {
         timeout,
         // Signed broadcasts must never follow HTTP redirects to a second URL.
-        ...(method === 'eth_sendRawTransaction'
+        ...(SIGNED_BROADCAST_METHODS.has(method)
           ? { redirect: 'error' as const }
           : {}),
       }
