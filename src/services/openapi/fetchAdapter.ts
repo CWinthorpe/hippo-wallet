@@ -135,6 +135,56 @@ const fetchAdapter: AxiosAdapter = (config) => runFetchAdapter(config, false);
 export const rabbyOpenapiFetchAdapter: AxiosAdapter = (config) =>
   runFetchAdapter(config, true);
 
+export const consentAwareFetch = async (
+  url: string,
+  init: RequestInit = {},
+  forceRemoteDataPolicy = true
+): Promise<Response> => {
+  remoteDataPolicyService.assertRequestAllowed(url, forceRemoteDataPolicy);
+  const isRemoteDataRequest =
+    forceRemoteDataPolicy || isKnownRabbyOrDeBankUrl(url);
+  const controller = isRemoteDataRequest ? new AbortController() : undefined;
+  const originalSignal = init.signal;
+  const abortFromOriginalSignal = () => controller?.abort();
+  if (controller) {
+    activeRemoteRequestControllers.add(controller);
+    if (originalSignal?.aborted) {
+      controller.abort();
+    } else {
+      originalSignal?.addEventListener('abort', abortFromOriginalSignal, {
+        once: true,
+      });
+    }
+  }
+
+  try {
+    await remoteDataPolicyService.recordRequestContact(
+      url,
+      forceRemoteDataPolicy
+    );
+    remoteDataPolicyService.assertRequestAllowed(url, forceRemoteDataPolicy);
+    if (controller?.signal.aborted) {
+      throw createError(
+        'Request aborted',
+        { url } as AxiosRequestConfig,
+        'ERR_CANCELED'
+      );
+    }
+    return await fetch(
+      new Request(url, {
+        ...init,
+        redirect: init.redirect ?? 'error',
+        signal: controller?.signal,
+      })
+    );
+  } finally {
+    if (controller) {
+      activeRemoteRequestControllers.delete(controller);
+      originalSignal?.removeEventListener('abort', abortFromOriginalSignal);
+    }
+  }
+};
+
 export default fetchAdapter;
 
 async function getResponse(

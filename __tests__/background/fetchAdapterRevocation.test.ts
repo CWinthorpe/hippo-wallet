@@ -34,13 +34,14 @@ jest.mock('background/service/remoteDataPolicy', () => {
   };
 });
 
-import fetchAdapter from '@/services/openapi/fetchAdapter';
+import fetchAdapter, {
+  consentAwareFetch,
+} from '@/services/openapi/fetchAdapter';
 
 describe('remote-data revocation dispatch gate', () => {
   beforeEach(() => {
     mockState.allowed = true;
     mockState.contactGate = null;
-    mockState.listeners.clear();
     (globalThis as any).fetch = jest.fn().mockResolvedValue(
       new Response('{}', {
         status: 200,
@@ -109,7 +110,76 @@ describe('remote-data revocation dispatch gate', () => {
     expect(globalThis.fetch).toHaveBeenCalledTimes(1);
   });
 
-  test('password reset revokes remote-data consent at both reset boundaries', () => {
+  test('consent-aware multipart upload blocks a feedback upload after revocation during the contact write', async () => {
+    let resolveContact!: () => void;
+    mockState.contactGate = {
+      promise: new Promise<void>((resolve) => {
+        resolveContact = resolve;
+      }),
+      resolve: () => resolveContact(),
+    };
+
+    const pending = consentAwareFetch(
+      'https://api.rabby.io/v1/feedback/app/upload',
+      { method: 'POST', body: new FormData() }
+    );
+
+    await Promise.resolve();
+    mockState.allowed = false;
+    mockState.listeners.forEach((listener) => listener());
+    resolveContact();
+
+    await expect(pending).rejects.toThrow('REMOTE_DATA_DISABLED');
+    expect(globalThis.fetch).not.toHaveBeenCalled();
+  });
+
+  test('consent-aware multipart upload dispatches when Feedback consent stays allowed and rejects redirects', async () => {
+    let captured: any;
+    (globalThis as any).fetch = jest.fn().mockImplementation((request: any) => {
+      captured = request;
+      return Promise.resolve(
+        new Response('{"image_url":"https://example/image.png"}', {
+          status: 200,
+          headers: { 'content-type': 'application/json' },
+        })
+      );
+    });
+
+    const response = await consentAwareFetch(
+      'https://api.rabby.io/v1/feedback/app/upload',
+      { method: 'POST', body: new FormData() }
+    );
+
+    expect(response.status).toBe(200);
+    expect(globalThis.fetch).toHaveBeenCalledTimes(1);
+    expect(captured.redirect).toBe('error');
+  });
+
+  test('policy change aborts an in-flight request', async () => {
+    (globalThis as any).fetch = jest.fn().mockImplementation((request: any) => {
+      return new Promise((_resolve, reject) => {
+        request.signal.addEventListener('abort', () => {
+          const error = new Error('aborted');
+          error.name = 'AbortError';
+          reject(error);
+        });
+      });
+    });
+
+    const pending = fetchAdapter({
+      url: 'https://api.rabby.io/v1/feedback',
+      method: 'post',
+      data: '{}',
+      headers: {},
+    } as any);
+
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    mockState.listeners.forEach((listener) => listener());
+
+    await expect(pending as any).rejects.toMatchObject({ code: 'ERR_CANCELED' });
+  });
+
+  test('password reset and keyring locks revoke remote-data consent before cleanup yields', () => {
     const wallet = readFileSync(
       path.resolve(__dirname, '../../src/background/controller/wallet.ts'),
       'utf8'
@@ -122,8 +192,21 @@ describe('remote-data revocation dispatch gate', () => {
     expect(wallet).toMatch(
       /resetPassword = async[\s\S]*?remoteDataPolicyService\.lock\(\)/
     );
+    expect(wallet).toMatch(
+      /lockWallet = async[\s\S]*?remoteDataPolicyService\.lock\(\)[\s\S]*?keyringService\.setLocked\(/
+    );
     expect(background).toMatch(
       /keyringService\.on\('resetPassword'[\s\S]*?remoteDataPolicyService\.lock\(\)/
     );
+    expect(background).toMatch(
+      /keyringService\.on\('locking'[\s\S]*?remoteDataPolicyService\.lock\(\)/
+    );
+
+    const uploader = wallet.slice(
+      wallet.indexOf('uploadRemoteFeedbackImage'),
+      wallet.indexOf('getCowSwapQuote')
+    );
+    expect(uploader).toContain('consentAwareFetch(');
+    expect(uploader).not.toContain('fetch(');
   });
 });

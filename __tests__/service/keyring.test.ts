@@ -221,6 +221,32 @@ describe('KeyringService setup', () => {
       await keyringService.setLocked();
       expect(spy).toHaveBeenCalledTimes(1);
     });
+
+    it('emits "locking" before awaiting hardware cleanup', async () => {
+      let releaseCleanup!: () => void;
+      const cleanup = new Promise<void>((resolve) => {
+        releaseCleanup = resolve;
+      });
+      const onekey = {
+        type: KEYRING_CLASS.HARDWARE.ONEKEY,
+        cancelPendingWork: jest.fn(),
+        cleanUp: jest.fn(() => cleanup),
+      };
+      keyringService.keyrings = [onekey as any];
+      const lockingSpy = jest.fn();
+      const lockSpy = jest.fn();
+      keyringService.on('locking', lockingSpy);
+      keyringService.on('lock', lockSpy);
+
+      const pending = keyringService.setLocked();
+      await Promise.resolve();
+      expect(lockingSpy).toHaveBeenCalledTimes(1);
+      expect(lockSpy).not.toHaveBeenCalled();
+
+      releaseCleanup();
+      await pending;
+      expect(lockSpy).toHaveBeenCalledTimes(1);
+    });
   });
 
   it('rejects a WalletConnect signing promise on provider failure status', async () => {

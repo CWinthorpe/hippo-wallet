@@ -521,6 +521,8 @@ export class KeyringService extends EventEmitter {
     this.memStore.updateState({ isUnlocked: false });
     // remove keyrings
     this.keyrings = [];
+    // Synchronous session-boundary signal before cleanup can yield.
+    this.emit('locking');
     await Promise.all([this._updateMemStoreKeyrings(), ...sessionCleanups]);
     this.emit('lock');
     return this.fullUpdate();

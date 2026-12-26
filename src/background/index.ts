@@ -223,6 +223,11 @@ keyringService.on('resetPassword', () => {
 
 // Any keyring lock (including password reset) is a session boundary for
 // remote-data consent, even when the lock did not go through wallet.lockWallet.
+// `locking` fires synchronously before hardware cleanup can yield; `lock` is
+// kept as a backstop.
+keyringService.on('locking', () => {
+  void remoteDataPolicyService.lock();
+});
 keyringService.on('lock', () => {
   void remoteDataPolicyService.lock();
 });

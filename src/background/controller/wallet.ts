@@ -136,6 +136,7 @@ import {
 import { ensureChainListValid, findChain, getChainList } from '@/utils/chain';
 import { cached } from '../utils/cache';
 import { createSafeService } from '../utils/safe';
+import { consentAwareFetch } from '@/services/openapi/fetchAdapter';
 import type { RemoteDataCapabilityState } from '../service/remoteDataPolicy';
 import {
   EMPTY_REMOTE_DATA_CAPABILITIES,
@@ -500,14 +501,17 @@ export class WalletController extends BaseController {
     filename: string;
   }) => {
     const endpoint = 'https://api.rabby.io/v1/feedback/app/upload';
-    remoteDataPolicyService.assertRequestAllowed(endpoint, true);
-    await remoteDataPolicyService.recordRequestContact(endpoint, true);
     const match = /^data:([^;,]+);base64,(.+)$/.exec(dataUrl);
     if (!match) throw new Error('Invalid screenshot payload');
     const bytes = Uint8Array.from(atob(match[2]), (char) => char.charCodeAt(0));
     const formData = new FormData();
     formData.append('file', new Blob([bytes], { type: match[1] }), filename);
-    const response = await fetch(endpoint, { method: 'POST', body: formData });
+    // Consent-aware transport: rechecks Feedback consent after the contact-log
+    // write, aborts on policy change, and rejects redirects before dispatch.
+    const response = await consentAwareFetch(endpoint, {
+      method: 'POST',
+      body: formData,
+    });
     if (!response.ok) {
       throw new Error(`Feedback upload failed (${response.status})`);
     }
@@ -1378,6 +1382,13 @@ export class WalletController extends BaseController {
     if (notificationService.approvals.length) {
       notificationService.rejectAllApprovals();
     }
+    // Revoke remote-data consent before keyring cleanup can yield. lock()
+    // synchronously marks consent disabled and aborts in-flight requests; its
+    // network-rule update is awaited later so a rule-update error cannot block
+    // locking the keyring.
+    const privacyLock = remoteDataPolicyService.lock().catch((e) => {
+      console.error('[lockWallet] remote-data privacy lock failed', e);
+    });
     // A first-time import can be waiting for a PIN before it reaches the vault.
     const imports = Object.entries(stashKeyrings).filter(
       ([, keyring]) => keyring.type === KEYRING_CLASS.HARDWARE.ONEKEY
@@ -1395,10 +1406,8 @@ export class WalletController extends BaseController {
     // approval so a pre-lock async continuation (device connect, hardware
     // sign) can never resolve the request after lock.
     this.rejectAllApprovals();
-    // Lock also revokes remote-data consent (in-memory), aborts in-flight
-    // Rabby/DeBank requests and reinstalls deny-by-default network rules. The
-    // user's saved policy is preserved for after unlock.
-    await remoteDataPolicyService.lock();
+    // Finish the consent revocation started before keyring cleanup.
+    await privacyLock;
     if (isManifestV3) {
       await Browser.storage.session.clear();
     }
