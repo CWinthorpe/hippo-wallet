@@ -1,69 +1,30 @@
-import {
-  TransactionGroup,
-  TransactionHistoryItem,
-} from '@/background/service/transactionHistory';
-import { useWallet } from '@/ui/utils';
+import { TransactionGroup } from '@/background/service/transactionHistory';
 import {
   customTestnetTokenToTokenItem,
   getTokenSymbol,
 } from '@/ui/utils/token';
-import { findChain, findChainByID } from '@/utils/chain';
-import { getPendingGroupCategory } from '@/utils/tx';
-import { TxRequest } from '@rabby-wallet/rabby-api/dist/types';
-import { useRequest } from 'ahooks';
-import { flatten, keyBy } from 'lodash';
+import { findChain } from '@/utils/chain';
+import type { TxRequest } from '@rabby-wallet/rabby-api/dist/types';
 import { useTranslation } from 'react-i18next';
 
+// Hippo: legacy Rabby relayer status polling is retired. Ordinary pending
+// transactions are tracked from RPC receipts; no relay request is issued for
+// ordinary or legacy pending records.
 export const useLoadTxRequests = (
-  pendings: TransactionGroup[],
+  _pendings: TransactionGroup[],
   options?: {
     onSuccess?: (data: Record<string, TxRequest>) => void;
   }
 ) => {
-  const { unbroadcastedTxs, broadcastedTxs } = getPendingGroupCategory(
-    pendings
-  );
-  const list = [...unbroadcastedTxs, ...broadcastedTxs];
-  const wallet = useWallet();
-  const testnetTxs: TransactionHistoryItem[] = [];
-  const mainnetTxs: TransactionHistoryItem[] = [];
-
-  list.forEach((tx) => {
-    const chain = findChainByID(tx.rawTx.chainId);
-    if (chain?.isTestnet) {
-      testnetTxs.push(tx);
-    } else {
-      mainnetTxs.push(tx);
-    }
-  });
-
-  const onSuccess = options?.onSuccess;
-  const { data, runAsync } = useRequest(
-    async () => {
-      if (!list.length) {
-        return {};
-      }
-      const res = await Promise.all([
-        [],
-        mainnetTxs?.length
-          ? wallet.openapi
-              .getTxRequests(mainnetTxs.map((tx) => tx.reqId) as string[])
-              .catch(() => [])
-          : [],
-      ]);
-      const map = keyBy(flatten(res), 'id');
-      return map;
-    },
-    {
-      onSuccess,
-      refreshDeps: [list.map((tx) => tx.reqId).join(',')],
-      pollingInterval: 1000 * 6,
-    }
-  );
+  const reloadTxRequests = async () => {
+    const empty: Record<string, TxRequest> = {};
+    options?.onSuccess?.(empty);
+    return empty;
+  };
 
   return {
-    txRequests: data || {},
-    reloadTxRequests: runAsync,
+    txRequests: {} as Record<string, TxRequest>,
+    reloadTxRequests,
   };
 };
 

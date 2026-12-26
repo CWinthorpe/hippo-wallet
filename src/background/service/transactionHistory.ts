@@ -6,7 +6,6 @@ import openapiService, {
   Tx,
   ExplainTxResponse,
   TxPushType,
-  TxRequest,
   TokenItem,
   NFTItem,
   BridgeHistory,
@@ -959,98 +958,27 @@ class TxHistory {
     });
   };
 
-  updateTxByTxRequest = (txRequest: TxRequest) => {
-    const { chainId, from } = txRequest.signed_tx;
-    const nonce = txRequest.nonce;
-
-    const key = `${chainId}-${nonce}`;
-    const address = from.toLowerCase();
-
-    if (!this.store.transactions[address]) {
-      return;
-    }
-    const group = this.store.transactions[address][key];
-    if (!group) {
-      return;
-    }
-
-    const tx = group.txs.find(
-      (item) => item.reqId && item.reqId === txRequest.id
-    );
-    if (!tx) {
-      return;
-    }
-
-    const isSubmitFailed =
-      txRequest.push_status === 'failed' && txRequest.is_finished;
-
-    this.updateSingleTx({
-      ...tx,
-      hash: txRequest.tx_id || undefined,
-      isWithdrawed:
-        txRequest.is_withdraw ||
-        (txRequest.is_finished && !txRequest.tx_id && !txRequest.push_status),
-      isSubmitFailed: isSubmitFailed,
-    });
-    const target = this.store.transactions[address][key];
-    if (!target) return;
-    const maxGasTx = findMaxGasTx(target.txs);
-    if (maxGasTx.isSubmitFailed) {
-      target.isSubmitFailed = isSubmitFailed;
-      this._setStoreTransaction({
-        ...this.store.transactions,
-        [address]: {
-          ...this.store.transactions[address],
-          [key]: target,
-        },
-      });
-    }
-  };
-
   reloadTxRequest = async ({
     address,
-    chainId,
-    nonce,
   }: {
     address: string;
     chainId: number;
     nonce: number;
   }) => {
-    const key = `${chainId}-${nonce}`;
     const from = address.toLowerCase();
     if (!this.store.transactions[from]) {
       return;
     }
-    const target = this.store.transactions[from][key];
-    const chain = findChain({
-      id: chainId,
+    // Hippo: legacy Rabby relayer status polling is retired. No relay/status
+    // request is issued; trigger a UI refresh so pending records re-read local
+    // state and ordinary RPC receipt tracking (transactionWatcher/reloadTx)
+    // remains the only status source.
+    eventBus.emit(EVENTS.broadcastToUI, {
+      method: EVENTS.RELOAD_TX,
+      params: {
+        addressList: [address],
+      },
     });
-    if (!target) {
-      return;
-    }
-    const { txs } = target;
-    const unbroadcastedTxs = txs.filter(
-      (tx) =>
-        tx && tx.reqId && !tx.hash && !tx.isSubmitFailed && !tx.isWithdrawed
-    ) as (TransactionHistoryItem & { reqId: string })[];
-
-    if (unbroadcastedTxs.length) {
-      await openapiService
-        .getTxRequests(unbroadcastedTxs.map((tx) => tx.reqId))
-        .then((res) => {
-          res.forEach((item, index) => {
-            this.updateTxByTxRequest(item);
-
-            eventBus.emit(EVENTS.broadcastToUI, {
-              method: EVENTS.RELOAD_TX,
-              params: {
-                addressList: [address],
-              },
-            });
-          });
-        })
-        .catch((e) => console.error(e));
-    }
   };
 
   getRpcTxReceipt = (chainServerId: string, hash: string) => {
