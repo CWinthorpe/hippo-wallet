@@ -78,6 +78,9 @@ if (!files.length) fail('artifact is empty');
 
 for (const { relative } of files) {
   const extension = path.extname(relative).toLowerCase();
+  if (extension === '.mp4' || relative.startsWith('videos/')) {
+    fail(`forbidden video artifact: ${relative}`);
+  }
   if (
     extension === '.map' ||
     ['.pem', '.key'].includes(extension) ||

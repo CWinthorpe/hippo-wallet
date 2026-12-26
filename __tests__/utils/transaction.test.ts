@@ -17,6 +17,7 @@ import {
   prepareInitialGasSelection,
   shouldUpdateNonce,
 } from '@/utils/transaction';
+import { getTransferEstimate } from '@/utils/transferGas';
 
 jest.mock('@/i18n', () => ({
   __esModule: true,
@@ -992,6 +993,47 @@ describe('Max amount gas reserve', () => {
 });
 
 describe('Ethereum transfer gas validation', () => {
+  test('accepts a successful transfer estimate after a failed preliminary probe, and rejects when no usable estimate exists', async () => {
+    const transferTx = {
+      chainId: 1,
+      from: '0xsender',
+      to: '0xrecipient',
+      value: '0x1',
+      data: '0x',
+    };
+    const successEstimate = await getTransferEstimate(
+      transferTx,
+      0,
+      async () => '0x' + (204600).toString(16)
+    );
+    expect(successEstimate).toBe(204600);
+    expect(
+      checkGasAndNonce(
+        createCheckParams({
+          recommendGasLimit: successEstimate,
+          gasLimit: 204600,
+          tx: transferTx,
+        }) as Parameters<typeof checkGasAndNonce>[0]
+      ).some((e) => e.code === 3006 && e.level === 'forbidden')
+    ).toBe(false);
+
+    const failedEstimate = await getTransferEstimate(
+      transferTx,
+      0,
+      jest.fn().mockRejectedValue(new Error('RPC unavailable'))
+    );
+    expect(failedEstimate).toBe(0);
+    expect(
+      checkGasAndNonce(
+        createCheckParams({
+          recommendGasLimit: failedEstimate,
+          gasLimit: 21000,
+          tx: transferTx,
+        }) as Parameters<typeof checkGasAndNonce>[0]
+      ).some((e) => e.code === 3006 && e.level === 'forbidden')
+    ).toBe(true);
+  });
+
   test.each([
     ['0xsender', '0x0', 12000, 18000, false],
     ['0xrecipient', '0x0', 15000, 15000, false],

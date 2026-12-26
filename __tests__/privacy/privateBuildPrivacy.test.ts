@@ -209,6 +209,10 @@ describe('private-build privacy invariants', () => {
       'src/ui/views/DesktopPerps',
       'src/ui/views/Staking',
       'src/ui/views/RabbyPoints',
+      'src/ui/assets/staking',
+      '_raw/videos',
+      '_raw/videos/sync-to-mobile.mp4',
+      '_raw/videos/sync-to-mobile-20260403.mp4',
     ]) {
       expect(fs.existsSync(path.join(root, removedPath))).toBe(false);
     }

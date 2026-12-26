@@ -62,6 +62,9 @@ export class RpcGasService {
     ]);
 
     if (tx && !tx.gas && !tx.gasLimit) {
+      // Best-effort probe only: its result is discarded, so a failed estimate
+      // must not block loading fee levels. Transfer/gas limit validation runs
+      // separately and fails closed when no usable estimate is available.
       await this.request(chainServerId, 'eth_estimateGas', [
         {
           from: tx.from,
@@ -69,7 +72,7 @@ export class RpcGasService {
           data: tx.data || '0x',
           value: tx.value || '0x0',
         },
-      ]);
+      ]).catch(() => undefined);
     }
 
     const gasPrice = toBigInt(gasPriceRaw, 'gas price');

@@ -106,6 +106,34 @@ describe('selected-RPC gas market', () => {
     expect(requestDefaultRPC).not.toHaveBeenCalled();
   });
 
+  test('does not let a failed discarded estimate block fee levels', async () => {
+    requestDefaultRPC.mockImplementation(({ method }) => {
+      if (method === 'eth_estimateGas') throw new Error('estimate failed');
+      return rpcResult(method);
+    });
+
+    const levels = await new RpcGasService().getGasMarket({
+      chainServerId: 'eth',
+      tx: {
+        from: '0x0000000000000000000000000000000000000001',
+        to: '0x0000000000000000000000000000000000000002',
+        value: '0x1',
+      } as any,
+    });
+
+    expect(levels.map((level) => level.level)).toEqual([
+      'slow',
+      'normal',
+      'fast',
+      'custom',
+    ]);
+    expect(
+      requestDefaultRPC.mock.calls.some(([request]) => {
+        return request.method === 'eth_estimateGas';
+      })
+    ).toBe(true);
+  });
+
   test('adds a manual custom gas level without contacting a central API', async () => {
     const levels = await new RpcGasService().getGasMarket({
       chainServerId: 'eth',
