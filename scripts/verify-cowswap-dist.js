@@ -85,6 +85,13 @@ for (const { relative } of files) {
     fail(`forbidden upstream favicon artifact: ${relative}`);
   }
   if (
+    ['guide-2.png', 'home-preview.png', 'dapp-account-intro.png'].includes(
+      path.basename(relative)
+    )
+  ) {
+    fail(`forbidden upstream guide screenshot artifact: ${relative}`);
+  }
+  if (
     extension === '.map' ||
     ['.pem', '.key'].includes(extension) ||
     ['.env', '.env.local'].includes(path.basename(relative))
@@ -142,6 +149,9 @@ const forbiddenMarkers = [
   'twitter.com/rabby_io',
   'discord.com/invite/seFBCWmUre',
   'favicon-latest.png',
+  'guide-2.png',
+  'home-preview.png',
+  'dapp-account-intro.png',
 ];
 for (const { absolute, relative } of runtimeFiles) {
   const text = fs.readFileSync(absolute, 'utf8');

@@ -59,6 +59,27 @@ describe('private-build privacy invariants', () => {
     );
   });
 
+  test('removes upstream guide screenshots with Rabby branding/retired controls', () => {
+    const assets = [
+      'src/ui/assets/new-user-import/guide-2.png',
+      'src/ui/assets/new-user-import/home-preview.png',
+      'src/ui/assets/dashboard/dapp-account-intro.png',
+    ];
+    for (const asset of assets) {
+      expect(fs.existsSync(path.join(root, asset))).toBe(false);
+    }
+    const sources = [
+      'src/ui/views/NewUserImport/PinGuideTips.tsx',
+      'src/ui/views/NewUserImport/ReadyToUse.tsx',
+      'src/ui/views/Dashboard/components/Settings/index.tsx',
+    ]
+      .map(read)
+      .join('\n');
+    expect(sources).not.toContain('guide-2.png');
+    expect(sources).not.toContain('home-preview.png');
+    expect(sources).not.toContain('dapp-account-intro.png');
+  });
+
   test('uses Hippo icon for popup/desktop favicon and ships no upstream favicon asset', () => {
     const htmlEntrypoints = ['src/ui/index.html', 'src/ui/desktop.html']
       .map(read)
@@ -66,9 +87,9 @@ describe('private-build privacy invariants', () => {
 
     expect(htmlEntrypoints).toContain('/images/icon-128.png');
     expect(htmlEntrypoints).not.toContain('favicon-latest');
-    expect(fs.existsSync(path.join(root, '_raw/images/favicon-latest.png'))).toBe(
-      false
-    );
+    expect(
+      fs.existsSync(path.join(root, '_raw/images/favicon-latest.png'))
+    ).toBe(false);
   });
 
   test('blocks known upstream tracking hosts for every MV3 resource type', () => {
@@ -171,7 +192,6 @@ describe('private-build privacy invariants', () => {
 
     const preferenceModel = read('src/ui/state/preference.ts');
     expect(preferenceModel).toContain('userDataTrackingOptOut: true');
-
 
     const dashboard = read(
       'src/ui/views/Dashboard/components/DashboardPanel/index.tsx'

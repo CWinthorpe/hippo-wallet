@@ -58,8 +58,6 @@ import { ReactComponent as RcIconExtraFeeProtectionCC } from 'ui/assets/dashboar
 import { ReactComponent as RcIconInfoCC } from 'ui/assets/info-cc.svg';
 import { TooltipV6 } from '@/ui/component/Tooltip/TooltipV6';
 
-import IconIntro from 'ui/assets/dashboard/dapp-account-intro.png';
-
 import Contacts from '../Contacts';
 import { RecentConnectionsPopup } from '../RecentConnections';
 import SwitchThemeModal from './components/SwitchThemeModal';
@@ -309,7 +307,6 @@ const DappAccountModal = ({
         <div className="text-r-neutral-body text-[13px] leading-[18px] text-center mb-[20px]">
           {t('page.dashboard.settings.DappAccount.desc')}
         </div>
-        <img src={IconIntro} alt="" />
       </div>
       <footer>
         <Button
