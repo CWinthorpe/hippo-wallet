@@ -70,7 +70,7 @@ const signature = {
   yParity: 0 as const,
 };
 
-const callRaw = async (method: string, raw: string) =>
+const callRaw = async (method: string, raw: unknown) =>
   providerController.ethRpc(
     {
       data: { method, params: [raw] },
@@ -111,6 +111,50 @@ describe('generic ethRpc raw submission sponsorship guard', () => {
     ).rejects.toThrow(
       'Gasless, sponsored, and Gas Account transactions are not supported by Hippo Wallet.'
     );
+
+    expect(RPCService.requestDefaultRPC).not.toHaveBeenCalled();
+    expect(RPCService.requestCustomRPC).not.toHaveBeenCalled();
+    expect(customTestnetService.getClient).not.toHaveBeenCalled();
+  });
+
+  test('rejects unsupported raw encodings (including byte arrays of sponsored or self-paid txs) before dispatch', async () => {
+    const sponsored = await Transaction.serialize({
+      ...baseTempoTx,
+      feePayerSignature: signature,
+    });
+    const selfPaid = await Transaction.serialize(baseTempoTx, signature);
+    const sponsoredBytes = Array.from(
+      Buffer.from(sponsored.slice(2), 'hex')
+    );
+    const selfPaidUint8 = new Uint8Array(
+      Buffer.from(selfPaid.slice(2), 'hex')
+    );
+
+    const unsupported: unknown[] = [
+      sponsoredBytes,
+      selfPaidUint8,
+      '0x',
+      '0xzz',
+      'not-hex',
+      `0x${'1'.repeat(3)}`,
+      123,
+      {},
+      null,
+    ];
+
+    for (const method of [
+      'eth_sendRawTransaction',
+      'eth_sendRawTransactionSync',
+    ]) {
+      for (const raw of unsupported) {
+        await expect(callRaw(method, raw)).rejects.toThrow(
+          'Unsupported raw transaction encoding.'
+        );
+      }
+      await expect(callRaw(method, [])).rejects.toThrow(
+        'Unsupported raw transaction encoding.'
+      );
+    }
 
     expect(RPCService.requestDefaultRPC).not.toHaveBeenCalled();
     expect(RPCService.requestCustomRPC).not.toHaveBeenCalled();

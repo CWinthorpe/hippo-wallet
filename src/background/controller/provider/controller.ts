@@ -345,14 +345,21 @@ class ProviderController extends BaseController {
     }
 
     if (
-      (method === 'eth_sendRawTransaction' ||
-        method === 'eth_sendRawTransactionSync') &&
-      Array.isArray(params) &&
-      isTempoSponsoredRawTransaction(params[0])
+      method === 'eth_sendRawTransaction' ||
+      method === 'eth_sendRawTransactionSync'
     ) {
-      throw new Error(
-        'Gasless, sponsored, and Gas Account transactions are not supported by Hippo Wallet.'
-      );
+      if (
+        !Array.isArray(params) ||
+        typeof params[0] !== 'string' ||
+        !/^0x(?:[0-9a-fA-F]{2})+$/.test(params[0])
+      ) {
+        throw new Error('Unsupported raw transaction encoding.');
+      }
+      if (isTempoSponsoredRawTransaction(params[0])) {
+        throw new Error(
+          'Gasless, sponsored, and Gas Account transactions are not supported by Hippo Wallet.'
+        );
+      }
     }
 
     const site = permissionService.getSite(origin);
