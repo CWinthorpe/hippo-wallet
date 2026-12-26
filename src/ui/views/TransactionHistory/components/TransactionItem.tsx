@@ -1,9 +1,6 @@
 import { DrawerProps, Tooltip, message } from 'antd';
-import { GasLevel, Tx, TxRequest } from 'background/service/openapi';
-import {
-  TransactionGroup,
-  TransactionHistoryItem,
-} from 'background/service/transactionHistory';
+import { GasLevel, Tx } from 'background/service/openapi';
+import { TransactionGroup } from 'background/service/transactionHistory';
 import clsx from 'clsx';
 import { CANCEL_TX_TYPE, INTERNAL_REQUEST_ORIGIN } from 'consts';
 import { intToHex } from '@ethereumjs/util';
@@ -46,18 +43,12 @@ export const TransactionItem = ({
   item,
   canCancel,
   onComplete,
-  onQuickCancel,
-  onRetry,
-  txRequests,
   onClearPending,
   getContainer,
 }: {
   item: TransactionGroup;
   canCancel: boolean;
   onComplete?(): void;
-  txRequests: Record<string, TxRequest>;
-  onQuickCancel?(): void;
-  onRetry?(): void;
   onClearPending?(): void;
   getContainer?: DrawerProps['getContainer'];
 }) => {
@@ -110,9 +101,6 @@ export const TransactionItem = ({
   };
 
   const handleCancelTx = (mode: CANCEL_TX_TYPE) => {
-    if (mode === CANCEL_TX_TYPE.QUICK_CANCEL) {
-      handleQuickCancel();
-    }
     if (mode === CANCEL_TX_TYPE.ON_CHAIN_CANCEL) {
       handleOnChainCancel();
     }
@@ -120,23 +108,6 @@ export const TransactionItem = ({
       handleRemoveLocalPendingTx();
     }
     setIsShowCancelPopup(false);
-  };
-  const handleQuickCancel = async () => {
-    const maxGasTx = findMaxGasTx(item.txs);
-    if (maxGasTx?.reqId) {
-      try {
-        await wallet.quickCancelTx({
-          reqId: maxGasTx.reqId,
-          chainId: maxGasTx.rawTx.chainId,
-          nonce: +maxGasTx.rawTx.nonce,
-          address: maxGasTx.rawTx.from,
-        });
-        onQuickCancel?.();
-        message.success(t('page.activities.signedTx.message.cancelSuccess'));
-      } catch (e) {
-        message.error(e.message);
-      }
-    }
   };
 
   const handleRemoveLocalPendingTx = async () => {
@@ -150,38 +121,6 @@ export const TransactionItem = ({
       message.success(t('page.activities.signedTx.message.deleteSuccess'));
       onClearPending?.();
     } catch (e) {
-      message.error(e.message);
-    }
-  };
-
-  const handleReBroadcast = async (tx: TransactionHistoryItem) => {
-    if (!tx.reqId) {
-      message.error('Can not re-broadcast');
-      return;
-    }
-
-    const isReBroadcast = !!tx.hash;
-    if (isReBroadcast) {
-      // fake toast for re-broadcast, not wait for tx push
-      message.success(t('page.activities.signedTx.message.reBroadcastSuccess'));
-      wallet.retryPushTx({
-        reqId: tx.reqId,
-        chainId: tx.rawTx.chainId,
-        nonce: +tx.rawTx.nonce,
-        address: tx.rawTx.from,
-      });
-      return;
-    }
-    try {
-      await wallet.retryPushTx({
-        reqId: tx.reqId,
-        chainId: tx.rawTx.chainId,
-        nonce: +tx.rawTx.nonce,
-        address: tx.rawTx.from,
-      });
-      message.success(t('page.activities.signedTx.message.broadcastSuccess'));
-    } catch (e) {
-      console.error(e);
       message.error(e.message);
     }
   };
@@ -426,11 +365,7 @@ export const TransactionItem = ({
       })}
     >
       <div className={styles.main}>
-        <TransactionPendingTag
-          item={item}
-          onReBroadcast={handleReBroadcast}
-          txRequests={txRequests}
-        />
+        <TransactionPendingTag item={item} />
         <div className="tx-id">
           <span>{isPending ? null : sinceTime(item.createdAt / 1000)}</span>
           {!item.isSubmitFailed && (

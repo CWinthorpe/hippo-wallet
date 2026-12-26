@@ -2,7 +2,7 @@ import { createPersistStore, isSameAddress } from 'background/utils';
 import maxBy from 'lodash/maxBy';
 import cloneDeep from 'lodash/cloneDeep';
 import { Object as ObjectType } from 'ts-toolbelt';
-import openapiService, {
+import type {
   Tx,
   ExplainTxResponse,
   TxPushType,
@@ -1633,49 +1633,6 @@ class TxHistory {
 
     return maxLocalOrProcessingNonce + 1;
   }
-
-  quickCancelTx = async ({
-    address,
-    chainId,
-    nonce,
-    reqId,
-  }: {
-    address: string;
-    chainId: number;
-    nonce: number;
-    reqId: string;
-  }) => {
-    let error: any = null;
-    try {
-      await openapiService.withdrawTx(reqId);
-    } catch (e) {
-      error = e;
-    }
-    this.reloadTxRequest({ address, chainId, nonce });
-    if (error) {
-      throw error;
-    }
-  };
-
-  retryPushTx = async ({
-    address,
-    chainId,
-    nonce,
-    reqId,
-  }: {
-    address: string;
-    chainId: number;
-    nonce: number;
-    reqId: string;
-  }) => {
-    try {
-      await openapiService.retryPushTx(reqId);
-      this.reloadTxRequest({ address, chainId, nonce });
-    } catch (e) {
-      this.reloadTxRequest({ address, chainId, nonce });
-      throw e;
-    }
-  };
 
   getTxGroup = ({
     address,

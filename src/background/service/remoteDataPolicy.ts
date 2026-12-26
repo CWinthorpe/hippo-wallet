@@ -45,7 +45,7 @@ const REMOVED_ENDPOINT_PATTERNS = [
   /^\/v\d+\/faucet(?:\/|$)/,
   /^\/v\d+\/wallet\/(?:tx_is_gasless|txs_is_gasless|submit_tx|push_tx|retry_push_tx|withdraw_tx|supported_push_type)(?:\/|$)/,
   // Hippo: legacy Rabby relayer status endpoints are retired.
-  /^\/v\d+\/wallet\/(?:pending_tx_count|pending_tx_list|get_tx|get_tx_requests|get_tx_request|get_pending_tx_list)(?:\/|$)/,
+  /^\/v\d+\/wallet\/(?:pending_tx_count|pending_tx_list|get_tx|get_tx_requests|get_tx_request|get_pending_tx_list|mempool_checks)(?:\/|$)/,
   /^\/v\d+\/wallet\/(?:gas_market|gas_price_stats|history_tx_used_gas|estimate_gas)(?:\/|$)/,
   /^\/v\d+\/wallet\/(?:swap_quote|swap_dex_list|supported_dex_list|swap_trade|swap_trade_list|check_slippage|suggest_slippage)(?:\/|$)/,
   /^\/v\d+\/nft\/(?:trading_config|order|fee)(?:\/|$)/,
@@ -81,7 +81,7 @@ const ENDPOINT_CAPABILITY_RULES: ReadonlyArray<{
     capabilities: ['nft', 'signing'],
   },
   {
-    pattern: /^\/v\d+\/wallet\/(?:check_origin|check_text|check_tx|pre_exec_tx|trace_tx|explain_text|explain_typed_data|check_typed_data|mempool_checks|get_latest_pre_exec)(?:\/|$)/,
+    pattern: /^\/v\d+\/wallet\/(?:check_origin|check_text|check_tx|pre_exec_tx|trace_tx|explain_text|explain_typed_data|check_typed_data|get_latest_pre_exec)(?:\/|$)/,
     capabilities: ['signing'],
   },
   {

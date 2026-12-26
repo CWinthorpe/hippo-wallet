@@ -4358,10 +4358,6 @@ export class WalletController extends BaseController {
     return res;
   };
 
-  quickCancelTx = transactionHistoryService.quickCancelTx;
-
-  retryPushTx = transactionHistoryService.retryPushTx;
-
   getTxGroup = transactionHistoryService.getTxGroup;
 
   getPreference = (key?: string) => {

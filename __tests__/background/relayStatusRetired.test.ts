@@ -6,8 +6,7 @@ jest.mock('consts', () => ({
 }));
 jest.mock('background/utils', () => ({
   createPersistStore: jest.fn(),
-  isSameAddress: (a: string, b: string) =>
-    a.toLowerCase() === b.toLowerCase(),
+  isSameAddress: (a: string, b: string) => a.toLowerCase() === b.toLowerCase(),
 }));
 jest.mock('@/background/service/openapi', () => ({
   __esModule: true,
@@ -127,6 +126,11 @@ describe('legacy relayer status retirement', () => {
         'https://api.rabby.io/v1/wallet/pending_tx_list'
       )
     ).toBe('removed');
+    expect(
+      classifyRemoteDataEndpoint(
+        'https://api.rabby.io/v1/wallet/mempool_checks'
+      )
+    ).toBe('removed');
 
     const service = new RemoteDataPolicyService();
     (service as any).policy = {
@@ -150,6 +154,7 @@ describe('legacy relayer status retirement', () => {
     for (const endpoint of [
       'https://api.rabby.io/v1/wallet/get_tx_requests?ids=legacy',
       'https://api.rabby.io/v1/wallet/pending_tx_count',
+      'https://api.rabby.io/v1/wallet/mempool_checks?tx_id=0xordinary',
     ]) {
       expect(() => service.assertRequestAllowed(endpoint, true)).toThrow(
         'This upstream feature has been removed from Hippo Wallet'
@@ -174,6 +179,40 @@ describe('legacy relayer status retirement', () => {
       expect.stringContaining('broadcastToUI'),
       expect.objectContaining({ method: 'RELOAD_TX' })
     );
+  });
+
+  test('legacy status and retry controls are removed from source', () => {
+    const fs = require('fs');
+    const path = require('path');
+    const root = path.resolve(__dirname, '../..');
+    const read = (rel: string) => fs.readFileSync(path.join(root, rel), 'utf8');
+    const ui =
+      read(
+        'src/ui/views/TransactionHistory/components/TransactionPendingTag.tsx'
+      ) +
+      read('src/ui/views/TransactionHistory/components/TransactionItem.tsx') +
+      read('src/ui/views/TransactionHistory/components/CancelTxPopup.tsx');
+    const bg =
+      read('src/background/service/transactionHistory.ts') +
+      read('src/background/controller/wallet.ts');
+
+    expect(ui).not.toContain('MempoolList');
+    expect(ui).not.toContain('mempoolChecks');
+    expect(ui).not.toContain('handleReBroadcast');
+    expect(ui).not.toContain('retryPushTx');
+    expect(ui).not.toContain('quickCancelTx');
+    expect(ui).not.toContain('QUICK_CANCEL');
+    expect(bg).not.toContain('getTxRequests');
+    expect(bg).not.toContain('retryPushTx');
+    expect(bg).not.toContain('quickCancelTx');
+    expect(
+      fs.existsSync(
+        path.join(
+          root,
+          'src/ui/views/TransactionHistory/components/MempoolList.tsx'
+        )
+      )
+    ).toBe(false);
   });
 
   test('ordinary RPC receipt tracking still works', async () => {

@@ -1,11 +1,8 @@
 import { TransactionHistoryItem } from '@/background/service/transactionHistory';
 import { CANCEL_TX_TYPE } from '@/constant';
 import { Popup } from '@/ui/component';
-import { Tooltip } from 'antd';
-import clsx from 'clsx';
-import React, { useState } from 'react';
+import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { CancelTxConfirmPopup } from './CancelTxConfirmPopup';
 import { usePopupContainer } from '@/ui/hooks/usePopupContainer';
 import styles from './CancelTxPopup.module.css';
 
@@ -15,104 +12,42 @@ interface Props {
   onCancelTx?: (mode: CANCEL_TX_TYPE) => void;
   tx: TransactionHistoryItem;
 }
-export const CancelTxPopup = ({ visible, onClose, onCancelTx, tx }: Props) => {
+export const CancelTxPopup = ({ visible, onClose, onCancelTx }: Props) => {
   const { t } = useTranslation();
-  const [
-    isShowRemoveLocalPendingTxTips,
-    setIsShowRemoveLocalPendingTxTips,
-  ] = useState(false);
-
   const { getContainer } = usePopupContainer();
 
-  const options = [
-    {
-      title: t(
-        'page.activities.signedTx.CancelTxPopup.options.quickCancel.title'
-      ),
-      desc: t(
-        'page.activities.signedTx.CancelTxPopup.options.quickCancel.desc'
-      ),
-      value: CANCEL_TX_TYPE.QUICK_CANCEL,
-      tips: t(
-        'page.activities.signedTx.CancelTxPopup.options.quickCancel.tips'
-      ),
-      disabled: tx.pushType !== 'low_gas' || tx.hash,
-    },
-    {
-      title: t(
-        'page.activities.signedTx.CancelTxPopup.options.onChainCancel.title'
-      ),
-      desc: t(
-        'page.activities.signedTx.CancelTxPopup.options.onChainCancel.desc'
-      ),
-      value: CANCEL_TX_TYPE.ON_CHAIN_CANCEL,
-    },
-    // {
-    //   title: t(
-    //     'page.activities.signedTx.CancelTxPopup.options.removeLocalPendingTx.title'
-    //   ),
-    //   desc: t(
-    //     'page.activities.signedTx.CancelTxPopup.options.removeLocalPendingTx.desc'
-    //   ),
-    //   value: CANCEL_TX_TYPE.REMOVE_LOCAL_PENDING_TX,
-    // },
-  ];
   return (
-    <>
-      <Popup
-        title={t('page.activities.signedTx.CancelTxPopup.title')}
-        open={visible}
-        onClose={onClose}
-        closable
-        size={232}
-        isSupportDarkMode
-        getContainer={getContainer}
-      >
-        <div className={styles.optionsList}>
-          {options.map((item) => {
-            return (
-              <Tooltip
-                title={item.disabled ? item.tips || '' : ''}
-                key={item.value}
-                classNames={{ root: 'w-[max-content]' }}
-              >
-                <div
-                  className={clsx(
-                    'option-item',
-                    item.disabled && 'is-disabled'
-                  )}
-                  onClick={() => {
-                    if (item?.disabled) {
-                      return;
-                    }
-                    if (item.value === CANCEL_TX_TYPE.REMOVE_LOCAL_PENDING_TX) {
-                      setIsShowRemoveLocalPendingTxTips(true);
-                      return;
-                    }
-                    onCancelTx?.(item.value);
-                  }}
-                >
-                  <div>
-                    <div className="option-item-title">{item.title}</div>
-                    <div className="option-item-desc">{item.desc}</div>
-                  </div>
-                  <img src="" alt="" />
-                </div>
-              </Tooltip>
-            );
-          })}
+    <Popup
+      title={t('page.activities.signedTx.CancelTxPopup.title')}
+      open={visible}
+      onClose={onClose}
+      closable
+      size={232}
+      isSupportDarkMode
+      getContainer={getContainer}
+    >
+      <div className={styles.optionsList}>
+        <div
+          className="option-item"
+          onClick={() => {
+            onCancelTx?.(CANCEL_TX_TYPE.ON_CHAIN_CANCEL);
+          }}
+        >
+          <div>
+            <div className="option-item-title">
+              {t(
+                'page.activities.signedTx.CancelTxPopup.options.onChainCancel.title'
+              )}
+            </div>
+            <div className="option-item-desc">
+              {t(
+                'page.activities.signedTx.CancelTxPopup.options.onChainCancel.desc'
+              )}
+            </div>
+          </div>
+          <img src="" alt="" />
         </div>
-      </Popup>
-      <CancelTxConfirmPopup
-        visible={isShowRemoveLocalPendingTxTips}
-        onClose={() => {
-          setIsShowRemoveLocalPendingTxTips(false);
-        }}
-        onConfirm={() => {
-          onCancelTx?.(CANCEL_TX_TYPE.REMOVE_LOCAL_PENDING_TX);
-          setIsShowRemoveLocalPendingTxTips(false);
-        }}
-      />
-    </>
+      </div>
+    </Popup>
   );
 };

@@ -28,7 +28,6 @@ export const TestnetTransactionHistory = () => {
         <div className="tx-history__completed">
           {completeList.map((item) => (
             <TransactionItem
-              txRequests={{}}
               item={item}
               key={`${item.chainId}-${item.nonce}`}
               canCancel={false}

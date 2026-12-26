@@ -57,7 +57,7 @@ const TransactionHistory = () => {
     loadPendingListQueue();
   }, [account?.address]);
 
-  const { txRequests, reloadTxRequests } = useLoadTxRequests(pendingList);
+  const { reloadTxRequests } = useLoadTxRequests(pendingList);
 
   const handleReload = useMemoizedFn((params: { addressList: string[] }) => {
     if (
@@ -103,8 +103,6 @@ const TransactionHistory = () => {
               onClearPending={() => {
                 init();
               }}
-              txRequests={txRequests}
-              // onQuickCancel={init}
             />
           ))}
         </div>
@@ -113,7 +111,6 @@ const TransactionHistory = () => {
         <div className="tx-history__completed">
           {completeList.map((item) => (
             <TransactionItem
-              txRequests={txRequests}
               item={item}
               key={`${item.chainId}-${item.nonce}`}
               canCancel={false}

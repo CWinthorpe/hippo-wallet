@@ -1,7 +1,16 @@
-import { renderHook, act } from '@testing-library/react';
+import { renderHook, render, act } from '@testing-library/react';
+import React from 'react';
 import { readFileSync } from 'fs';
 import path from 'path';
 import { useLoadTxRequests } from '@/ui/views/TransactionHistory/hooks';
+
+jest.mock('react-i18next', () => ({
+  useTranslation: () => ({ t: (key: string) => key }),
+}));
+jest.mock('ui/assets', () => ({
+  SvgPendingSpin: () => null,
+}));
+import { TransactionPendingTag } from '@/ui/views/TransactionHistory/components/TransactionPendingTag';
 
 const legacyPending = {
   chainId: 1,
@@ -48,6 +57,23 @@ describe('Signed Activity relay status polling removal', () => {
       });
 
       expect(result.current.txRequests).toEqual({});
+      expect(fetchMock).not.toHaveBeenCalled();
+    } finally {
+      globalThis.fetch = originalFetch;
+    }
+  });
+
+  test('pending tag renders without any relay status request or popover', () => {
+    const originalFetch = globalThis.fetch;
+    const fetchMock = jest.fn();
+    globalThis.fetch = fetchMock as any;
+    try {
+      const { container } = render(
+        React.createElement(TransactionPendingTag, { item: legacyPending })
+      );
+      expect(container.textContent).toContain(
+        'page.activities.signedTx.status.pending'
+      );
       expect(fetchMock).not.toHaveBeenCalled();
     } finally {
       globalThis.fetch = originalFetch;

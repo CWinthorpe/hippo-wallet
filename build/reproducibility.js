@@ -14,12 +14,6 @@ const BUILD_ENV_KEYS = [
   'RABBY_MIXPANEL_TOKEN',
 ];
 
-const SENSITIVE_ENV_KEYS = new Set([
-  'ETHERSCAN_KEY',
-  'RABBY_SENTRY_DSN',
-  'RABBY_MIXPANEL_TOKEN',
-]);
-
 const REQUIRED_BUILD_ENV = [
   'ETHERSCAN_KEY',
   'RABBY_SENTRY_DSN',
@@ -67,7 +61,9 @@ function getBuildEnvFingerprint(env = process.env, overrides = {}) {
       if (value === '') {
         return `${name}:empty`;
       }
-      return `${name}:${SENSITIVE_ENV_KEYS.has(name) ? 'set' : value}`;
+      // Caller-supplied build configuration is never logged verbatim; expose
+      // only presence here and the hashed fingerprint above.
+      return `${name}:set`;
     })
     .join(' ');
   return { fingerprint, status };

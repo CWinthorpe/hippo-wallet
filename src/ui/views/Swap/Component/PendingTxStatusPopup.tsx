@@ -78,7 +78,7 @@ export const PendingTxStatusPopup = ({
     loadPendingListQueue();
   }, [account?.address]);
 
-  const { txRequests, reloadTxRequests } = useLoadTxRequests(pendingList);
+  const { reloadTxRequests } = useLoadTxRequests(pendingList);
 
   const handleReload = useMemoizedFn((params: { addressList: string[] }) => {
     if (
@@ -153,8 +153,6 @@ export const PendingTxStatusPopup = ({
               onClearPending={() => {
                 init();
               }}
-              txRequests={txRequests}
-              onQuickCancel={init}
             />
           ))}
         </div>
