@@ -539,7 +539,19 @@ class ProviderController extends BaseController {
   }) => {
     assertProviderRequest(options as any);
     if (options.pushed) return options.result;
-    if (options.approvalRes?.isGasLess || options.approvalRes?.isGasAccount) {
+    const approvalRecord = options.approvalRes as Record<string, any>;
+    const isTempoSponsored =
+      approvalRecord?.feePayer === true ||
+      (approvalRecord?.feePayer !== undefined &&
+        approvalRecord?.feePayer !== null &&
+        approvalRecord?.feePayer !== false) ||
+      (approvalRecord?.feePayerSignature !== undefined &&
+        approvalRecord?.feePayerSignature !== null);
+    if (
+      options.approvalRes?.isGasLess ||
+      options.approvalRes?.isGasAccount ||
+      isTempoSponsored
+    ) {
       throw new Error(
         'Gasless, sponsored, and Gas Account transactions are not supported by Hippo Wallet.'
       );

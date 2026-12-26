@@ -40,10 +40,6 @@ const runFetchAdapter = async (
     requestUrl,
     forceRemoteDataPolicy
   );
-  await remoteDataPolicyService.recordRequestContact(
-    requestUrl,
-    forceRemoteDataPolicy
-  );
 
   const isRemoteDataRequest =
     forceRemoteDataPolicy || isKnownRabbyOrDeBankUrl(requestUrl);
@@ -61,53 +57,72 @@ const runFetchAdapter = async (
     }
   }
 
-  const requestConfig = controller
-    ? { ...config, signal: controller.signal }
-    : config;
-  const request = createRequest(requestConfig);
-  const executors: Array<Promise<FetchResult>> = [
-    getResponse(request, requestConfig),
-  ];
-  let timeoutId: ReturnType<typeof setTimeout> | undefined;
-
   try {
-    if (requestConfig.timeout && requestConfig.timeout > 0) {
-      executors.push(
-        new Promise<FetchResult>((resolve) => {
-          timeoutId = setTimeout(() => {
-            controller?.abort();
-            const message =
-              requestConfig.timeoutErrorMessage ??
-              `timeout of ${requestConfig.timeout}ms exceeded`;
-            const transitional = requestConfig.transitional ?? {};
-            const timeoutCode = transitional.clarifyTimeoutError
-              ? 'ETIMEDOUT'
-              : 'ECONNABORTED';
-            resolve(createError(message, requestConfig, timeoutCode, request));
-          }, requestConfig.timeout);
-        })
-      );
+    await remoteDataPolicyService.recordRequestContact(
+      requestUrl,
+      forceRemoteDataPolicy
+    );
+    // Consent can be revoked while the contact-log write awaits. Re-check
+    // before dispatching, and never send after a policy change aborted us.
+    remoteDataPolicyService.assertRequestAllowed(
+      requestUrl,
+      forceRemoteDataPolicy
+    );
+    if (controller?.signal.aborted) {
+      throw createError('Request aborted', config, 'ERR_CANCELED');
     }
 
-    const settled = await Promise.race(executors);
+    const requestConfig = controller
+      ? { ...config, signal: controller.signal }
+      : config;
+    const request = createRequest(requestConfig);
+    const executors: Array<Promise<FetchResult>> = [
+      getResponse(request, requestConfig),
+    ];
+    let timeoutId: ReturnType<typeof setTimeout> | undefined;
 
-    if (settled instanceof Error) {
-      throw settled;
+    try {
+      if (requestConfig.timeout && requestConfig.timeout > 0) {
+        executors.push(
+          new Promise<FetchResult>((resolve) => {
+            timeoutId = setTimeout(() => {
+              controller?.abort();
+              const message =
+                requestConfig.timeoutErrorMessage ??
+                `timeout of ${requestConfig.timeout}ms exceeded`;
+              const transitional = requestConfig.transitional ?? {};
+              const timeoutCode = transitional.clarifyTimeoutError
+                ? 'ETIMEDOUT'
+                : 'ECONNABORTED';
+              resolve(
+                createError(message, requestConfig, timeoutCode, request)
+              );
+            }, requestConfig.timeout);
+          })
+        );
+      }
+
+      const settled = await Promise.race(executors);
+
+      if (settled instanceof Error) {
+        throw settled;
+      }
+
+      const extras = requestConfig as AdapterExtras;
+
+      if (extras.settle) {
+        return await new Promise<AxiosResponse>((resolve, reject) => {
+          extras.settle!(resolve, reject, settled);
+        });
+      }
+
+      return settleResponse(settled);
+    } finally {
+      if (timeoutId) {
+        clearTimeout(timeoutId);
+      }
     }
-
-    const extras = requestConfig as AdapterExtras;
-
-    if (extras.settle) {
-      return await new Promise<AxiosResponse>((resolve, reject) => {
-        extras.settle!(resolve, reject, settled);
-      });
-    }
-
-    return settleResponse(settled);
   } finally {
-    if (timeoutId) {
-      clearTimeout(timeoutId);
-    }
     if (controller) {
       activeRemoteRequestControllers.delete(controller);
       originalSignal?.removeEventListener('abort', abortFromOriginalSignal);

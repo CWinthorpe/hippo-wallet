@@ -5499,6 +5499,9 @@ export class WalletController extends BaseController {
 
   resetPassword = async (password: string) => {
     await keyringService.resetPassword(password);
+    // Password reset locks the keyring: it is a session boundary, so revoke
+    // remote-data consent and abort in-flight Rabby/DeBank requests.
+    await remoteDataPolicyService.lock();
     // Not LOCK_WALLET: that event also drives `useAutoLock`, which would
     // redirect the Forgot Password page to /unlock before it can render its
     // next step. Other pages still re-gate off the refreshed status.

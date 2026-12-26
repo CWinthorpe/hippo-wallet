@@ -328,7 +328,12 @@ export class RPCService {
         params,
         method,
       },
-      { timeout }
+      {
+        timeout,
+        ...(method === 'eth_sendRawTransaction'
+          ? { redirect: 'error' as const }
+          : {}),
+      }
     );
     if (data?.error) throw data.error;
     return validateRPCResult(method, data.result, host);
@@ -646,7 +651,13 @@ export class RPCService {
         params,
         method,
       },
-      { timeout }
+      {
+        timeout,
+        // Signed broadcasts must never follow HTTP redirects to a second URL.
+        ...(method === 'eth_sendRawTransaction'
+          ? { redirect: 'error' as const }
+          : {}),
+      }
     );
     if (data?.error) throw data.error;
     const hasResult =

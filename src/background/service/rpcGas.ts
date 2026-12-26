@@ -65,7 +65,7 @@ export class RpcGasService {
       // Best-effort probe only: its result is discarded, so a failed estimate
       // must not block loading fee levels. Transfer/gas limit validation runs
       // separately and fails closed when no usable estimate is available.
-      await this.request(chainServerId, 'eth_estimateGas', [
+      void this.request(chainServerId, 'eth_estimateGas', [
         {
           from: tx.from,
           to: tx.to,

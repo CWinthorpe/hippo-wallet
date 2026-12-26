@@ -216,6 +216,15 @@ restoreAppState().catch((e) => {
 
 keyringService.on('resetPassword', () => {
   preferenceService.clearBiometricUnlockStorage();
+  // Password reset also locks the keyring; revoke remote-data consent at
+  // this session boundary (idempotent with the wallet controller call).
+  void remoteDataPolicyService.lock();
+});
+
+// Any keyring lock (including password reset) is a session boundary for
+// remote-data consent, even when the lock did not go through wallet.lockWallet.
+keyringService.on('lock', () => {
+  void remoteDataPolicyService.lock();
 });
 
 // for page provider

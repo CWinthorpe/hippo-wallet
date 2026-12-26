@@ -74,6 +74,7 @@ import type { ApprovalRef } from '@/background/service/notification';
 import {
   createTestnetChain,
   customTestnetService,
+  rejectingRedirectsFetch,
 } from '@/background/service/customTestnet';
 import { TOKEN_STANDARD } from '@/constant/custom-testnet';
 
@@ -547,4 +548,32 @@ describe('customTestnetService.parseTx ERC-721 approve', () => {
     expect(res?.action.type).toBe('approve_nft');
     expect(res?.action.data).toMatchObject({ spender });
   });
+});
+
+test('custom testnet transport rejects redirects', async () => {
+  const originalFetch = globalThis.fetch;
+  const mockFetch = jest
+    .fn()
+    .mockResolvedValue({ status: 200 } as any);
+  globalThis.fetch = mockFetch as any;
+  try {
+    await rejectingRedirectsFetch('https://rpc.example', {
+      method: 'POST',
+      body: '{}',
+    });
+    expect(mockFetch).toHaveBeenCalledWith(
+      'https://rpc.example',
+      expect.objectContaining({ method: 'POST', redirect: 'error' })
+    );
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+  const source = require('fs').readFileSync(
+    require('path').resolve(
+      __dirname,
+      '../../src/background/service/customTestnet.ts'
+    ),
+    'utf8'
+  );
+  expect(source).toContain('fetchFn: rejectingRedirectsFetch');
 });

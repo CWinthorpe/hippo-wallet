@@ -1547,6 +1547,11 @@ export const fakeTestnetOpenapi = {
   },
 };
 
+export const rejectingRedirectsFetch = (
+  input: RequestInfo | URL,
+  init?: RequestInit
+) => fetch(input, { ...init, redirect: 'error' });
+
 const createClientByChain = (chain: TestnetChainBase) => {
   return createClient({
     chain: defineChain({
@@ -1566,6 +1571,7 @@ const createClientByChain = (chain: TestnetChainBase) => {
     transport: http(chain.rpcUrl, {
       timeout: 20_000,
       retryCount: 0,
+      fetchFn: rejectingRedirectsFetch,
     }),
   });
 };

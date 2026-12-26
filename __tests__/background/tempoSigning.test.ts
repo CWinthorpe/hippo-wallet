@@ -232,6 +232,8 @@ test('Hippo: rejects gas-account, sponsored, and gasless submissions without sig
   const cases: Array<Record<string, any>> = [
     { isGasAccount: true },
     { isGasLess: true },
+    { feePayer: true },
+    { feePayerSignature: '0x' + '11'.repeat(64) },
   ];
   for (const extra of cases) {
     const txParams = request();

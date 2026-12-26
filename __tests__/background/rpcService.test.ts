@@ -6,6 +6,11 @@ jest.mock('background/utils', () => ({
   createPersistStore: jest.fn(),
 }));
 
+const mockHttpPost = jest.fn();
+jest.mock('@/background/utils/http', () => ({
+  http: { post: (...args: any[]) => mockHttpPost(...args) },
+}));
+
 jest.mock('@/utils/chain', () => ({
   findChainByEnum: jest.fn(() => ({ enum: 'ETH' })),
   findChainByServerID: jest.fn((serverId: string) =>
@@ -79,6 +84,59 @@ describe('RPC read failover and broadcast routing', () => {
       'eth_blockNumber',
       []
     );
+  });
+
+
+  test('signed broadcasts reject HTTP redirects on custom, MEV Blocker and default endpoints', async () => {
+    const service = new RPCService();
+    const rawTx = '0x01' as const;
+    const hash = keccak256(rawTx);
+    service.store.defaultRPC = {
+      eth: {
+        chainId: 'eth',
+        rpcUrl: ['https://default.example'],
+      } as any,
+    };
+    service.store.customRPC[CHAINS_ENUM.ETH] = {
+      url: 'https://custom.example',
+      fallbackUrls: ['https://custom-fallback.example'],
+      broadcastUrl: 'https://custom-broadcast.example',
+      enable: true,
+    };
+
+    mockHttpPost.mockReset().mockResolvedValue({ data: { result: hash } });
+    await expect(
+      service.submitRawTransaction({
+        chain: CHAINS_ENUM.ETH,
+        chainServerId: 'eth',
+        rawTx,
+        allowMevBlocker: true,
+      })
+    ).resolves.toMatchObject({ hash });
+    expect(mockHttpPost).toHaveBeenCalledTimes(1);
+    expect(mockHttpPost.mock.calls[0][0]).toBe('https://custom-broadcast.example');
+    expect(mockHttpPost.mock.calls[0][2]).toMatchObject({ redirect: 'error' });
+
+    service.store.customRPC[CHAINS_ENUM.ETH].enable = false;
+    mockHttpPost.mockReset().mockResolvedValue({ data: { result: hash } });
+    await service.submitRawTransaction({
+      chain: CHAINS_ENUM.ETH,
+      chainServerId: 'eth',
+      rawTx,
+      allowMevBlocker: true,
+    });
+    expect(mockHttpPost.mock.calls[0][0]).toBe(MEV_BLOCKER_FULL_PRIVACY_RPC);
+    expect(mockHttpPost.mock.calls[0][2]).toMatchObject({ redirect: 'error' });
+
+    mockHttpPost.mockReset().mockResolvedValue({ data: { result: hash } });
+    await service.submitRawTransaction({
+      chain: CHAINS_ENUM.ETH,
+      chainServerId: 'eth',
+      rawTx,
+      allowMevBlocker: false,
+    });
+    expect(mockHttpPost.mock.calls[0][0]).toBe('https://default.example');
+    expect(mockHttpPost.mock.calls[0][2]).toMatchObject({ redirect: 'error' });
   });
 
   test('falls back when a read endpoint returns a malformed result', async () => {
