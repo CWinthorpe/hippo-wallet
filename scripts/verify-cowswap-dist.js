@@ -59,6 +59,17 @@ for (const name of requiredFiles) {
     fail(`missing required file: ${name}`);
 }
 
+// Byte hashes of obsolete upstream illustrations (Rabby branding) so a
+// renamed copy can never ship again.
+const OBSOLETE_IMAGE_SHA256 = new Set([
+  '53c85378624539678a4392b9510dc0a62f11b82bbe10252750c0149f85e7182a',
+  'd39c525cf5ead8d647b65f889106f784b350f70890f164a487f06790f11da155',
+  'e63320d3b8bba8fce2d0e804cf1f6c3fba36c15f17830d6e67446a28d9ea183b',
+  '1e28b30ee7ddc45110fffa69d653fb2da30b8da4168a120821c3cbd8be4b0e0f',
+  '5d82617ccadfd9c56a2d3dc9ce374098bb72b4fb7317bc05363ff85c349a11f3',
+  'fed6614b8a16b06a3a69c3a9bf218757921f7ddf165a9d07243d1f9ab02984ae',
+]);
+
 const files = [];
 const walk = (directory) => {
   for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
@@ -76,8 +87,15 @@ const walk = (directory) => {
 walk(root);
 if (!files.length) fail('artifact is empty');
 
-for (const { relative } of files) {
+for (const { relative, absolute } of files) {
   const extension = path.extname(relative).toLowerCase();
+  const digest = crypto
+    .createHash('sha256')
+    .update(fs.readFileSync(absolute))
+    .digest('hex');
+  if (OBSOLETE_IMAGE_SHA256.has(digest)) {
+    fail(`obsolete upstream-branded image bytes in artifact: ${relative}`);
+  }
   if (extension === '.mp4' || relative.startsWith('videos/')) {
     fail(`forbidden video artifact: ${relative}`);
   }
@@ -85,9 +103,14 @@ for (const { relative } of files) {
     fail(`forbidden upstream favicon artifact: ${relative}`);
   }
   if (
-    ['guide-2.png', 'home-preview.png', 'dapp-account-intro.png'].includes(
-      path.basename(relative)
-    )
+    [
+      'guide-2.png',
+      'home-preview.png',
+      'dapp-account-intro.png',
+      'welcome-step-1.png',
+      'switch-address-common.png',
+      'switch-chain-common.png',
+    ].includes(path.basename(relative))
   ) {
     fail(`forbidden upstream guide screenshot artifact: ${relative}`);
   }
@@ -152,6 +175,9 @@ const forbiddenMarkers = [
   'guide-2.png',
   'home-preview.png',
   'dapp-account-intro.png',
+  'welcome-step-1.png',
+  'switch-address-common.png',
+  'switch-chain-common.png',
 ];
 for (const { absolute, relative } of runtimeFiles) {
   const text = fs.readFileSync(absolute, 'utf8');

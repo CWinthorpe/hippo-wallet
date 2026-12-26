@@ -21,10 +21,6 @@ const Welcome = () => {
           <div className="step-content font-normal text-[14px] leading-[24px] text-center text-r-neutral-title1 mb-[48px]">
             {t('page.welcome.step1.desc')}
           </div>
-          <img
-            src="/images/welcome-step-1.png"
-            className="w-[317px] h-[199px] mx-auto rounded-[10px]"
-          />
           <footer className="mt-[64px]">
             <Button
               type="primary"

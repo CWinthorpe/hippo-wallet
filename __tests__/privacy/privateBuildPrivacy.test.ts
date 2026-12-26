@@ -80,6 +80,27 @@ describe('private-build privacy invariants', () => {
     expect(sources).not.toContain('dapp-account-intro.png');
   });
 
+  test('removes upstream Rabby-branded welcome and switch illustrations', () => {
+    const assets = [
+      '_raw/images/welcome-step-1.png',
+      '_raw/images/wallet/switch-address-common.png',
+      '_raw/images/wallet/switch-chain-common.png',
+    ];
+    for (const asset of assets) {
+      expect(fs.existsSync(path.join(root, asset))).toBe(false);
+    }
+    const sources = [
+      'src/ui/views/Welcome.tsx',
+      'src/ui/views/CommonPopup/SwitchAddress.tsx',
+      'src/ui/views/CommonPopup/SwitchChain.tsx',
+    ]
+      .map(read)
+      .join('\n');
+    expect(sources).not.toContain('welcome-step-1.png');
+    expect(sources).not.toContain('switch-address-common.png');
+    expect(sources).not.toContain('switch-chain-common.png');
+  });
+
   test('uses Hippo icon for popup/desktop favicon and ships no upstream favicon asset', () => {
     const htmlEntrypoints = ['src/ui/index.html', 'src/ui/desktop.html']
       .map(read)

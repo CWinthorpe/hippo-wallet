@@ -24,12 +24,12 @@ export const SwitchChain: React.FC = () => {
       case WALLET_BRAND_TYPES.TRUSTWALLET:
         return '/images/wallet/switch-chain-trustwallet.png';
       default:
-        return '/images/wallet/switch-chain-common.png';
+        return null;
     }
   }, [account?.brandName]);
   return (
     <div className="p-[10px]">
-      <img src={url} className="w-full" />
+      {url ? <img src={url} className="w-full" /> : null}
     </div>
   );
 };
