@@ -55,6 +55,8 @@ jest.mock('@/eventBus', () => ({
   default: { emit: jest.fn(), addEventListener: jest.fn() },
 }));
 
+import fe from 'fs';
+import fp from 'path';
 import eventBus from '@/eventBus';
 import openapiService from '@/background/service/openapi';
 import { RPCService } from '@/background/service';
@@ -182,10 +184,8 @@ describe('legacy relayer status retirement', () => {
   });
 
   test('legacy status and retry controls are removed from source', () => {
-    const fs = require('fs');
-    const path = require('path');
-    const root = path.resolve(__dirname, '../..');
-    const read = (rel: string) => fs.readFileSync(path.join(root, rel), 'utf8');
+    const root = fp.resolve(__dirname, '../..');
+    const read = (rel: string) => fe.readFileSync(fp.join(root, rel), 'utf8');
     const ui =
       read(
         'src/ui/views/TransactionHistory/components/TransactionPendingTag.tsx'
@@ -206,8 +206,8 @@ describe('legacy relayer status retirement', () => {
     expect(bg).not.toContain('retryPushTx');
     expect(bg).not.toContain('quickCancelTx');
     expect(
-      fs.existsSync(
-        path.join(
+      fe.existsSync(
+        fp.join(
           root,
           'src/ui/views/TransactionHistory/components/MempoolList.tsx'
         )
