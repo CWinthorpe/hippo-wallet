@@ -1,25 +1,9 @@
-jest.mock('webextension-polyfill', () => ({
-  __esModule: true,
-  default: {
-    storage: {
-      local: {
-        get: jest.fn().mockResolvedValue({}),
-      },
-    },
-  },
-}));
-
-jest.mock('consts', () => ({
-  CHAINS: {},
-  CHAINS_ENUM: { ETH: 'ETH' },
-  EVENTS: { broadcastToUI: 'broadcastToUI' },
-}));
-
-import browser from 'webextension-polyfill';
+import bundledChains from '@/constant/default-support-chains.json';
+import type { SupportedChain } from '@/background/service/openapi';
 import type { Chain } from '@/types/chain';
 import {
-  getMainnetListFromLocal,
   mergeMainnetChainInventory,
+  toMainnetList,
 } from '@/utils/chain';
 
 const makeChain = (
@@ -36,12 +20,6 @@ const makeChain = (
   } as unknown as Chain);
 
 describe('bundled mainnet chain inventory', () => {
-  const storageGet = browser.storage.local.get as jest.Mock;
-
-  beforeEach(() => {
-    storageGet.mockReset().mockResolvedValue({});
-  });
-
   test('bundled metadata wins while cache-only chains remain available', () => {
     const merged = mergeMainnetChainInventory(
       [
@@ -65,15 +43,12 @@ describe('bundled mainnet chain inventory', () => {
     });
   });
 
-  test('a legacy cache cannot hide newly bundled chains', async () => {
-    storageGet.mockResolvedValue({
-      rabbyMainnetChainList: [
-        makeChain('eth', 1, 'Ethereum stale'),
-        makeChain('legacy-only', 123456, 'Legacy only'),
-      ],
-    });
-
-    const list = await getMainnetListFromLocal();
+  test('a legacy cache cannot hide newly bundled chains', () => {
+    const bundled = toMainnetList(bundledChains as SupportedChain[]);
+    const list = mergeMainnetChainInventory(bundled, [
+      makeChain('eth', 1, 'Ethereum stale'),
+      makeChain('legacy-only', 123456, 'Legacy only'),
+    ]);
     const serverIds = new Set(list.map((chain) => chain.serverId));
 
     expect(serverIds.has('xdc')).toBe(true);

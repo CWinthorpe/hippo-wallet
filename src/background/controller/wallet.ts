@@ -133,7 +133,7 @@ import {
   isAddress,
   zeroAddress,
 } from 'viem';
-import { ensureChainListValid, findChain, getChainList } from '@/utils/chain';
+import { ensureChainListValid, findChain, getChainLists } from '@/utils/chain';
 import { cached } from '../utils/cache';
 import { createSafeService } from '../utils/safe';
 import { consentAwareFetch } from '@/services/openapi/fetchAdapter';
@@ -147,7 +147,10 @@ import { t } from 'i18next';
 import { broadcastChainChanged, getWeb3Provider, web3AbiCoder } from './utils';
 import { CoboSafeAccount } from '@/utils/cobo-agrus-sdk/cobo-agrus-sdk';
 import CoboArgusKeyring from '../service/keyring/eth-cobo-argus-keyring';
-import { GET_WALLETCONNECT_CONFIG, allChainIds } from '@/utils/walletconnect';
+import {
+  GET_WALLETCONNECT_CONFIG,
+  getAllChainIds,
+} from '@/utils/walletconnect';
 import { estimateL1Fee } from '@/utils/l2';
 import HdKeyring from '@rabby-wallet/eth-hd-keyring';
 import CoinbaseKeyring from '@rabby-wallet/eth-coinbase-keyring/dist/coinbase-keyring';
@@ -1908,6 +1911,8 @@ export class WalletController extends BaseController {
     key: Key
   ): PersistedStoreMap[Key] => {
     switch (key) {
+      case 'chains':
+        return getChainLists() as PersistedStoreMap[Key];
       case 'contactBook':
         return contactBookService.getContactsByMap() as PersistedStoreMap[Key];
       case 'currency':
@@ -2925,10 +2930,7 @@ export class WalletController extends BaseController {
       keyring = new WalletConnect(GET_WALLETCONNECT_CONFIG());
       isNewKey = true;
     }
-    keyring.initConnector(
-      brandName,
-      getChainList('mainnet').map((item) => item.id)
-    );
+    keyring.initConnector(brandName, getAllChainIds());
     let stashId = curStashId;
     if (isNewKey) {
       stashId = this.addKeyringToStash(keyring);
@@ -2941,7 +2943,7 @@ export class WalletController extends BaseController {
           (keyring as WalletConnectKeyring).init(
             address,
             brandName,
-            allChainIds
+            getAllChainIds()
           );
         }
       );

@@ -53,9 +53,9 @@ import {
   transactionsService,
   feedbackService,
 } from './service';
-import { customTestnetService } from './service/customTestnet';
 import { initializeOpenapiStore } from './service/openapi';
 import { syncChainService } from './service/syncChain';
+import { restoreChainsThenConnectedSites } from './utils/restoreChains';
 import { userGuideService } from './service/userGuide';
 import {
   BACKGROUND_READY_EVENT,
@@ -101,8 +101,7 @@ async function restoreAppState() {
   // Init keyring and openapi first since this two service will not be migrated
   await migrateData();
 
-  await customTestnetService.init();
-  await permissionService.init();
+  await restoreChainsThenConnectedSites();
   await preferenceService.init();
   await removedTokensService.init();
   await currencyService.init();
@@ -120,7 +119,6 @@ async function restoreAppState() {
   await uninstalledService.init();
   await metamaskModeService.init();
   await OfflineChainsService.init();
-  await syncChainService.init();
   await transactionsService.init();
   await feedbackService.init();
 

@@ -1,25 +1,41 @@
-import { getEthChain } from '@/utils/chain';
-import { createPersistStore } from '../utils';
+import {
+  getEthChain,
+  mergeMainnetChainInventory,
+  toMainnetList,
+} from '@/utils/chain';
+import bundledChains from '@/constant/default-support-chains.json';
+import { setChainLists } from '../utils/chainLists';
+import { SupportedChain } from './openapi';
 import { permissionService, sessionService } from '.';
+import { createPersistStore } from '../utils';
+import { z } from 'zod';
 
-interface SyncChainServiceStore {
-  updatedAt: number;
-}
+const supportedChainsSchema = z.object({
+  list: z.array(z.custom<SupportedChain>()).default(() => []),
+  updatedAt: z.number().default(0),
+});
+
+type SupportedChainsStore = z.output<typeof supportedChainsSchema>;
 
 class SyncChainService {
-  store: SyncChainServiceStore = {
-    updatedAt: 0,
-  };
+  timer: ReturnType<typeof setInterval> | null = null;
+  store: SupportedChainsStore = supportedChainsSchema.parse({});
 
   init = async () => {
-    const storage = await createPersistStore<SyncChainServiceStore>({
+    this.store = await createPersistStore<SupportedChainsStore>({
       name: 'supported_chains',
-      template: {
-        updatedAt: 0,
-      },
+      template: supportedChainsSchema.parse({}),
+      schema: supportedChainsSchema,
+      broadcastKeys: [],
     });
-    this.store = storage || this.store;
-    this.store.updatedAt = this.store.updatedAt || 0;
+    // Hippo ships its reviewed chain inventory with the extension. The
+    // persisted list only carries cache-only chains from earlier releases, so
+    // the bundled list stays authoritative while those chains remain usable.
+    const merged = mergeMainnetChainInventory(
+      toMainnetList(bundledChains as SupportedChain[]),
+      toMainnetList(this.store.list)
+    );
+    setChainLists({ mainnetList: merged });
   };
 
   /**

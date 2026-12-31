@@ -4,8 +4,10 @@ import type { CustomRPCServiceStore } from '@/background/service/rpc';
 import type { RemovedTokensServiceStore } from '@/background/service/removedTokens';
 import type { WhitelistStore } from '@/background/service/whitelist';
 import type { PublicOpenapiStore } from '@/services/openapi';
+import type { ChainLists } from '@/utils/chain';
 
 export type PersistedStoreMap = {
+  chains: ChainLists;
   contactBook: ContactBookStore;
   currency: CurrencyStore;
   openapi: PublicOpenapiStore;

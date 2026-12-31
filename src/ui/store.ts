@@ -16,8 +16,8 @@ import {
   addressManagementActions,
   useAddressManagementStore,
 } from './state/addressManagement';
-import type { ChainsActions, ChainsState } from './state/chains';
-import { chainsActions, useChainsStore } from './state/chains';
+import type { ChainsState } from './state/chains';
+import { useChainsStore } from './state/chains';
 import { createSelectorStore } from './state/createStore/createSelectorStore';
 import { initializeUIStore } from './state/initializeUIStore';
 import type { PreferenceActions, PreferenceState } from './state/preference';
@@ -27,7 +27,6 @@ export type RabbyDispatch = {
   account: AccountActions;
   accountToDisplay: AccountToDisplayActions;
   addressManagement: AddressManagementActions;
-  chains: ChainsActions;
   preference: PreferenceActions;
 };
 
@@ -43,7 +42,6 @@ const rabbyDispatch: RabbyDispatch = {
   account: accountActions,
   accountToDisplay: accountToDisplayActions,
   addressManagement: addressManagementActions,
-  chains: chainsActions,
   preference: preferenceActions,
 };
 
