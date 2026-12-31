@@ -9,9 +9,6 @@ import i18n, { addResourceBundle, changeLanguage } from 'src/i18n';
 import browser from 'webextension-polyfill';
 
 import { initializeWalletStatusStore } from './state/walletStatus';
-import { initializeChainsStore } from './state/chains';
-import { initializeExchangeStore } from './state/exchange';
-import { initializeBizStores } from './state/initializeBizStores';
 
 import { isManifestV3 } from '@/utils/env';
 import {
@@ -166,17 +163,8 @@ const main = async () => {
       Sentry.captureException(e);
     }
   );
-  const chainsInitialization = initializeChainsStore().catch((e) => {
-    console.error('[main] chains store initialization failed', e);
-    Sentry.captureException(e);
-  });
-  bootstrapStatus.step = 'chainsStore';
-  await chainsInitialization;
-  bootstrapStatus.step = 'walletStatus';
   await walletStatusInitialization;
 
-  void initializeBizStores();
-  void initializeExchangeStore();
   if (getUiType().isPop) {
     wallet
       .tryOpenOrActiveUserGuide()
