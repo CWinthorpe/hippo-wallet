@@ -76,10 +76,14 @@ const Receive = () => {
 
   const account = useAccount();
   const [searchParams] = useSearchParams();
+  const mainnetList = useChainsStore((s) => s.mainnetList);
   const [chainEnum, setChainEnum] = useState<CHAINS_ENUM | undefined>(
     (searchParams.get('chain') || undefined) as CHAINS_ENUM | undefined
   );
-  const chain = useMemo(() => findChainByEnum(chainEnum), [chainEnum]);
+  const chain = useMemo(() => findChainByEnum(chainEnum), [
+    chainEnum,
+    mainnetList,
+  ]);
   const [isShowReceiveModal, setIsShowReceiveModal] = useState(false);
 
   const { t } = useTranslation();
@@ -114,7 +118,6 @@ const Receive = () => {
     (account.type !== KEYRING_CLASS.GNOSIS ||
       (!safeSupportChainsLoading && safeSupportChains !== undefined));
 
-  const mainnetList = useChainsStore((s) => s.mainnetList);
   const displayChains = useMemo(() => {
     if (!isSafeSupportChainsReady) {
       return [];

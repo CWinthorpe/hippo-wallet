@@ -26,6 +26,12 @@ describe('removed feature store initialization', () => {
     expect(gate).toContain('if (!policy?.configured) return');
     expect(gate).toContain('void initializeBizStores()');
     expect(gate).toContain('void initializeExchangeStore()');
-    expect(gate).toContain('void initializeChainsStore()');
+    expect(gate).toContain('initializeChainsStore()');
+    // Routes wait for the chain snapshot before mounting so chain lookups
+    // in Receive/approvals resolve migrated cache-only chains.
+    expect(gate).toContain('if (!chainsReady)');
+    expect(gate.indexOf('initializeChainsStore()')).toBeLessThan(
+      gate.indexOf('return <>{children}</>')
+    );
   });
 });

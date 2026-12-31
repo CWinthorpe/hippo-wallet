@@ -241,6 +241,7 @@ const RemoteDataPolicyEditor = ({
 export const RemoteDataPolicyGate = ({ children }: { children: ReactNode }) => {
   const wallet = useWallet();
   const [policy, setPolicy] = useState<RemoteDataPolicy>();
+  const [chainsReady, setChainsReady] = useState(false);
 
   useEffect(() => {
     let active = true;
@@ -269,9 +270,25 @@ export const RemoteDataPolicyGate = ({ children }: { children: ReactNode }) => {
 
   useEffect(() => {
     if (!policy?.configured) return;
+    let active = true;
     void initializeBizStores();
     void initializeExchangeStore();
-    void initializeChainsStore();
+    // Chain-dependent views (receive links, approvals) resolve chains
+    // synchronously, so mount the routes only after the background snapshot
+    // is in; a failed read still falls back to the bundled inventory.
+    initializeChainsStore()
+      .catch((error) => {
+        console.error(
+          '[RemoteDataPolicy] chain store initialization failed',
+          error
+        );
+      })
+      .finally(() => {
+        if (active) setChainsReady(true);
+      });
+    return () => {
+      active = false;
+    };
   }, [policy?.configured]);
 
   if (!policy) {
@@ -289,6 +306,14 @@ export const RemoteDataPolicyGate = ({ children }: { children: ReactNode }) => {
         initialPolicy={policy}
         onSaved={setPolicy}
       />
+    );
+  }
+
+  if (!chainsReady) {
+    return (
+      <div className="flex h-screen items-center justify-center bg-r-neutral-bg-2">
+        <Spin />
+      </div>
     );
   }
 
